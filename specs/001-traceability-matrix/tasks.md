@@ -232,6 +232,15 @@ description: "Task list for 001 Traceability Matrix"
 - [ ] T086 [US7] Implement the constitution view and its selection in packages/core/src/view/constitution.ts and packages/core/src/view/selection.ts
 - [ ] T087 [US7] Implement ConstitutionAxis with edges into the specification panel in apps/web/src/lib/ConstitutionAxis.svelte and apps/web/src/lib/Dashboard.svelte
 
+### Task list revision (User Story 5, scenarios 8 and 9; built with User Story 7)
+
+- [ ] T088 [P] [US5] Test the task tree (feature → story → tasks, Shared group, missing paths) in packages/core/test/view/task-tree.test.ts
+- [ ] T089 [P] [US5] Component tests for readable task rows, the task card and story → task edges in apps/web/src/lib/TaskStrip.test.ts and apps/web/src/lib/Connectors.test.ts
+- [ ] T090 [P] [US5] E2E: select a task, see its card and its files highlighted, and the edge from its story, in apps/web/e2e/tasks.spec.ts
+- [ ] T091 [US5] Implement the task tree in packages/core/src/view/tasks.ts
+- [ ] T092 [US5] Implement readable task rows with the detail card in apps/web/src/lib/TaskStrip.svelte
+- [ ] T093 [US5] Implement edges between axes (principles → features, stories → tasks) in apps/web/src/lib/Connectors.svelte and apps/web/src/lib/Dashboard.svelte
+
 ---
 
 ## Phase 9: Polish & Cross-Cutting Concerns
@@ -257,7 +266,7 @@ Each cycle ends with green tests, a commit per task and a push:
 3. **Cycle 3:** US5 → demo: the dashboard with linked selection.
 4. **Cycle 4:** US6 → demo: the dependency graph and top-down navigation.
 5. **Cycle 5:** US3 + US4 + the US5 revision → demo: evidence at the line, gaps, SDD-ordered layout.
-6. **Cycle 6:** US7 → demo: the constitution axis.
+6. **Cycle 6:** US7 + the task list revision (T088–T093) → demo: constitution, specification and tasks as three linked axes.
 7. **Cycle 7:** Polish, deploy, live check.
 
 Feedback between cycles goes into the spec first (a Clarifications entry or new requirements), then into tasks.

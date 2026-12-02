@@ -29,6 +29,8 @@
 - Q: In what order should the dashboard show things? → A: In SDD order, left to right: constitution, specification, tasks, code. The code (treemap over the dependency graph) comes last. The detail panel spans the bottom.
 - Q: Requirements are hidden behind story toggles. → A: With one feature filtered, its requirements are shown under their stories. With all features, each story shows an explicit "N requirements" control.
 - Q: What does the bar under a story mean? → A: It was unclear. Each story and requirement now states "N files: E explicit, I inferred" in words, with a legend. The bar is kept as a visual cue: its length is files reached relative to the largest story in the feature, blue for explicit and orange for inferred.
+- Q: Tasks are not visibly connected to user stories, and the task squares are unclear (one square per task, filled = done). → A: Tasks become readable rows grouped by feature and user story: a done mark, the id and the text. Tasks without a story tag go under "Shared". Edges in the style of parallel coordinates connect each story to its tasks, like principles to features (US7), so constitution, specification and tasks read as three linked axes.
+- Q: What happens when a task is selected? → A: The code files it names light up in the treemap and the graph. A detail card opens right under the task: status, phase, story, and the files it names, each marked as present or missing.
 - Q: Does zooming into a folder replace a selected story? → A: No. Found while building the dashboard: replacing it lost the story's highlights exactly when the developer navigates to find its files (US5, scenario 6).
 - Q: Spec formats that deviate from the template (e.g. `(P1)` without `Priority:`, `FR-010 The API…` without bold, lowercase `when/then`)? → A: Accepted as equivalent. Content that matches no pattern is reported as unparsed (Constitution VI).
 
@@ -82,7 +84,7 @@ After loading, Spectra shows a dashboard of coordinated views over the whole rep
 
 - **Specification panel**: a tree of features → user stories → requirements and success criteria. Each story and requirement states how many files it reaches, split into explicit and inferred, in words and as a bar (see Clarifications). With one feature filtered, requirements are shown under their stories; otherwise each story offers an "N requirements" control.
 - **Code treemap**: the hierarchy of code folders and files. Area is lines of code. Color is link state: explicit link, inferred link only, or no link. The developer zooms into a folder and climbs back through a breadcrumb.
-- **Task list**: the tasks by feature and phase, marked done or not.
+- **Task list**: the tasks as readable rows (done mark, id, text) grouped by feature and user story, with edges from each story to its tasks.
 - **Detail panel**: what is selected, at its source (User Story 3).
 
 Selecting something in one view highlights what is related in the others:
@@ -103,6 +105,8 @@ Selecting something in one view highlights what is related in the others:
 4. **Given** a feature filter, **When** the developer picks a feature, **Then** all views restrict to that feature's specification and links.
 5. **Given** the dashboard, **When** the developer filters by provenance, **Then** colors and highlights use only links of that provenance.
 7. **Given** one feature filtered, **When** the dashboard shows it, **Then** each story lists its requirements and criteria without further clicks.
+8. **Given** the task list, **When** the developer selects a task, **Then** the files it names are highlighted in the treemap and the graph, and a card under the task shows its status, phase, story and named files (present or missing).
+9. **Given** the specification and the task list, **When** the dashboard is shown, **Then** an edge connects each user story to each of its tasks, and selecting either one highlights the edge.
 
 ---
 
@@ -267,6 +271,7 @@ Spectra summarizes, and highlights in the dashboard (and in the matrix):
 - **FR-025**: The system MUST parse each plan's Constitution Check table into explicit feature → principle links that carry the declared status and the row as evidence, matching principles by name.
 - **FR-026**: The system MUST show the constitution axis of User Story 7, with weights, status-styled edges, linked selection and constitution gaps (unused principles, features without a check, stale references).
 - **FR-027**: The dashboard MUST order its views by the SDD hierarchy (constitution, specification, tasks, code), show requirements under stories as described in User Story 5, and state coverage in words with a legend.
+- **FR-028**: The task list MUST show tasks as readable rows grouped by feature and story, connect stories to their tasks with edges, and open a detail card for the selected task (User Story 5, scenarios 8 and 9).
 
 ### Key Entities
 

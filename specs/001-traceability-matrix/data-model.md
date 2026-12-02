@@ -125,11 +125,12 @@ A **provenance filter** removes chains whose provenance is not selected, before 
 
 ## Dashboard views (derived, in `packages/core/src/view/`)
 
-Dashboard state: `{ feature: string | null, provenance: Set<Provenance>, focus: folder path, selection: Selection | null }`, where `Selection = { kind: 'element' | 'task' | 'file' | 'folder' | 'link', id }`.
+Dashboard state: `{ feature: string | null, provenance: Set<Provenance>, focus: folder path, selection: Selection | null }`, where `Selection = { kind: 'element' | 'task' | 'file' | 'folder' | 'principle' | 'feature', id }`. `Related` also carries `principles` (US7).
 
 - **SpecTree** (`spec-tree.ts`): features → stories → requirements and criteria, ordered as in the matrix. Each item has a `coverage`: the count of files reached by its links (explicit, inferred) and whether it is a gap.
 - **CodeTree** (`code-tree.ts`): folders and files. Each node has `lines` (a folder sums its files) and `state`: `explicit` if any kept explicit chain reaches it, `inferred` if only inferred chains do, `none` otherwise. A folder's state is the strongest among its files. Chains are the ones of MatrixView, for the filtered features and provenances.
 - **TaskStrip** (`tasks.ts`): the tasks of the filtered features in file order, grouped by feature and phase, with done state and story.
+- **TaskTree** (`tasks.ts`): the same tasks grouped by feature, then by story (in order of first appearance), with tasks without a story under "Shared". Each task carries its phase, story, named files and the named paths that are missing.
 - **Related** (`selection.ts`): for a selection, the ids to highlight:
   - a story or requirement → its files (by chains) and its tasks;
   - a file or folder → the elements whose chains reach it, and the tasks that touch it;
