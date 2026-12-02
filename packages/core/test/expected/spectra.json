@@ -11,48 +11,54 @@
         "tasks": "specs/001-traceability-matrix/tasks.md"
       },
       "counts": {
-        "stories": 6,
-        "scenarios": 26,
-        "requirements": 23,
-        "criteria": 8,
-        "tasks": 73,
-        "taggedTasks": 58
+        "stories": 7,
+        "scenarios": 32,
+        "requirements": 27,
+        "criteria": 9,
+        "tasks": 87,
+        "taggedTasks": 72
       },
       "stories": [
         {
           "id": "US1",
           "priority": "P1",
-          "line": 56,
+          "line": 61,
           "scenarios": 5
         },
         {
           "id": "US5",
           "priority": "P1",
-          "line": 74,
-          "scenarios": 6
+          "line": 79,
+          "scenarios": 7
         },
         {
           "id": "US6",
           "priority": "P2",
-          "line": 103,
+          "line": 109,
+          "scenarios": 5
+        },
+        {
+          "id": "US7",
+          "priority": "P2",
+          "line": 135,
           "scenarios": 5
         },
         {
           "id": "US2",
           "priority": "P3",
-          "line": 129,
+          "line": 163,
           "scenarios": 4
         },
         {
           "id": "US3",
           "priority": "P2",
-          "line": 150,
+          "line": 184,
           "scenarios": 3
         },
         {
           "id": "US4",
           "priority": "P2",
-          "line": 172,
+          "line": 206,
           "scenarios": 3
         }
       ],
@@ -79,7 +85,11 @@
         "FR-020",
         "FR-021",
         "FR-022",
-        "FR-023"
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-026",
+        "FR-027"
       ],
       "explicitLinks": [
         [
@@ -343,6 +353,22 @@
           "packages/core/test/view/dependencies.test.ts"
         ],
         [
+          "US7",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US7",
+          "packages/core/src/analyze.ts"
+        ],
+        [
+          "US7",
+          "packages/core/src/speckit/requirements.ts"
+        ],
+        [
+          "US7",
+          "packages/core/src/view/selection.ts"
+        ],
+        [
           "shared",
           "apps/web/index.html"
         ],
@@ -399,7 +425,8 @@
         "SC-005",
         "SC-006",
         "SC-007",
-        "SC-008"
+        "SC-008",
+        "SC-009"
       ]
     }
   ],

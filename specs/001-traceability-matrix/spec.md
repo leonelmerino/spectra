@@ -25,6 +25,10 @@
 - Q: Default layout of the dependency graph? → A: By levels: what depends on others on top, foundations at the bottom.
 - Q: One feature at a time or the whole repository? → A: The whole repository, with features as a filter (default: all features). This replaces "one feature at a time" from FR-005.
 - Q: Treemap color with nothing selected? → A: Link state: explicit link, inferred link only, or no link (a gap).
+- Q: How do the constitution and the features relate? → A: Each feature's `plan.md` has a *Constitution Check* table that states, principle by principle, whether the feature complies (PASS, PASS with note, DEFERRED, SIMPLIFIED, JUSTIFIED DEVIATION, FAIL). These rows are explicit feature → principle links. Rows are matched to the current constitution by principle name, not by numeral, because constitutions are amended: relego's older plans cite six principles ("II. CLI-First, No GUI", "VI. Simplicity") and its constitution now has five. Rows that match no current principle are stale references (User Story 7).
+- Q: In what order should the dashboard show things? → A: In SDD order, left to right: constitution, specification, tasks, code. The code (treemap over the dependency graph) comes last. The detail panel spans the bottom.
+- Q: Requirements are hidden behind story toggles. → A: With one feature filtered, its requirements are shown under their stories. With all features, each story shows an explicit "N requirements" control.
+- Q: What does the bar under a story mean? → A: It was unclear. Each story and requirement now states "N files: E explicit, I inferred" in words, with a legend. The bar is kept as a visual cue: its length is files reached relative to the largest story in the feature, blue for explicit and orange for inferred.
 - Q: Does zooming into a folder replace a selected story? → A: No. Found while building the dashboard: replacing it lost the story's highlights exactly when the developer navigates to find its files (US5, scenario 6).
 - Q: Spec formats that deviate from the template (e.g. `(P1)` without `Priority:`, `FR-010 The API…` without bold, lowercase `when/then`)? → A: Accepted as equivalent. Content that matches no pattern is reported as unparsed (Constitution VI).
 
@@ -48,6 +52,7 @@ A repository can be analyzed when it follows Spec Kit's conventions. Spectra che
 | **R3 (should)** | Requirements as `FR-###` (bold or plain), success criteria as `SC-###`, scenarios as numbered Given/When/Then lines | Missing kinds are shown as zero; rows only show stories |
 | **R4 (should)** | `tasks.md` with checkbox tasks `- [ ] T###` (optional letter suffix, e.g. `T002b`, `T102A`), story tags `[US1]` and file paths in the text | No explicit links; the matrix relies on inferred links |
 | **R5 (may)** | Source code in the same repository | No treemap, graph or matrix columns; only the spec is shown |
+| **R6 (may)** | A constitution at `.specify/memory/constitution.md` with principles as `### I. Name` headings, and a *Constitution Check* table in each feature's `plan.md` | No constitution axis, or no links from features to principles |
 
 Spectra never requires a Spec Kit CLI version, agent folders or `.specify/`.
 
@@ -73,11 +78,11 @@ The developer opens Spectra in the browser, then either pastes the URL of a publ
 
 ### User Story 5 - See the traceability dashboard (Priority: P1)
 
-After loading, Spectra shows a dashboard of coordinated views over the whole repository (or the filtered feature):
+After loading, Spectra shows a dashboard of coordinated views over the whole repository (or the filtered feature). The views follow the SDD hierarchy from left to right: constitution (User Story 7), specification, tasks, code. The detail panel spans the bottom.
 
-- **Specification panel**: a tree of features → user stories → requirements and success criteria. Each story and requirement shows a coverage bar: the share of its links that reach code, by provenance.
+- **Specification panel**: a tree of features → user stories → requirements and success criteria. Each story and requirement states how many files it reaches, split into explicit and inferred, in words and as a bar (see Clarifications). With one feature filtered, requirements are shown under their stories; otherwise each story offers an "N requirements" control.
 - **Code treemap**: the hierarchy of code folders and files. Area is lines of code. Color is link state: explicit link, inferred link only, or no link. The developer zooms into a folder and climbs back through a breadcrumb.
-- **Task strip**: the tasks in phase order, marked done or not, colored by story.
+- **Task list**: the tasks by feature and phase, marked done or not.
 - **Detail panel**: what is selected, at its source (User Story 3).
 
 Selecting something in one view highlights what is related in the others:
@@ -97,6 +102,7 @@ Selecting something in one view highlights what is related in the others:
 6. **Given** a selected story, requirement or task, **When** the developer zooms into a folder, **Then** the selection is kept, so its files stay highlighted while navigating. Only with no selection, or with a file or folder selected, does the folder become the selection.
 4. **Given** a feature filter, **When** the developer picks a feature, **Then** all views restrict to that feature's specification and links.
 5. **Given** the dashboard, **When** the developer filters by provenance, **Then** colors and highlights use only links of that provenance.
+7. **Given** one feature filtered, **When** the dashboard shows it, **Then** each story lists its requirements and criteria without further clicks.
 
 ---
 
@@ -123,6 +129,34 @@ The graph and the treemap share the focus and the selection:
 3. **Given** the graph, **When** the developer opens a folder node, **Then** treemap and graph both zoom into it.
 4. **Given** the graph, **When** the developer hovers or selects a node, **Then** its edges and neighbors are highlighted, and a selection propagates to all views.
 5. **Given** a language Spectra cannot read dependencies for, **When** the repository loads, **Then** the graph shows those files without edges and says why.
+
+---
+
+### User Story 7 - Relate the constitution to the features (Priority: P2)
+
+A vertical axis left of the specification panel lists the constitution's principles. Edges in the style of parallel coordinates connect each principle to the features whose plan declares compliance with it:
+- The edge style shows the declared status: pass, pass with a note, deferred or simplified, deviation or fail.
+- A principle's weight (its mark's size) is how many features cite it.
+- A feature's weight is how many principles it cites.
+
+Spectra marks:
+- principles that no feature cites;
+- features without a Constitution Check;
+- stale references, meaning rows that cite a principle the constitution no longer has.
+
+Selecting a principle highlights its features (and, through them, their stories, tasks and code). Selecting a feature highlights its principles.
+
+**Why this priority**: The constitution is the top of the SDD hierarchy. Seeing which principles actually reach the features, and which features carry more of the constitution, shows whether the governing rules are applied or only written.
+
+**Independent Test**: Open relego. Principle "I. Client/Server Separation" connects to the features whose plans cite it with PASS. Feature 011 shows a deviation edge for a technology constraint and notes on II, III and V. Feature 004's row "II. CLI-First, No GUI" appears as a stale reference.
+
+**Acceptance Scenarios**:
+
+1. **Given** a constitution with principles and plans with Constitution Check tables, **When** the repository loads, **Then** the axis lists the principles in order and draws one edge per (feature, principle) row, styled by status.
+2. **Given** a row that names a principle by a different numeral but the same name, **When** it is matched, **Then** it links to the principle with that name.
+3. **Given** a row that names no current principle, **When** it is matched, **Then** it is listed as a stale reference with its plan line.
+4. **Given** the axis, **When** the developer selects a principle, **Then** its features are highlighted in the specification panel and everything else is dimmed.
+5. **Given** a principle no feature cites, or a feature with no Constitution Check, **When** the dashboard is shown, **Then** both are marked as gaps.
 
 ---
 
@@ -229,6 +263,10 @@ Spectra summarizes, and highlights in the dashboard (and in the matrix):
 - **FR-021**: The system MUST derive file → file dependency links (provenance *derived*, evidence = the import or usage line) for JS/TS relative imports, Go imports of packages in the same module, and C# usage of types declared in the repository.
 - **FR-022**: The system MUST show the dependency graph of User Story 6 for the treemap's current folder, laid out by levels, with dependencies to outside folders aggregated, and kept in sync with the treemap's focus and the selection.
 - **FR-023**: Views MUST be derived from the traceability graph only (FR-016), so other clients (e.g. XR) can build the same views.
+- **FR-024**: The system MUST parse the constitution's principles (numeral, name, text, line).
+- **FR-025**: The system MUST parse each plan's Constitution Check table into explicit feature → principle links that carry the declared status and the row as evidence, matching principles by name.
+- **FR-026**: The system MUST show the constitution axis of User Story 7, with weights, status-styled edges, linked selection and constitution gaps (unused principles, features without a check, stale references).
+- **FR-027**: The dashboard MUST order its views by the SDD hierarchy (constitution, specification, tasks, code), show requirements under stories as described in User Story 5, and state coverage in words with a legend.
 
 ### Key Entities
 
@@ -239,6 +277,8 @@ Spectra summarizes, and highlights in the dashboard (and in the matrix):
 - **Link**: from a spec element to a code file, with kind, provenance, evidence, confidence and matched names.
 - **Gap**: an element or file without links, or a dangling file reference.
 - **Dependency**: a link from a code file to a code file it imports or uses, with the line as evidence.
+- **Principle**: a numbered principle of the constitution, with name, text and location.
+- **Compliance link**: from a feature to a principle, stated in the feature's plan, with a status and the table row as evidence.
 - **Focus and selection**: the treemap's current folder, and the element, file, task, link or dependency selected; shared by all views.
 - **Traceability graph**: all of the above in the versioned schema.
 
@@ -254,6 +294,7 @@ Spectra summarizes, and highlights in the dashboard (and in the matrix):
 - **SC-006**: On relego, selecting any element or file updates the highlights in all views within 200 ms.
 - **SC-007**: Dependency links match a hand-made inventory: 100% precision and recall for JS/TS and Go imports in the fixtures, and at least 90% precision on a sample of 20 relego C# files.
 - **SC-008**: From the repository overview, the developer reaches any single file through treemap and graph in at most 4 interactions, for relego (depth up to 6).
+- **SC-009**: Compliance links match a hand-reviewed inventory with 100% precision and recall on relego, paper-repo and Spectra itself, including relego's stale references.
 
 ## Assumptions
 

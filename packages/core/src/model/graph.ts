@@ -1,12 +1,20 @@
 // TraceGraph types. Mirror of specs/001-traceability-matrix/contracts/graph.schema.json.
 
-export const SCHEMA_VERSION = '1.1.0';
+export const SCHEMA_VERSION = '1.2.0';
 
 export type Provenance = 'explicit' | 'derived' | 'inferred';
-export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file';
-export type LinkKind = 'implements' | 'touches' | 'refines' | 'traces' | 'imports';
-export type GapKind = 'unlinked-requirement' | 'unlinked-file' | 'missing-file' | 'missing-artifact';
-export type CheckId = 'R1' | 'R2' | 'R3' | 'R4' | 'R5';
+export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle';
+export type LinkKind = 'implements' | 'touches' | 'refines' | 'traces' | 'imports' | 'complies';
+export type GapKind =
+  | 'unlinked-requirement'
+  | 'unlinked-file'
+  | 'missing-file'
+  | 'missing-artifact'
+  | 'unused-principle'
+  | 'feature-without-check'
+  | 'stale-principle';
+export type ComplianceStatus = 'pass' | 'pass-with-note' | 'deferred' | 'simplified' | 'deviation' | 'fail' | 'other';
+export type CheckId = 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'R6';
 export type SourceKind = 'github' | 'local' | 'fs';
 
 export interface Loc {
@@ -45,12 +53,14 @@ export interface TraceLink {
   provenance: Provenance;
   confidence?: number;
   matched?: string[];
+  /** For `complies` links: the status declared in the plan */
+  status?: ComplianceStatus;
   evidence: Evidence[];
 }
 
 export interface Gap {
   kind: GapKind;
-  featureId: string;
+  featureId?: string;
   nodeId?: string;
   path?: string;
   loc?: Loc;

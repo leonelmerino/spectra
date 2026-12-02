@@ -1,6 +1,6 @@
 # Data Model: Traceability Matrix
 
-The core produces a **TraceGraph** (schema `contracts/graph.schema.json`, version 1.1.0). The web app derives every view (dashboard and matrix) from it and from nothing else (FR-016, FR-023).
+The core produces a **TraceGraph** (schema `contracts/graph.schema.json`, version 1.2.0). The web app derives every view (dashboard and matrix) from it and from nothing else (FR-016, FR-023).
 
 ## RepoSource (runtime, not serialized)
 
@@ -18,7 +18,7 @@ Errors are `SourceError` values with a `reason`: `not-found`, `private-or-missin
 
 ```
 TraceGraph {
-  schemaVersion: "1.1.0"
+  schemaVersion: "1.2.0"
   source: { kind, label, commit?, fileCount? }
   features: Feature[]
   checks: Check[]       // Repository Requirements R1–R5 (FR-017)
@@ -45,6 +45,7 @@ TraceGraph {
 | `criterion` | `001/SC-001` | |
 | `task` | `001/T018` | `done, parallel, storyRef: "US1"\|null, paths: string[], phase` |
 | `file` | `file:backend/src/services/storage.js` | `size, folder, lines` (lines of code, since 1.1.0) |
+| `principle` | `principle:client-server-separation` | `numeral, name` (since 1.2.0). The id is a slug of the name, because numerals change when the constitution is amended. It has no `featureId` |
 
 Rules:
 - Node ids are unique within a graph. `featureId` is set for every non-file node.
@@ -60,6 +61,7 @@ Rules:
 | `touches` | task → file | explicit (path in the task text) |
 | `refines` | requirement → story | inferred (R4.7) |
 | `traces` | requirement → file, story → file | inferred (R4) |
+| `complies` | `feature:<id>` → principle | explicit (R14): from a plan's Constitution Check row; `status` is one of pass, pass-with-note, deferred, simplified, deviation, fail, other; evidence is the row |
 | `imports` | file → file | derived (R11): evidence is the import or usage line; `matched` holds the imported specifier or used type names |
 
 - **Resolving a path named in a task (`touches`)**, in order:
@@ -82,6 +84,9 @@ Rules:
 | `unlinked-file` | A code file no node of the selected feature links to, directly or through a task |
 | `missing-file` | A task names a path that is not in the repository |
 | `missing-artifact` | The feature has no `spec.md` or `tasks.md` |
+| `unused-principle` | A principle no feature's Constitution Check cites (no `featureId`) |
+| `feature-without-check` | A feature whose `plan.md` has no Constitution Check table |
+| `stale-principle` | A Constitution Check row that names a principle the constitution no longer has; `loc` is the row |
 
 ### Check
 `{ id: "R1".."R5", featureId?, met, detail }`. R1 and R5 apply to the repository (no `featureId`). R2–R4 apply to each feature.
@@ -130,6 +135,7 @@ Dashboard state: `{ feature: string | null, provenance: Set<Provenance>, focus: 
   - a file or folder → the elements whose chains reach it, and the tasks that touch it;
   - a task → its story and its files;
   - a link → both ends.
+- **ConstitutionView** (`constitution.ts`): `{ principles: { id, label, weight, gap }, features: { id, weight, hasCheck }, edges: { principle, feature, status, linkId }, stale: { featureId, text, loc } }`. A principle's weight is how many features cite it, and a feature's weight is how many principles it cites. `related` also covers `{ kind: 'principle' }` (its features) and features (their principles).
 - **DependencyView** (`dependencies.ts`): `{ nodes: { id, kind: file | folder | outside, path, level, order, lines, cycle }, edges: { from, to, count, cycle, linkIds } }` for the focus (R12).
 
 ## State transitions (app)

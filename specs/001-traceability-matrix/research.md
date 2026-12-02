@@ -143,3 +143,16 @@ When a folder has a single subfolder and no files of its own, zooming continues 
 The web app only renders them and updates the state.
 
 **Rationale**: Constitution III: any client, such as a future XR client, can rebuild the same views from the graph. Pure functions also make SC-006 (≤ 200 ms) testable without a browser.
+
+## R14. Constitution and Constitution Check
+
+**Decision**:
+- **Principles.** Read them from `.specify/memory/constitution.md` headings `### <numeral>. <Name>` under "Core Principles" (any `##` section whose title contains "Principles").
+- **Compliance rows.** In each `plan.md`, find the first markdown table after a heading that contains "Constitution Check". The principle is the first column; the status is the column whose header contains "Status" (Spectra's own plans put it last).
+- **Matching a row to a principle.** Compare the row's name and the principle names as sets of words: lowercase, numeral and markup removed, words of three or more letters, stopwords dropped. A row matches the principle with the highest overlap coefficient, |A∩B| / min(|A|,|B|), if it is ≥ 0.5. The numeral breaks ties.
+- **Unmatched rows.** If such a row starts with a roman numeral, it is a stale principle reference. Otherwise (e.g. `Tech: SQLite only`, `Exclusion: No auth`) it is a non-principle constraint, kept out of the axis.
+- **Status.** Normalized from the cell text: `fail` → fail, `deviation` → deviation, `deferred` → deferred, `simplified` → simplified, `pass` together with `note` → pass-with-note, `pass` or ✅ → pass, anything else → other.
+
+**Rationale**: Spec Kit's plan template asks every feature to run a Constitution Check, so the links are already written down; they only need reading. Name matching is needed because constitutions are amended. relego's early plans cite "II. CLI-First, No GUI" and "VI. Simplicity Over Premature Generalization", and its current constitution has five principles with "V. Simplicity Over Premature Generalization". The overlap coefficient matches "VI. Simplicity / YAGNI" to it (1 of 2 words), and leaves "CLI-First, No GUI" as stale.
+
+**Alternatives considered**: Matching by numeral, which is wrong after amendments. Inferring links from spec text, which is weaker than what the plans state; it is a later option for features without a check.

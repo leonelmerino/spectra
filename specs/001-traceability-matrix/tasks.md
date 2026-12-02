@@ -199,6 +199,41 @@ description: "Task list for 001 Traceability Matrix"
 
 ---
 
+## Phase 8b: User Story 5 revision - SDD hierarchy and readable coverage (Priority: P1)
+
+**Goal**: Dashboard columns in SDD order (constitution, specification, tasks, code) with the detail at the bottom; requirements visible; coverage stated in words with a legend (Clarifications 2026-12-02).
+
+- [ ] T074 [P] [US5] E2E: the dashboard columns follow the SDD order and a filtered feature shows its requirements, in apps/web/e2e/hierarchy.spec.ts
+- [ ] T075 [P] [US5] Component tests for requirement visibility, coverage in words and the legend in apps/web/src/lib/SpecPanel.test.ts
+- [ ] T076 [US5] Reorder the dashboard into SDD columns with a vertical task list and the detail at the bottom in apps/web/src/lib/Dashboard.svelte and apps/web/src/lib/TaskStrip.svelte
+- [ ] T077 [US5] Show requirements under a filtered feature, explicit "N requirements" controls, coverage in words and a legend in apps/web/src/lib/SpecPanel.svelte
+
+---
+
+## Phase 10: User Story 7 - Relate the constitution to the features (Priority: P2)
+
+**Goal**: A principle axis left of the specification panel, with parallel-coordinates edges to the features whose plans cite each principle, weights, status styles and constitution gaps.
+
+**Independent Test**: In relego, "I. Client/Server Separation" connects to the features citing it; feature 004's "II. CLI-First, No GUI" is listed as stale.
+
+### Tests for User Story 7 ⚠️
+
+- [ ] T078 [P] [US7] Test constitution parsing in packages/core/test/speckit/constitution.test.ts
+- [ ] T079 [P] [US7] Test Constitution Check parsing, name matching, statuses and stale rows in packages/core/test/speckit/constitution-check.test.ts
+- [ ] T080 [P] [US7] Write compliance inventories with an independent script and test them (SC-009, R6) in scripts/constitution_inventory.py, packages/core/test/expected/constitution.json and packages/core/test/speckit/constitution-inventory.test.ts
+- [ ] T081 [P] [US7] Test the constitution view and selection (weights, edges, gaps) in packages/core/test/view/constitution.test.ts
+- [ ] T082 [P] [US7] Component test for ConstitutionAxis in apps/web/src/lib/ConstitutionAxis.test.ts
+- [ ] T083 [P] [US7] E2E: relego constitution axis, principle selection and stale references in apps/web/e2e/constitution.spec.ts
+
+### Implementation for User Story 7
+
+- [ ] T084 [US7] Implement constitution parsing and the R6 check in packages/core/src/speckit/constitution.ts and packages/core/src/speckit/requirements.ts
+- [ ] T085 [US7] Implement Constitution Check parsing and complies links in packages/core/src/speckit/constitution-check.ts and packages/core/src/analyze.ts
+- [ ] T086 [US7] Implement the constitution view and its selection in packages/core/src/view/constitution.ts and packages/core/src/view/selection.ts
+- [ ] T087 [US7] Implement ConstitutionAxis with edges into the specification panel in apps/web/src/lib/ConstitutionAxis.svelte and apps/web/src/lib/Dashboard.svelte
+
+---
+
 ## Phase 9: Polish & Cross-Cutting Concerns
 
 - [ ] T071 [P] Performance tests: 1,000 synthetic files analyzed in ≤ 2 s, and selection on relego in ≤ 200 ms, in packages/core/test/perf.test.ts
@@ -210,7 +245,7 @@ description: "Task list for 001 Traceability Matrix"
 ## Dependencies & Execution Order
 
 - Setup (T001–T005) → Foundational (T006–T012) → US1 → US2 (done).
-- **US5** depends on US1 and on US2's chains (MatrixView logic). **US6** depends on US5 (focus and selection). **US3** and **US4** depend on US5 and are independent of each other.
+- **US5** depends on US1 and on US2's chains (MatrixView logic). **US6** depends on US5 (focus and selection). **US3** and **US4** depend on US5 and are independent of each other. The US5 revision (T074–T077) depends on US3 (detail panel). **US7** depends on the US5 revision (its axis sits left of the specification panel).
 - Within each story: tests first and failing → core → UI → the story's E2E passes.
 
 ## Implementation Strategy (short cycles)
@@ -221,7 +256,8 @@ Each cycle ends with green tests, a commit per task and a push:
 2. **Cycle 2 (done):** US2, the matrix.
 3. **Cycle 3:** US5 → demo: the dashboard with linked selection.
 4. **Cycle 4:** US6 → demo: the dependency graph and top-down navigation.
-5. **Cycle 5:** US3 + US4 → demo: evidence at the line and gaps.
-6. **Cycle 6:** Polish, deploy, live check.
+5. **Cycle 5:** US3 + US4 + the US5 revision → demo: evidence at the line, gaps, SDD-ordered layout.
+6. **Cycle 6:** US7 → demo: the constitution axis.
+7. **Cycle 7:** Polish, deploy, live check.
 
 Feedback between cycles goes into the spec first (a Clarifications entry or new requirements), then into tasks.

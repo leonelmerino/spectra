@@ -88,6 +88,8 @@ packages/core/
 │   │   └── local.ts         # LocalSource (File[] from webkitdirectory)
 │   ├── code/classify.ts     # which paths are code files
 │   ├── speckit/
+│   │   ├── constitution.ts  # principles (R14)
+│   │   ├── constitution-check.ts # plan rows → complies links
 │   │   ├── discover.ts      # features under specs/
 │   │   ├── spec-parser.ts   # stories, scenarios, FR/NFR, SC, unparsed
 │   │   └── tasks-parser.ts  # tasks, tags, paths
@@ -109,6 +111,7 @@ packages/core/
 │       ├── tasks.ts         # task strip
 │       ├── selection.ts     # related ids across views
 │       ├── dependencies.ts  # dependency view + levels layout (R12)
+│       ├── constitution.ts  # principle axis, weights, constitution gaps
 │       └── evidence.ts      # selection → excerpts with lines and highlights
 └── test/
     ├── helpers/fs-source.ts # Node-only source over fixtures/repos/*
@@ -126,6 +129,7 @@ apps/web/
 │       ├── FeaturePicker.svelte
 │       ├── UnparsedList.svelte
 │       ├── Dashboard.svelte  # shared state, layout, tabs (dashboard / matrix)
+│       ├── ConstitutionAxis.svelte
 │       ├── SpecPanel.svelte
 │       ├── Treemap.svelte
 │       ├── DependencyGraph.svelte

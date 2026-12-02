@@ -14,6 +14,7 @@ export const CHECK_NAMES: Record<CheckId, string> = {
   R3: 'Requirements, criteria and scenarios',
   R4: 'Tasks tagged with stories',
   R5: 'Source code',
+  R6: 'Constitution and Constitution Checks',
 };
 
 /** View data derived from the TraceGraph only (FR-016). */
