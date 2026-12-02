@@ -1385,6 +1385,14 @@
       ],
       "explicitLinks": [
         [
+          "US1",
+          "packages/core/src/view/confidence.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/view/confidence.test.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/Dashboard.svelte"
         ],
@@ -1395,17 +1403,13 @@
         [
           "US2",
           "packages/core/src/view/trace-index.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/view/confidence.test.ts"
         ]
       ],
       "missingFiles": [
-        [
-          "T001",
-          "packages/core/test/view/confidence.test.ts"
-        ],
-        [
-          "T002",
-          "packages/core/test/view/confidence.test.ts"
-        ],
         [
           "T003",
           "apps/web/src/lib/ConfidenceView.test.ts"
@@ -1413,10 +1417,6 @@
         [
           "T004",
           "apps/web/e2e/confidence.spec.ts"
-        ],
-        [
-          "T006",
-          "packages/core/src/view/confidence.ts"
         ],
         [
           "T007",
