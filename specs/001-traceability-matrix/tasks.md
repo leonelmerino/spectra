@@ -113,7 +113,7 @@ description: "Task list for 001 Traceability Matrix"
 
 - [X] T037 [P] [US5] Test lines of code per file and the code tree (folder sums, link state per feature and provenance filter) in packages/core/test/view/code-tree.test.ts
 - [X] T038 [P] [US5] Test the spec tree with coverage by provenance and gap marks in packages/core/test/view/spec-tree.test.ts
-- [ ] T039 [P] [US5] Test the task strip and linked selection (story, requirement, file, folder, task) under filters in packages/core/test/view/selection.test.ts
+- [X] T039 [P] [US5] Test the task strip and linked selection (story, requirement, file, folder, task) under filters in packages/core/test/view/selection.test.ts
 - [ ] T040 [P] [US5] Component tests for SpecPanel, Treemap and TaskStrip in apps/web/src/lib/SpecPanel.test.ts, apps/web/src/lib/Treemap.test.ts and apps/web/src/lib/TaskStrip.test.ts
 - [ ] T041 [P] [US5] E2E: relego dashboard, select a story then a file, zoom and breadcrumb, feature filter, matrix tab, in apps/web/e2e/dashboard.spec.ts
 
