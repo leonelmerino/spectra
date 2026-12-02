@@ -93,7 +93,7 @@ description: "Task list for 002 AI-Inferred Links"
 - [X] T031 Remove the AI panel, client, key storage, SDK and their tests from the web app in apps/web/src/lib/ai/, apps/web/src/lib/Dashboard.svelte, apps/web/package.json and apps/web/e2e/
 - [X] T032 Remove request building, prompt, pricing, hashing and applying from the core in packages/core/src/ai/, packages/core/test/ai/ and packages/core/src/index.ts
 - [X] T033 Restore the three-option provenance filter and the detail without AI in packages/core/src/view/trace-index.ts, packages/core/src/view/matrix.ts, packages/core/src/view/evidence.ts, apps/web/src/lib/ProvenanceFilter.svelte, apps/web/src/lib/summary.ts and apps/web/src/lib/DetailPanel.svelte
-- [ ] T034 E2E: opening a repository sends requests to the repository host only in apps/web/e2e/no-external.spec.ts
+- [X] T034 E2E: opening a repository sends requests to the repository host only in apps/web/e2e/no-external.spec.ts
 
 ---
 
