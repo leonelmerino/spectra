@@ -1536,6 +1536,10 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/VocabularyView.svelte"
+        ],
+        [
+          "US1",
           "packages/core/src/analyze.ts"
         ],
         [
@@ -1556,7 +1560,15 @@
         ],
         [
           "US2",
+          "apps/web/e2e/vocabulary.spec.ts"
+        ],
+        [
+          "US2",
           "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/VocabularyView.test.ts"
         ],
         [
           "US2",
@@ -1567,20 +1579,7 @@
           "packages/core/test/contract/graph-schema.test.ts"
         ]
       ],
-      "missingFiles": [
-        [
-          "T003",
-          "apps/web/src/lib/VocabularyView.test.ts"
-        ],
-        [
-          "T004",
-          "apps/web/e2e/vocabulary.spec.ts"
-        ],
-        [
-          "T007",
-          "apps/web/src/lib/VocabularyView.svelte"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",
