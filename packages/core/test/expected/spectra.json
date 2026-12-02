@@ -1540,7 +1540,19 @@
         ],
         [
           "US1",
+          "packages/core/src/links/vocabulary.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/model/graph.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/view/vocabulary.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/links/vocabulary.test.ts"
         ],
         [
           "US2",
@@ -1557,24 +1569,12 @@
       ],
       "missingFiles": [
         [
-          "T001",
-          "packages/core/test/links/vocabulary.test.ts"
-        ],
-        [
           "T003",
           "apps/web/src/lib/VocabularyView.test.ts"
         ],
         [
           "T004",
           "apps/web/e2e/vocabulary.spec.ts"
-        ],
-        [
-          "T005",
-          "packages/core/src/links/vocabulary.ts"
-        ],
-        [
-          "T006",
-          "packages/core/src/view/vocabulary.ts"
         ],
         [
           "T007",
