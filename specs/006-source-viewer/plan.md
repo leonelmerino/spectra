@@ -48,6 +48,7 @@ apps/web/src/lib/SourceDrawer.svelte (+ .test.ts)    # replaces SourceView.svelt
 apps/web/src/lib/Dashboard.svelte                    # owns the drawer
 apps/web/src/lib/DetailPanel.svelte, Treemap.svelte, DependencyGraph.svelte,
   GapSummary.svelte, OverlapView.svelte, EvolutionView.svelte   # onview
+apps/web/src/lib/ViewButton.svelte                   # the "view" button beside a file
 apps/web/src/app.css                                 # token colors, light and dark
 apps/web/e2e/source-viewer.spec.ts
 ```
