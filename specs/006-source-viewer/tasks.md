@@ -8,7 +8,7 @@ description: "Task list for 006 Source Viewer With Syntax Highlighting"
 
 ## Phase 1: Setup
 
-- [ ] T001 Add highlight.js to the web app in apps/web/package.json
+- [X] T001 Add highlight.js to the web app in apps/web/package.json
 
 ## Phase 2: User Story 2 - Colored code (Priority: P1)
 
