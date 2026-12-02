@@ -40,10 +40,25 @@ export interface InferOptions {
   relative?: number;
 }
 
-export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOptions = {}): { links: TraceLink[] } {
-  const theta = opts.theta ?? THETA;
-  const relative = opts.relative ?? RELATIVE;
-  const links: TraceLink[] = [];
+export interface NameScore {
+  path: string;
+  score: number;
+  /** score / the element's maximum achievable score (research.md R4) */
+  confidence: number;
+  /** shared terms, most contributing first */
+  matched: string[];
+}
+
+interface Scoring {
+  files: { file: CodeText; terms: Map<string, number> }[];
+  df: Map<string, number>;
+  maxWeight: Map<string, number>;
+  n: number;
+  elements: TraceNode[];
+  termsOf: Map<string, Map<string, number>>;
+}
+
+function prepare(nodes: TraceNode[], code: CodeText[]): Scoring {
   const files = code.map((f) => ({ file: f, terms: fileTerms(f.path, f.content) }));
   const df = new Map<string, number>();
   const maxWeight = new Map<string, number>();
@@ -53,47 +68,62 @@ export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOpti
       maxWeight.set(t, Math.max(w, maxWeight.get(t) ?? 0));
     }
   }
-  const n = files.length;
-
   const elements = nodes.filter((x) => (x.kind === 'requirement' || x.kind === 'criterion' || x.kind === 'story') && x.loc);
   const termsOf = new Map(elements.map((e) => [e.id, specTerms(elementText(e, nodes))]));
+  return { files, df, maxWeight, n: files.length, elements, termsOf };
+}
+
+function scoreElement(sc: Scoring, e: TraceNode): (NameScore & { file: CodeText })[] {
+  const et = sc.termsOf.get(e.id)!;
+  let max = 0;
+  for (const [t, w] of et) if (sc.df.get(t)) max += w * sc.maxWeight.get(t)! * idfOf(sc.n, sc.df.get(t)!);
+  if (max === 0) return [];
+  return sc.files
+    .map(({ file, terms }) => {
+      const contrib: [string, number][] = [];
+      for (const [t, w] of et) {
+        const wf = terms.get(t);
+        if (wf) contrib.push([t, w * wf * idfOf(sc.n, sc.df.get(t)!)]);
+      }
+      const score = contrib.reduce((s, [, c]) => s + c, 0);
+      contrib.sort((a, b) => b[1] - a[1]);
+      return { file, path: file.path, score, confidence: Math.min(1, score / max), matched: contrib.slice(0, MAX_MATCHED).map(([t]) => t) };
+    })
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score);
+}
+
+/** Name-matching scores of every file that shares names with each story, requirement and criterion (feature 002 candidates). */
+export function nameScores(nodes: TraceNode[], code: CodeText[]): Map<string, NameScore[]> {
+  const sc = prepare(nodes, code);
+  return new Map(sc.elements.map((e) => [e.id, scoreElement(sc, e).map(({ file: _f, ...rest }) => rest)]));
+}
+
+export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOptions = {}): { links: TraceLink[] } {
+  const theta = opts.theta ?? THETA;
+  const relative = opts.relative ?? RELATIVE;
+  const links: TraceLink[] = [];
+  const sc = prepare(nodes, code);
+  const { elements, termsOf } = sc;
 
   for (const e of elements) {
-    const et = termsOf.get(e.id)!;
-    let max = 0;
-    for (const [t, w] of et) if (df.get(t)) max += w * maxWeight.get(t)! * idfOf(n, df.get(t)!);
-    if (max === 0) continue;
-
-    const scored = files
-      .map(({ file, terms }) => {
-        const contrib: [string, number][] = [];
-        for (const [t, w] of et) {
-          const wf = terms.get(t);
-          if (wf) contrib.push([t, w * wf * idfOf(n, df.get(t)!)]);
-        }
-        const score = contrib.reduce((s, [, c]) => s + c, 0);
-        return { file, score, contrib };
-      })
-      .filter((s) => s.score > 0)
-      .sort((a, b) => b.score - a.score);
+    const scored = scoreElement(sc, e);
     const best = scored[0]?.score ?? 0;
-
     for (const s of scored.slice(0, MAX_LINKS_PER_ELEMENT)) {
-      const confidence = Math.min(1, s.score / max);
-      if (confidence < theta || s.score < relative * best) continue;
-      const matched = s.contrib.sort((a, b) => b[1] - a[1]).slice(0, MAX_MATCHED).map(([t]) => t);
-      const to = `file:${s.file.path}`;
+      if (s.confidence < theta || s.score < relative * best) continue;
+      const to = `file:${s.path}`;
       links.push({
         id: `traces:${e.id}->${to}`,
         kind: 'traces',
         from: e.id,
         to,
         provenance: 'inferred',
-        confidence: Math.round(confidence * 100) / 100,
-        matched,
+        method: 'names',
+        confidence: Math.round(s.confidence * 100) / 100,
+        matched: s.matched,
         evidence: [
           { ...e.loc!, excerpt: e.text ?? e.label },
-          { path: s.file.path, ...codeEvidenceLine(s.file, matched) },
+          { path: s.path, ...codeEvidenceLine(s.file, s.matched) },
         ],
       });
     }
