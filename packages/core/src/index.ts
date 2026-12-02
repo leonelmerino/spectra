@@ -12,3 +12,5 @@ export { specTree, type SpecItem } from './view/spec-tree.ts';
 export { taskStrip, type TaskGroup, type TaskItem } from './view/tasks.ts';
 export { related, type Related, type Selection } from './view/selection.ts';
 export { dependencyView, type DepEdge, type DepNode, type DependencyView } from './view/dependencies.ts';
+export { detailFor, highlightRanges, type Detail, type EvidenceItem, type SourceRef } from './view/evidence.ts';
+export { gapSummary, type GapSummary } from './gaps.ts';

@@ -1,5 +1,6 @@
 import { isCodeFile } from './code/classify.ts';
 import { dependencyLinks } from './deps/index.ts';
+import { computeGaps } from './gaps.ts';
 import { explicitLinks } from './links/explicit.ts';
 import { inferLinks } from './links/infer.ts';
 import { SCHEMA_VERSION, type TraceGraph, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
@@ -101,7 +102,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     features,
     nodes,
     links: [...explicit.links, ...inferred.links, ...dependencies],
-    gaps: [],
+    gaps: computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files),
     unparsed,
     checks: evaluateChecks(features, nodes, codeFiles.length),
     warnings,
