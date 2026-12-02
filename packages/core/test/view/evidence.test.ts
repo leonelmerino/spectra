@@ -38,6 +38,20 @@ describe('detailFor', () => {
   });
 });
 
+describe('terms shared with the story (005 FR-002)', () => {
+  it('labels them apart and highlights them only in the code', () => {
+    const g = twoFeatures();
+    const l = g.links.find((x) => x.from === '001/FR-002' && x.kind === 'traces')!;
+    l.matched = ['paper', 'story:search'];
+    l.evidence = [{ path: 'specs/001-x/spec.md', line: 9, excerpt: 'Users add papers' }, { path: 'src/api/add.ts', line: 2, excerpt: 'export function addPaper() { search() }' }];
+    const d = detailFor(indexTrace(g, { feature: '001', provenance: ALL }), { kind: 'element', id: '001/FR-002' });
+    const item = d.items.find((i) => i.file === 'file:src/api/add.ts')!;
+    expect(item.label).toBe('Names in common: paper · with its story: search');
+    expect(item.spec!.highlights).toEqual([[10, 16]]);
+    expect(item.code!.excerpt.slice(...item.code!.highlights[1]!)).toBe('search');
+  });
+});
+
 describe('highlightRanges', () => {
   it('finds matched words (any inflection) and routes in a text', () => {
     const text = 'System MUST create Categories with POST /categories/{id}';

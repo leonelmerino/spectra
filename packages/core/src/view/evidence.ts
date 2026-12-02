@@ -1,4 +1,5 @@
 // Evidence for the detail panel (User Story 3).
+import { STORY_TERM } from '../links/infer.ts';
 import { words } from '../links/terms.ts';
 import type { Evidence, Provenance, TraceLink } from '../model/graph.ts';
 import type { Selection } from './selection.ts';
@@ -71,11 +72,15 @@ function itemOf(c: Chain, links: Map<string, TraceLink>): EvidenceItem {
   const touches = used.find((l) => l.kind === 'touches');
   const path = c.file.slice('file:'.length);
   if (traces) {
-    const m = traces.matched ?? [];
+    const all = traces.matched ?? [];
+    const own = all.filter((t) => !t.startsWith(STORY_TERM));
+    const story = all.filter((t) => t.startsWith(STORY_TERM)).map((t) => t.slice(STORY_TERM.length));
+    const show = (ts: string[]) => ts.slice(0, 4).map((t) => t.replace(/^route:/, '')).join(', ');
+    const label = `Names in common: ${show(own)}${story.length ? ` · with its story: ${show(story)}` : ''}`;
     return {
       from: c.from, file: c.file, provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}),
-      label: `Names in common: ${m.slice(0, 4).map((t) => t.replace(/^route:/, '')).join(', ')}`, linkIds: c.linkIds,
-      spec: ref(traces.evidence[0]!, m), ...(traces.evidence[1] ? { code: ref(traces.evidence[1], m) } : {}),
+      label, linkIds: c.linkIds,
+      spec: ref(traces.evidence[0]!, own), ...(traces.evidence[1] ? { code: ref(traces.evidence[1], [...own, ...story]) } : {}),
     };
   }
   return {
