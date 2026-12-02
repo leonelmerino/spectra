@@ -72,7 +72,7 @@ Example repositories to try:
 
 ## A tour of the views
 
-The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and four tabs: **Dashboard**, **Matrix**, **Overlap** and **Evolution**.
+The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and five tabs: **Dashboard**, **Scorecards**, **Matrix**, **Overlap** and **Evolution**.
 
 ### Dashboard
 
@@ -109,6 +109,18 @@ The main tab shows coordinated views. A selection in one updates all of them.
 ![Evidence for FR-010 of product-api, opened at the code line](docs/screenshots/evidence-product-api.png)
 
 *Requirement FR-010 of feature 002 in product-api names `POST /auth/login`. Spectra links it to the login test, which calls that route, and to `internal/server/router.go`, which registers it. The Selection panel highlights the matching words and opens the router at line 36.*
+
+### Scorecards
+
+One card per feature, side by side, with the same metrics on the same 0–100% scale. Each card shows:
+- **counts:** stories, requirements, criteria and tasks;
+- **bars:** requirements with code (by provenance), stories with code, tasks done, and the share of files reached explicitly;
+- **checks:** R2–R4 and whether the plan has a Constitution Check;
+- **issues:** absent paths, stale principle references, lines not understood and missing artifacts.
+
+Order the cards by build order, least covered first, or most issues first. Clicking a card or an issue opens the dashboard filtered to that feature.
+
+![Scorecards of relego, most issues first](docs/screenshots/scorecards-relego.png)
 
 ### Source viewer
 
@@ -167,6 +179,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **How solid is this traceability?** | The **Show links** filter, and the bar under each story. | product-api's tasks name no files, so all its links are inferred (orange). paper-repo's are mostly explicit (blue). |
 | **Which principles guide which features?** | *Constitution axis*: click a principle or a feature. | relego: each of the 5 principles is cited by 11 features. Feature 001 has no Constitution Check. |
 | **Is the constitution still honored after an amendment?** | *Stale references* under the constitution axis. | relego: 9 Constitution Check rows still cite "II. CLI-First, No GUI", a principle the constitution no longer has. |
+| **Which feature needs attention first?** | **Scorecards** tab, ordered by most issues or least covered. | relego: 007 leads with 29 absent paths; 012 has 0 of 69 tasks checked as done; 016 has the lowest share of requirements with code (61%). |
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
@@ -271,6 +284,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [004 Specification Evolution](specs/004-spec-evolution/spec.md).
 - [005 Better Inferred Links Without AI](specs/005-better-inference/spec.md): HTTP methods in calls and story context, measured on two benchmarks.
 - [006 Source Viewer](specs/006-source-viewer/spec.md): read any file from any view, with syntax highlighting.
+- [007 Feature Scorecards](specs/007-feature-scorecards/spec.md): one card per feature, to compare their health.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

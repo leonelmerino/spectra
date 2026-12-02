@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: option 2 of the proposed visualizations. "Scorecards per feature (small multiples): R1–R6 compliance, % of requirements with code, % of explicit links, absent files, stale principles. Which feature is healthiest and which needs attention?"
 

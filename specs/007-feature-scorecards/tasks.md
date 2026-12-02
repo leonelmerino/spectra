@@ -12,4 +12,4 @@ description: "Task list for 007 Feature Scorecards"
 - [X] T004 [US1] Implement the scorecards view in packages/core/src/view/scorecards.ts
 - [X] T005 [US1] Implement ScorecardsView in apps/web/src/lib/ScorecardsView.svelte
 - [X] T006 [US2] Add the Scorecards tab and its navigation in apps/web/src/lib/Dashboard.svelte
-- [ ] T007 Document the Scorecards tab in README.md
+- [X] T007 Document the Scorecards tab in README.md
