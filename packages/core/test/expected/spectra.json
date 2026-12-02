@@ -622,6 +622,10 @@
         ],
         [
           "shared",
+          "packages/core/src/ai/hash.ts"
+        ],
+        [
+          "shared",
           "packages/core/src/links/infer.ts"
         ],
         [
@@ -638,10 +642,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T006",
-          "packages/core/src/ai/hash.ts"
-        ],
         [
           "T007",
           "packages/core/test/ai/requests.test.ts"

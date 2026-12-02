@@ -24,7 +24,7 @@ description: "Task list for 002 AI-Inferred Links"
 - [X] T003 [P] Test name scores for any file (not only those above θ) in packages/core/test/links/infer.test.ts
 - [X] T004 Export name scores per element and mark name links with method 'names' in packages/core/src/links/infer.ts
 - [X] T005 [P] Test request hashing (stable, model-sensitive, content-sensitive) in packages/core/test/ai/hash.test.ts
-- [ ] T006 Implement request hashing with crypto.subtle in packages/core/src/ai/hash.ts
+- [X] T006 Implement request hashing with crypto.subtle in packages/core/src/ai/hash.ts
 
 ---
 
