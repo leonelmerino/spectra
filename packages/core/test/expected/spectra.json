@@ -230,6 +230,10 @@
         ],
         [
           "US3",
+          "packages/core/src/view/evidence.ts"
+        ],
+        [
+          "US3",
           "packages/core/test/view/evidence.test.ts"
         ],
         [
@@ -243,6 +247,10 @@
         [
           "US4",
           "apps/web/src/lib/SpecPanel.svelte"
+        ],
+        [
+          "US4",
+          "packages/core/src/gaps.ts"
         ],
         [
           "US4",
@@ -447,20 +455,12 @@
       ],
       "missingFiles": [
         [
-          "T064",
-          "packages/core/src/view/evidence.ts"
-        ],
-        [
           "T065",
           "apps/web/src/lib/DetailPanel.svelte"
         ],
         [
           "T065",
           "apps/web/src/lib/SourceView.svelte"
-        ],
-        [
-          "T069",
-          "packages/core/src/gaps.ts"
         ],
         [
           "T070",

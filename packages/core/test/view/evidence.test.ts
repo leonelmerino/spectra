@@ -57,6 +57,6 @@ describe('paper-repo', () => {
     const g = await analyze(fixtureSource('paper-repo'));
     const d = detailFor(indexTrace(g, { feature: null, provenance: ALL }), { kind: 'file', id: 'file:backend/src/services/storage.js' }, { kind: 'element', id: '001/US1' });
     const explicit = d.items.filter((i) => i.provenance === 'explicit');
-    expect(explicit.some((i) => i.spec?.path === 'specs/001-paper-repository/tasks.md' && i.spec.excerpt.includes('T018'))).toBe(true);
+    expect(explicit.some((i) => i.label.startsWith('T018 ') && i.spec?.path === 'specs/001-paper-repository/tasks.md')).toBe(true);
   });
 });

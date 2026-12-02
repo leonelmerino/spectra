@@ -173,7 +173,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Implementation for User Story 3
 
-- [ ] T064 [US3] Implement evidence lookup in packages/core/src/view/evidence.ts
+- [X] T064 [US3] Implement evidence lookup in packages/core/src/view/evidence.ts
 - [ ] T065 [US3] Implement DetailPanel and SourceView in apps/web/src/lib/DetailPanel.svelte and apps/web/src/lib/SourceView.svelte
 
 ---
