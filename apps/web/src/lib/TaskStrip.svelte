@@ -37,10 +37,8 @@
 <style>
   .strip {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    max-height: 9rem;
-    overflow: auto;
+    flex-direction: column;
+    gap: 0.5rem;
   }
   .group {
     display: grid;

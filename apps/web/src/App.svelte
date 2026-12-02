@@ -13,6 +13,7 @@
     | { kind: 'loaded'; graph: TraceGraph };
 
   let app = $state<State>({ kind: 'idle', error: null });
+  let source: RepoSource | null = null;
   /** Feature filter shared by the dashboard and the feature list (null = all features). */
   let selected = $state<string | null>(null);
   const select = (id: string | null) => (selected = id);
@@ -21,7 +22,8 @@
     app = { kind: 'loading', label };
     selected = null;
     try {
-      const graph = await analyze(await open());
+      source = await open();
+      const graph = await analyze(source);
       app = { kind: 'loaded', graph };
       if (graph.features.length === 1) select(graph.features[0]!.id);
     } catch (err) {
@@ -72,7 +74,7 @@
     </section>
 
     {#key graph}
-      <Dashboard {graph} feature={selected} onfeature={select} />
+      <Dashboard {graph} feature={selected} onfeature={select} readFile={(p) => source!.read(p)} />
     {/key}
 
     <h2 class="section">Features</h2>

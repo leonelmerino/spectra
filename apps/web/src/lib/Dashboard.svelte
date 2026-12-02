@@ -2,6 +2,8 @@
   import {
     codeTree,
     dependencyView,
+    detailFor,
+    gapSummary,
     findCodeNode,
     indexTrace,
     related,
@@ -13,6 +15,8 @@
     type TraceGraph,
   } from '@spectra/core';
   import DependencyGraph from './DependencyGraph.svelte';
+  import DetailPanel from './DetailPanel.svelte';
+  import GapSummary from './GapSummary.svelte';
   import Matrix from './Matrix.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -25,8 +29,10 @@
     /** Feature filter, shared with the feature list (null = all features) */
     feature: string | null;
     onfeature: (id: string | null) => void;
+    /** Reads a repository file, for the source view */
+    readFile: (path: string) => Promise<string>;
   }
-  let { graph, feature, onfeature }: Props = $props();
+  let { graph, feature, onfeature, readFile }: Props = $props();
 
   let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
   /** Follows single-folder levels down (a folder with one subfolder and no files), so no click is spent on them. */
@@ -38,6 +44,8 @@
   let focus = $state(descend(''));
   const setFocus = (path: string) => (focus = descend(path));
   let selection = $state<Selection | null>(null);
+  /** The spec element or task selected before a file, so the detail shows the link between them */
+  let context = $state<Selection | null>(null);
   let tab = $state<'dashboard' | 'matrix'>('dashboard');
   let expanded = $state<string[]>([]);
 
@@ -52,17 +60,27 @@
   const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
 
   const selectedId = $derived(selection?.id ?? null);
-  const node = $derived(selection && selection.kind !== 'folder' ? graph.nodes.find((n) => n.id === selection!.id) ?? null : null);
+  const detail = $derived(selection ? detailFor(ix, selection, context) : null);
+  const gaps = $derived(gapSummary(ix));
+  const titleOf = (id: string) => graph.nodes.find((n) => n.id === id)?.text ?? '';
+
+  /** Selecting a spec element or task starts a new context; a file selected after it is read against it. */
+  function select(s: Selection) {
+    if (s.kind === 'file' && selection && (selection.kind === 'element' || selection.kind === 'task')) context = selection;
+    else if (s.kind !== 'file') context = null;
+    selection = s;
+  }
 
   /** Zooming into a folder keeps a selected story, requirement or task, so its files stay highlighted while navigating. */
   function selectFromCode(s: Selection) {
     if (s.kind === 'folder' && selection && (selection.kind === 'element' || selection.kind === 'task')) return;
-    selection = s;
+    select(s);
   }
 
   function setFeature(e: Event) {
     const v = (e.currentTarget as HTMLSelectElement).value;
     selection = null;
+    context = null;
     expanded = [];
     onfeature(v === '' ? null : v);
   }
@@ -90,7 +108,7 @@
     <div class="grid">
       <section class="panel spec" aria-label="Specification">
         <h3>Specification</h3>
-        <SpecPanel items={spec} related={rel} selected={selectedId} onselect={(s) => (selection = s)} />
+        <SpecPanel items={spec} related={context ? related(ix, context) : rel} selected={context?.id ?? selectedId} expandAll={feature !== null} onselect={select} />
       </section>
 
       <section class="panel code" aria-label="Code">
@@ -123,32 +141,29 @@
         />
       </section>
 
-      <section class="panel detail" aria-label="Selection">
-        <h3>Selection</h3>
-        {#if selection}
-          <p class="what">
-            {#if selection.kind === 'folder'}
-              <code>{selection.id || 'repository'}/</code>
-            {:else if node?.kind === 'file'}
-              <code>{node.label}</code> <span class="muted">{node.attrs.lines} lines</span>
-            {:else if node}
-              <span class="muted">{node.id}</span> {node.kind === 'story' ? node.label : node.text}
-            {/if}
-          </p>
-          {#if rel}
-            <p class="muted">
-              {plural(rel.elements.size, 'spec element')} · {plural(rel.files.size, 'file')} · {plural(rel.tasks.size, 'task')}
-            </p>
-          {/if}
-          <button type="button" class="secondary" onclick={() => (selection = null)}>Clear selection</button>
-        {:else}
-          <p class="muted">Select a story, requirement, file or task. Related items light up in every view.</p>
-        {/if}
-      </section>
-
       <section class="panel tasks" aria-label="Tasks">
         <h3>Tasks</h3>
-        <TaskStrip groups={strip} related={rel} selected={selectedId} onselect={(s) => (selection = s)} />
+        <TaskStrip groups={strip} related={rel} selected={selectedId} onselect={select} />
+      </section>
+
+      <section class="panel detail" aria-label="Selection">
+        <h3>
+          Selection
+          {#if selection}
+            <button type="button" class="secondary clear" onclick={() => ((selection = null), (context = null))}>Clear</button>
+          {/if}
+        </h3>
+        {#if rel && selection}
+          <p class="muted">
+            {plural(rel.elements.size, 'spec element')} · {plural(rel.files.size, 'file')} · {plural(rel.tasks.size, 'task')} related
+          </p>
+        {/if}
+        <DetailPanel {detail} {readFile} onselect={select} />
+      </section>
+
+      <section class="panel gaps" aria-label="Gaps">
+        <h3>Gaps</h3>
+        <GapSummary summary={gaps} {titleOf} onselect={select} />
       </section>
     </div>
   {:else if matrix}
@@ -212,18 +227,18 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr) minmax(12rem, 17rem);
+    grid-template-columns: minmax(16rem, 24rem) minmax(11rem, 15rem) minmax(0, 1fr);
     grid-template-areas:
-      'spec code detail'
-      'spec deps detail'
-      'tasks tasks tasks';
+      'spec tasks code'
+      'spec tasks deps'
+      'detail detail gaps';
     gap: 0.75rem;
     align-items: start;
   }
   @media (max-width: 1000px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'code' 'deps' 'spec' 'detail' 'tasks';
+      grid-template-areas: 'spec' 'tasks' 'code' 'deps' 'detail' 'gaps';
     }
   }
   .panel {
@@ -250,6 +265,17 @@
   }
   .tasks {
     grid-area: tasks;
+    align-self: stretch;
+    max-height: 940px;
+    overflow: auto;
+  }
+  .gaps {
+    grid-area: gaps;
+  }
+  .clear {
+    float: right;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.75rem;
   }
   h3 {
     margin: 0 0 0.5rem;
@@ -260,10 +286,6 @@
   .muted {
     color: var(--muted);
     font-weight: 400;
-  }
-  .what {
-    margin: 0 0 0.4rem;
-    overflow-wrap: anywhere;
   }
   .legend {
     margin: 0.4rem 0 0;

@@ -11,7 +11,10 @@ test.describe('US5 revision: SDD hierarchy', () => {
 
     const box = async (name: string) => (await page.getByRole('region', { name, exact: true }).boundingBox())!;
     await expect(page.getByRole('region', { name: 'Code', exact: true })).toBeVisible();
-    const [spec, tasks, code, detail] = await Promise.all(['Specification', 'Tasks', 'Code', 'Selection'].map(box));
+    const spec = await box('Specification');
+    const tasks = await box('Tasks');
+    const code = await box('Code');
+    const detail = await box('Selection');
     expect(spec.x).toBeLessThan(tasks.x);
     expect(tasks.x).toBeLessThan(code.x);
     expect(detail.y).toBeGreaterThan(code.y);
