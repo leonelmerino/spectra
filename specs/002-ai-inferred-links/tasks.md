@@ -15,7 +15,7 @@ description: "Task list for 002 AI-Inferred Links"
 ## Phase 1: Setup
 
 - [X] T001 Add the official Anthropic TypeScript SDK to the web app in apps/web/package.json
-- [ ] T002 [P] Contract test for graph schema 1.3.0 (method, rationale, discarded on links) in packages/core/test/contract/graph-schema.test.ts
+- [X] T002 [P] Contract test for graph schema 1.3.0 (method, rationale, discarded on links) in packages/core/test/contract/graph-schema.test.ts
 
 ---
 
