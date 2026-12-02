@@ -80,9 +80,23 @@ const ROUTER_CALL = /\.(?:Map)?(get|post|put|patch|delete|Get|Post|Put|Patch|Del
 const ATTRIBUTE = /\[(?:Http(Get|Post|Put|Patch|Delete)|Route)\(\s*"([^"]*)"/g;
 const LITERAL = /["'`](\/[A-Za-z0-9_\-{}:<>/.*]*)["'`]/g;
 
-/** Route terms from code: router calls, ASP.NET attributes and route-like string literals. */
+const METHOD_IN_CALL = /\bhttp\.Method(Get|Post|Put|Patch|Delete)\b|["'`](GET|POST|PUT|PATCH|DELETE)["'`]|\bmethod\s*:\s*["'`](GET|POST|PUT|PATCH|DELETE|get|post|put|patch|delete)["'`]/g;
+const PATH_LITERAL = /["'`](\/[A-Za-z0-9_\-{}:<>/.*$]*)/g;
+
+/** Routes called with an explicit method on the same line: `requestJSON(t, http.MethodPost, url+"/auth/login")`, `fetch("/x", { method: "PUT" })` (005 FR-003). */
+function httpCallRoutes(out: string[], content: string) {
+  for (const line of content.split(/\r?\n/)) {
+    const methods = new Set([...line.matchAll(METHOD_IN_CALL)].map((m) => (m[1] ?? m[2] ?? m[3])!.toLowerCase()));
+    if (methods.size !== 1) continue;
+    const [method] = methods;
+    for (const m of line.matchAll(PATH_LITERAL)) pushRoute(out, normalizeRoute(m[1]!.replace(/\$\{[^}]*\}?/g, '*').replace(/\$.*$/, '')), method!);
+  }
+}
+
+/** Route terms from code: router calls, ASP.NET attributes, HTTP calls with a method, and route-like string literals. */
 export function codeRouteTerms(content: string): string[] {
   const out: string[] = [];
+  httpCallRoutes(out, content);
   for (const m of content.matchAll(ROUTER_CALL)) {
     const method = /^(get|post|put|patch|delete)$/i.test(m[1]!) ? m[1]! : null;
     pushRoute(out, normalizeRoute(m[2]!), method);
