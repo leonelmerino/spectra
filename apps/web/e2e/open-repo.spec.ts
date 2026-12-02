@@ -15,8 +15,8 @@ test.describe('US1: open a repository and pick a feature', () => {
 
     await features.filter({ hasText: 'REST API & Storage Layer' }).click();
     const detail = page.getByRole('region', { name: 'Feature 004' });
-    await expect(detail.getByText('5 stories')).toBeVisible();
-    await expect(detail.getByText('22 requirements')).toBeVisible();
+    await expect(detail.getByText('5 stories', { exact: true })).toBeVisible();
+    await expect(detail.getByText('22 requirements', { exact: true })).toBeVisible();
     await expect(detail.getByRole('listitem').filter({ hasText: 'duplicate id US1' })).toContainText('spec.md:188');
 
     await features.filter({ hasText: '001' }).click();
@@ -38,8 +38,8 @@ test.describe('US1: open a repository and pick a feature', () => {
     await expect(features).toHaveCount(1);
     await features.first().click();
     const detail = page.getByRole('region', { name: 'Feature 001' });
-    await expect(detail.getByText('3 stories')).toBeVisible();
-    await expect(detail.getByText('81 tasks')).toBeVisible();
+    await expect(detail.getByText('3 stories', { exact: true })).toBeVisible();
+    await expect(detail.getByText('81 tasks', { exact: true })).toBeVisible();
     await expect(detail.getByRole('listitem').filter({ hasText: 'duplicate id T043' })).toBeVisible();
   });
 });

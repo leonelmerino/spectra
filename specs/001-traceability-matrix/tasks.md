@@ -68,7 +68,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T022 [P] [US1] Implement GitHubSource in packages/core/src/sources/github.ts
 - [X] T023 [P] [US1] Implement LocalSource in packages/core/src/sources/local.ts
 - [X] T024 [US1] Implement the analysis pipeline (source → nodes, features, unparsed) and public API in packages/core/src/analyze.ts and packages/core/src/index.ts
-- [ ] T025 [US1] Implement OpenRepo, FeaturePicker, UnparsedList and the app state machine in apps/web/src/lib/OpenRepo.svelte, apps/web/src/lib/FeaturePicker.svelte, apps/web/src/lib/UnparsedList.svelte, apps/web/src/App.svelte
+- [X] T025 [US1] Implement OpenRepo, FeaturePicker, UnparsedList and the app state machine in apps/web/src/lib/OpenRepo.svelte, apps/web/src/lib/FeaturePicker.svelte, apps/web/src/lib/UnparsedList.svelte, apps/web/src/App.svelte
 
 **Checkpoint**: US1 works on its own
 
