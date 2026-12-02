@@ -93,6 +93,8 @@ For large fixtures (relego: 12 features, ~480 tasks), counts per feature come fr
 
 **Decision**: Squarified treemap from `d3-hierarchy` (runtime dependency of `apps/web`), rendered as absolutely positioned DOM boxes. The treemap shows two levels below the current focus: folders with their children as nested boxes. Zooming into a folder re-lays out its subtree. Area is lines of code, counted in the core as newline-separated lines of each code file.
 
+When a folder has a single subfolder and no files of its own (e.g. relego's root holds only `src/`), zooming continues into that subfolder, so no click is spent on a level that shows nothing new (supports SC-008).
+
 **Rationale**: Squarify is the standard algorithm for readable aspect ratios. `d3-hierarchy` is small (about 10 KB minified), pure and well tested; writing it again buys nothing (Constitution VII). DOM boxes keep selection accessible and testable, like the matrix.
 
 **Alternatives considered**:
@@ -125,7 +127,7 @@ For large fixtures (relego: 12 features, ~480 tasks), counts per feature come fr
 2. Collapse strongly connected components (Tarjan). Members of a cycle share a level, and their edges are marked `cycle`.
 3. Assign levels by longest path: a node that uses nothing is level 0; a node's level is 1 + the highest level among the nodes it uses. Draw the highest level on top, so what depends on others sits above its foundations.
 4. Order nodes within each level by the barycenter of their neighbors, with 4 alternating sweeps to reduce crossings.
-5. If there are more than 60 nodes, the files of the largest subfolders are grouped into their subfolder node until 60 or fewer remain.
+5. If there are more than 60 nodes, the 59 with the most edges stay and the rest are grouped into one "other" node. The focus's children are already folders or files directly inside it, so there is no subfolder left to group by.
 
 **Rationale**: A deterministic layout that is easy to test, needs no dependency, and fits ≤ 60 nodes. ELK (`elkjs`) produces better Sugiyama layouts, but weighs more than 1 MB. It stays an option if measurements demand it.
 
