@@ -1009,6 +1009,115 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "006",
+      "dir": "specs/006-source-viewer",
+      "title": "Source Viewer With Syntax Highlighting",
+      "artifacts": {
+        "spec": "specs/006-source-viewer/spec.md",
+        "tasks": "specs/006-source-viewer/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 7,
+        "requirements": 7,
+        "criteria": 3,
+        "tasks": 8,
+        "taggedTasks": 6
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 26,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 43,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/DependencyGraph.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/DetailPanel.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/EvolutionView.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/GapSummary.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/OverlapView.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/SourceView.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/Treemap.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/app.css"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "highlight.js"
+        ],
+        [
+          "T002",
+          "apps/web/src/lib/source/highlight.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/src/lib/source/highlight.ts"
+        ],
+        [
+          "T004",
+          "apps/web/src/lib/SourceDrawer.test.ts"
+        ],
+        [
+          "T005",
+          "apps/web/e2e/source-viewer.spec.ts"
+        ],
+        [
+          "T006",
+          "apps/web/src/lib/SourceDrawer.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -1089,6 +1198,21 @@
     {
       "id": "R4",
       "featureId": "005",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "006",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "006",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "006",
       "met": true
     },
     {
