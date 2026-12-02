@@ -17,7 +17,7 @@ description: "Task list for 006 Source Viewer With Syntax Highlighting"
 
 ## Phase 3: User Story 1 - Read a file from any view (Priority: P1)
 
-- [ ] T004 [P] [US1] Component test for SourceDrawer (path, line numbers, target line, colors, plain text, read error, Close and Escape) in apps/web/src/lib/SourceDrawer.test.ts
+- [X] T004 [P] [US1] Component test for SourceDrawer (path, line numbers, target line, colors, plain text, read error, Close and Escape) in apps/web/src/lib/SourceDrawer.test.ts
 - [ ] T005 [P] [US1] E2E: open files from the treemap, the dependency graph, evidence, Gaps, Overlap and Evolution in apps/web/e2e/source-viewer.spec.ts
 - [ ] T006 [US1] Implement SourceDrawer in apps/web/src/lib/SourceDrawer.svelte, replacing apps/web/src/lib/SourceView.svelte
 - [ ] T007 [US1] Open the drawer from every view in apps/web/src/lib/Dashboard.svelte, apps/web/src/lib/DetailPanel.svelte, apps/web/src/lib/Treemap.svelte, apps/web/src/lib/DependencyGraph.svelte, apps/web/src/lib/GapSummary.svelte, apps/web/src/lib/OverlapView.svelte and apps/web/src/lib/EvolutionView.svelte

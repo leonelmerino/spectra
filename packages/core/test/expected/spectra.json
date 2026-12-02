@@ -235,10 +235,6 @@
         ],
         [
           "US3",
-          "apps/web/src/lib/SourceView.svelte"
-        ],
-        [
-          "US3",
           "packages/core/src/view/evidence.ts"
         ],
         [
@@ -530,7 +526,12 @@
           "packages/core/vitest.config.ts"
         ]
       ],
-      "missingFiles": [],
+      "missingFiles": [
+        [
+          "T065",
+          "apps/web/src/lib/SourceView.svelte"
+        ]
+      ],
       "criterionIds": [
         "SC-001",
         "SC-002",
@@ -1052,6 +1053,10 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/e2e/source-viewer.spec.ts"
+        ],
+        [
+          "US1",
           "apps/web/src/lib/Dashboard.svelte"
         ],
         [
@@ -1076,7 +1081,11 @@
         ],
         [
           "US1",
-          "apps/web/src/lib/SourceView.svelte"
+          "apps/web/src/lib/SourceDrawer.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/SourceDrawer.test.ts"
         ],
         [
           "US1",
@@ -1101,16 +1110,8 @@
           "highlight.js"
         ],
         [
-          "T004",
-          "apps/web/src/lib/SourceDrawer.test.ts"
-        ],
-        [
-          "T005",
-          "apps/web/e2e/source-viewer.spec.ts"
-        ],
-        [
           "T006",
-          "apps/web/src/lib/SourceDrawer.svelte"
+          "apps/web/src/lib/SourceView.svelte"
         ]
       ],
       "criterionIds": [
