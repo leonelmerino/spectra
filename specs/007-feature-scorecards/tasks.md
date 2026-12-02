@@ -10,6 +10,6 @@ description: "Task list for 007 Feature Scorecards"
 - [X] T002 [P] [US1] Component test for ScorecardsView (cards, bars, "none", checks, issues, orders, clicks) in apps/web/src/lib/ScorecardsView.test.ts
 - [X] T003 [P] [US2] E2E: relego scorecards, order by issues, open 007 in the dashboard in apps/web/e2e/scorecards.spec.ts
 - [X] T004 [US1] Implement the scorecards view in packages/core/src/view/scorecards.ts
-- [ ] T005 [US1] Implement ScorecardsView in apps/web/src/lib/ScorecardsView.svelte
+- [X] T005 [US1] Implement ScorecardsView in apps/web/src/lib/ScorecardsView.svelte
 - [ ] T006 [US2] Add the Scorecards tab and its navigation in apps/web/src/lib/Dashboard.svelte
 - [ ] T007 Document the Scorecards tab in README.md
