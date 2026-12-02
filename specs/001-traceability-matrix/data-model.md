@@ -68,7 +68,7 @@ Rules:
   1. The path, minus a leading `./`, equals a repository file.
   2. The path is a folder (it ends with `/`, or files exist below it). It resolves, but produces no link: folders are not code files.
   3. Exactly one repository file ends with `/<path>`, e.g. `Program.cs` or `Relego.Server/Program.cs`. More than one match is *ambiguous*: no link, and it is not reported as missing.
-  4. Otherwise the path is *missing* (a `missing-file` gap, US4).
+  4. Otherwise the path is *missing* (a `missing-file` gap, US4), but only if it looks like a repository path: it has a file extension or starts with a top-level folder of the repository, and it has no hidden segment (`.env`, `.github/`), which Spectra never reads. Phrases like `arXiv/DBLP/manual` or `p50/p95/p99` are not paths.
 
   Only files that are code files (FR-015) get a `touches` link. A task naming `README.md` resolves, but links to nothing.
 - `provenance` is one of `explicit`, `derived`, `inferred`. `inferred` requires `confidence` in [0, 1] and a non-empty `matched` (Constitution I).
