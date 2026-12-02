@@ -1,0 +1,427 @@
+{
+ "generatedBy": "scripts/constitution_inventory.py, reviewed by hand",
+ "relego": {
+  "principles": [
+   "client-server-separation",
+   "zero-config-onboarding",
+   "local-processing-only",
+   "tests-ship-with-the-code",
+   "simplicity-over-premature-generalization"
+  ],
+  "features": {
+   "001": {
+    "check": false,
+    "links": [],
+    "stale": []
+   },
+   "002": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "003": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "004": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "005": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "006": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "007": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "008": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "009": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   },
+   "011": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass-with-note"
+     ],
+     [
+      "local-processing-only",
+      "pass-with-note"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass-with-note"
+     ]
+    ],
+    "stale": []
+   },
+   "012": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass-with-note"
+     ]
+    ],
+    "stale": []
+   },
+   "016": {
+    "check": true,
+    "links": [
+     [
+      "client-server-separation",
+      "pass"
+     ],
+     [
+      "zero-config-onboarding",
+      "pass"
+     ],
+     [
+      "local-processing-only",
+      "pass"
+     ],
+     [
+      "tests-ship-with-the-code",
+      "pass"
+     ],
+     [
+      "simplicity-over-premature-generalization",
+      "pass"
+     ]
+    ],
+    "stale": [
+     "II. CLI-First, No GUI"
+    ]
+   }
+  }
+ },
+ "paper-repo": {
+  "principles": [
+   "open-access",
+   "metadata-organization",
+   "automatic-citation",
+   "moderation-of-contributions",
+   "comprehensive-documentation"
+  ],
+  "features": {
+   "001": {
+    "check": true,
+    "links": [
+     [
+      "open-access",
+      "pass"
+     ],
+     [
+      "metadata-organization",
+      "pass"
+     ],
+     [
+      "automatic-citation",
+      "deferred"
+     ],
+     [
+      "moderation-of-contributions",
+      "simplified"
+     ],
+     [
+      "comprehensive-documentation",
+      "pass"
+     ]
+    ],
+    "stale": []
+   }
+  }
+ },
+ "product-api": {
+  "principles": [],
+  "features": {
+   "001": {
+    "check": false,
+    "links": [],
+    "stale": []
+   },
+   "002": {
+    "check": false,
+    "links": [],
+    "stale": []
+   },
+   "003": {
+    "check": false,
+    "links": [],
+    "stale": []
+   }
+  }
+ },
+ "spectra": {
+  "principles": [
+   "every-link-declares-its-provenance",
+   "read-only-analysis",
+   "the-model-is-the-contract",
+   "test-first",
+   "fixture-grounded-completion",
+   "tolerant-parsing-visible-gaps",
+   "simplicity"
+  ],
+  "features": {
+   "001": {
+    "check": true,
+    "links": [
+     [
+      "every-link-declares-its-provenance",
+      "pass"
+     ],
+     [
+      "read-only-analysis",
+      "pass"
+     ],
+     [
+      "the-model-is-the-contract",
+      "pass"
+     ],
+     [
+      "test-first",
+      "pass"
+     ],
+     [
+      "fixture-grounded-completion",
+      "pass"
+     ],
+     [
+      "tolerant-parsing-visible-gaps",
+      "pass"
+     ],
+     [
+      "simplicity",
+      "pass"
+     ]
+    ],
+    "stale": []
+   }
+  }
+ }
+}

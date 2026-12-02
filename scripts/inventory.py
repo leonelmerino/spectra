@@ -217,7 +217,11 @@ def main(root, name):
             {'id': 'R3', 'featureId': fid, 'met': bool(reqs) and bool(crits) and scen > 0},
             {'id': 'R4', 'featureId': fid, 'met': len(tl) > 0 and tagged > 0},
         ]
-    checks = [{'id': 'R1', 'met': len(features) > 0}] + checks + [{'id': 'R5', 'met': has_code(root)}]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import constitution_inventory as ci
+    const = ci.inventory(root) if os.path.isdir(os.path.join(root, 'specs')) else {'principles': [], 'features': {}}
+    r6 = bool(const['principles']) and any(f['check'] for f in const['features'].values())
+    checks = [{'id': 'R1', 'met': len(features) > 0}] + checks + [{'id': 'R5', 'met': has_code(root)}, {'id': 'R6', 'met': r6}]
     json.dump({'fixture': name, 'generatedBy': 'scripts/inventory.py, reviewed by hand',
                'features': features, 'checks': checks}, sys.stdout, indent=2, ensure_ascii=False)
     sys.stdout.write('\n')
