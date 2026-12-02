@@ -431,6 +431,14 @@
         ],
         [
           "US7",
+          "packages/core/src/speckit/constitution-check.ts"
+        ],
+        [
+          "US7",
+          "packages/core/src/speckit/constitution.ts"
+        ],
+        [
+          "US7",
           "packages/core/src/speckit/requirements.ts"
         ],
         [
@@ -507,14 +515,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T084",
-          "packages/core/src/speckit/constitution.ts"
-        ],
-        [
-          "T085",
-          "packages/core/src/speckit/constitution-check.ts"
-        ],
         [
           "T086",
           "packages/core/src/view/constitution.ts"

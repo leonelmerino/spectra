@@ -34,7 +34,11 @@ export class SourceError extends Error {
   }
 }
 
-/** Folders never read from any source: VCS data, dependencies and agent tooling. */
+/** Files Spectra reads even though they live in a hidden folder. */
+export const ALWAYS_READ = ['.specify/memory/constitution.md'];
+
+/** Folders never read from any source: VCS data, dependencies and agent tooling (except ALWAYS_READ and the folders leading to it). */
 export function isIgnoredPath(path: string): boolean {
+  if (ALWAYS_READ.some((a) => a === path || a.startsWith(`${path}/`))) return false;
   return path.split('/').some((seg) => seg.startsWith('.') || seg === 'node_modules');
 }
