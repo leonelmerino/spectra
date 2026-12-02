@@ -1161,15 +1161,19 @@
       ],
       "explicitLinks": [
         [
+          "US1",
+          "packages/core/src/view/scorecards.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/view/scorecards.test.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/Dashboard.svelte"
         ]
       ],
       "missingFiles": [
-        [
-          "T001",
-          "packages/core/test/view/scorecards.test.ts"
-        ],
         [
           "T002",
           "apps/web/src/lib/ScorecardsView.test.ts"
@@ -1177,10 +1181,6 @@
         [
           "T003",
           "apps/web/e2e/scorecards.spec.ts"
-        ],
-        [
-          "T004",
-          "packages/core/src/view/scorecards.ts"
         ],
         [
           "T005",
