@@ -291,6 +291,18 @@
           "packages/core/src/analyze.ts"
         ],
         [
+          "US6",
+          "packages/core/test/deps/csharp.test.ts"
+        ],
+        [
+          "US6",
+          "packages/core/test/deps/go.test.ts"
+        ],
+        [
+          "US6",
+          "packages/core/test/deps/js.test.ts"
+        ],
+        [
           "shared",
           "apps/web/index.html"
         ],
