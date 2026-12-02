@@ -5,12 +5,15 @@
 > - **002 AI-Inferred Links:** retirada. Todo el análisis corre en el navegador, sin IA (constitución 1.1.0).
 > - **003 Feature Overlap:** terminada.
 > - **004 Specification Evolution:** terminada.
+> - **005 Better Inferred Links Without AI:** terminada. Métodos HTTP en las llamadas y contexto de la historia; metas bajadas a lo medido (0.64 / 0.78).
+> - **006 Source Viewer:** terminada. Visor de código con colores, desde todas las vistas.
+> - **007 Feature Scorecards**, **008 Requirement Verification**, **009 File Impact**, **010 Confidence Explorer**, **011 Specification Flow**, **012 Specification Vocabulary** y **013 Task Progress:** terminadas. Son las siete visualizaciones propuestas el 2026-12-02, hechas una a una.
 >
 > La arquitectura real difiere de la de abajo:
 > - no hay CLI;
 > - la web es Svelte 5 (no React);
 > - el grafo se calcula en el navegador con `packages/core`, que también corre en Node para los tests;
-> - el contrato es `specs/001-traceability-matrix/contracts/graph.schema.json` (2.0.0).
+> - el contrato es `specs/001-traceability-matrix/contracts/graph.schema.json` (2.1.0).
 >
 > Las fases de abajo quedan como contexto histórico.
 

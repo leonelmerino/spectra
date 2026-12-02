@@ -1,5 +1,7 @@
 # Data Model: Traceability Matrix
 
+> **Current version: 2.1.0.** This document describes 1.2.0. Later changes: 1.3.0 added AI fields on links (feature 002); 2.0.0 removed them when 002 was withdrawn; 2.1.0 added the optional `vocabulary` (feature 012, see its plan). The contract file is authoritative.
+
 The core produces a **TraceGraph** (schema `contracts/graph.schema.json`, version 1.2.0). The web app derives every view (dashboard and matrix) from it and from nothing else (FR-016, FR-023).
 
 ## RepoSource (runtime, not serialized)

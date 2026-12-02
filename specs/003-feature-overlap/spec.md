@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: "Show which features share code: a matrix or chord of the features that touch the same files. In relego, `Program.cs` is touched by several features. It shows coupling, and where a new feature can break an earlier one."
 

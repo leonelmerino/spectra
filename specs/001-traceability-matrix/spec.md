@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft (revised 2026-12-02: the matrix becomes a secondary view of a coordinated dashboard)
+**Status**: Complete (2026-12-02; revised the same day: the matrix becomes a secondary view of a coordinated dashboard)
 
 **Input**: User description: "As a developer using SDD, I open a Spec Kit repository, either a public GitHub URL or a local folder, with no installation or commands. I pick one of its features and see a matrix of specification × code files that shows which files realize each user story and requirement. Links come from what the artifacts state explicitly and from name matching, and each one shows where it comes from. Selecting a requirement, a file or a link opens the source at the exact line. The matrix makes the most common gap visible: requirements that nothing links to."
 

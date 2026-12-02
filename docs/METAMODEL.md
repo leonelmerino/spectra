@@ -1,8 +1,9 @@
 # Metamodelo (borrador)
 
-> **Implementado al 2026-12-02 (contrato 2.0.0):**
+> **Implementado al 2026-12-02 (contrato 2.1.0):**
 > - nodos `principle`, `story`, `scenario`, `requirement`, `criterion`, `task` y `file`;
-> - enlaces `implements` y `touches` (explícitos), `complies` (explícito, desde la Constitution Check de cada plan), `imports` (derivado, desde el código) y `refines` y `traces` (inferidos por nombres).
+> - enlaces `implements` y `touches` (explícitos), `complies` (explícito, desde la Constitution Check de cada plan), `imports` (derivado, desde el código) y `refines` y `traces` (inferidos por nombres);
+> - el vocabulario de términos de la especificación y del código (feature 012), guardado aparte de los enlaces.
 >
 > El resto de esta tabla es la visión: entidades, endpoints, commits, tests y la capa Sistema.
 

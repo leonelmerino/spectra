@@ -38,7 +38,7 @@ Después visualiza ese grafo para navegar la trazabilidad en ambas direcciones y
 
 ## Estado (2026-12-02)
 
-- Construido: features 001 (dashboard de trazabilidad), 003 (solapamiento entre features) y 004 (evolución de la especificación). Publicado en https://leonelmerino.github.io/spectra/.
+- Construido: features 001 (dashboard de trazabilidad), 003 (solapamiento entre features), 004 (evolución de la especificación), 005 (mejor inferencia sin IA), 006 (visor de código) y 007–013 (fichas por feature, verificación con tests, impacto de un archivo, confianza de los enlaces, flujo constitución → código, vocabulario y avance por fase). Publicado en https://leonelmerino.github.io/spectra/.
 - Retirado: la feature 002 (enlaces inferidos con IA). Se construyó y se quitó para que todo el análisis ocurra en el navegador (constitución 1.1.0).
 - Pendiente de la visión: la capa **Sistema** (compilar y ejecutar el sistema analizado) y los commits como fuente de enlaces derivados.
 - El README explica el propósito, el uso, los casos de uso y las preguntas que responde cada vista.

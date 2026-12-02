@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: "Show how the specification and the code grew feature after feature, so that out-of-date specification becomes visible (like the models feature 004 moved). Option A: from the specification alone, without git."
 
