@@ -1,12 +1,14 @@
 <script lang="ts">
   import type { GapSummary, Selection } from '@spectra/core';
+  import ViewButton from './ViewButton.svelte';
 
   interface Props {
     summary: GapSummary;
     titleOf: (id: string) => string;
     onselect: (sel: Selection) => void;
+    onview?: (path: string) => void;
   }
-  let { summary, titleOf, onselect }: Props = $props();
+  let { summary, titleOf, onselect, onview }: Props = $props();
   const LIMIT = 30;
 </script>
 
@@ -25,7 +27,10 @@
     <h4>Code no specification reaches ({summary.files.length})</h4>
     <ul>
       {#each summary.files.slice(0, LIMIT) as id (id)}
-        <li><button type="button" aria-label={id.slice(5)} title={id.slice(5)} onclick={() => onselect({ kind: 'file', id })}>{id.slice(5)}</button></li>
+        <li class="with-view">
+          <button type="button" aria-label={id.slice(5)} title={id.slice(5)} onclick={() => onselect({ kind: 'file', id })}>{id.slice(5)}</button>
+          {#if onview}<ViewButton path={id.slice(5)} {onview} />{/if}
+        </li>
       {/each}
     </ul>
     {#if summary.files.length > LIMIT}<p class="more">and {summary.files.length - LIMIT} more</p>{/if}
@@ -82,6 +87,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     display: block;
+  }
+  .with-view {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
+    min-width: 0;
   }
   .text,
   .more {

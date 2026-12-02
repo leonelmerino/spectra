@@ -21,6 +21,7 @@
   import ConstitutionAxis from './ConstitutionAxis.svelte';
   import DependencyGraph from './DependencyGraph.svelte';
   import DetailPanel from './DetailPanel.svelte';
+  import SourceDrawer from './SourceDrawer.svelte';
   import GapSummary from './GapSummary.svelte';
   import Matrix from './Matrix.svelte';
   import EvolutionView from './EvolutionView.svelte';
@@ -42,6 +43,9 @@
   let { graph, feature, onfeature, readFile }: Props = $props();
 
   let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
+  /** The file shown in the source viewer (feature 006) */
+  let viewing = $state<{ path: string; line: number } | null>(null);
+  const view = (path: string, line = 1) => (viewing = { path, line });
   /** Follows single-folder levels down (a folder with one subfolder and no files), so no click is spent on them. */
   function descend(path: string): string {
     let node = findCodeNode(codeTree(indexTrace(graph, { feature: null, provenance: new Set() })), path);
@@ -163,6 +167,7 @@
           selected={selectedId}
           onfocus={setFocus}
           onselect={selectFromCode}
+          onview={view}
         />
         <p class="legend" aria-hidden="true">
           <span class="sw explicit"></span> explicit <span class="sw inferred"></span> inferred only
@@ -181,6 +186,7 @@
             selectFromCode({ kind: 'folder', id: p });
           }}
           onselect={selectFromCode}
+          onview={view}
         />
       </section>
 
@@ -196,12 +202,12 @@
             {plural(rel.elements.size, 'spec element')} · {plural(rel.files.size, 'file')} · {plural(rel.tasks.size, 'task')} related
           </p>
         {/if}
-        <DetailPanel {detail} {readFile} onselect={select} />
+        <DetailPanel {detail} onselect={select} onview={view} />
       </section>
 
       <section class="panel gaps" aria-label="Gaps">
         <h3>Gaps</h3>
-        <GapSummary summary={gaps} {titleOf} onselect={select} />
+        <GapSummary summary={gaps} {titleOf} onselect={select} onview={view} />
       </section>
     </div>
   {:else if tab === 'evolution'}
@@ -216,6 +222,7 @@
           tab = 'dashboard';
           select({ kind: 'task', id });
         }}
+        onview={view}
       />
     </section>
   {:else if tab === 'overlap'}
@@ -230,6 +237,7 @@
           tab = 'dashboard';
           select({ kind: 'feature', id });
         }}
+        onview={view}
       />
     </section>
   {:else if matrix}
@@ -243,6 +251,7 @@
       />
     </section>
   {/if}
+  <SourceDrawer file={viewing} {readFile} onclose={() => (viewing = null)} />
 </section>
 
 <style>

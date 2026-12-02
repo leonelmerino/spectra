@@ -11,8 +11,10 @@
     height?: number;
     onfocus: (path: string) => void;
     onselect: (sel: Selection) => void;
+    /** Double-click on a file opens it in the source viewer (006) */
+    onview?: (path: string) => void;
   }
-  let { root, focus, related, selected, width = 0, height = 440, onfocus, onselect }: Props = $props();
+  let { root, focus, related, selected, width = 0, height = 440, onfocus, onselect, onview }: Props = $props();
 
   let measured = $state(0);
   const W = $derived(width || measured || 800);
@@ -84,6 +86,7 @@
       aria-label={label(n)}
       title={label(n)}
       onclick={() => choose(n)}
+      ondblclick={() => n.kind === 'file' && onview?.(n.path)}
     >
       {#if (b.depth === 1 && w > 30) || (b.depth === 2 && n.kind === 'folder' && w > 40 && h > 40) || (w > 46 && h > 16 && !(b.depth === 2 && n.kind === 'folder'))}
         <span class="name">{n.kind === 'folder' ? `${n.name}/` : n.name}</span>

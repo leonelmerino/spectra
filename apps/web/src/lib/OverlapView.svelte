@@ -1,12 +1,14 @@
 <script lang="ts">
   import type { FeatureOverlap } from '@spectra/core';
+  import ViewButton from './ViewButton.svelte';
 
   interface Props {
     view: FeatureOverlap;
     onselectfile: (fileId: string) => void;
+    onview?: (path: string) => void;
     onselectfeature: (featureId: string) => void;
   }
-  let { view, onselectfile, onselectfeature }: Props = $props();
+  let { view, onselectfile, onselectfeature, onview }: Props = $props();
 
   let picked = $state<{ a: string; b: string } | null>(null);
 
@@ -85,7 +87,10 @@
         <h4>Shared by {picked.a} and {picked.b} ({pickedFiles.length})</h4>
         <ul>
           {#each pickedFiles as f (f)}
-            <li><button type="button" class="file" aria-label={path(f)} onclick={() => onselectfile(f)}>{path(f)}</button></li>
+            <li class="with-view">
+              <button type="button" class="file" aria-label={path(f)} onclick={() => onselectfile(f)}>{path(f)}</button>
+              {#if onview}<ViewButton path={path(f)} {onview} />{/if}
+            </li>
           {/each}
         </ul>
       </section>
@@ -101,6 +106,7 @@
               <button type="button" class="file" aria-label={`${path(h.file)} · ${plural(h.features.length, 'feature')}`} onclick={() => onselectfile(h.file)}
                 >{path(h.file)}</button
               >
+              {#if onview}<ViewButton path={path(h.file)} {onview} />{/if}
               <span class="chips">
                 {#each h.features as id (id)}<span class="chip">{id}</span>{/each}
               </span>
@@ -221,6 +227,12 @@
     text-align: left;
     cursor: pointer;
     overflow-wrap: anywhere;
+  }
+  .with-view {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
+    min-width: 0;
   }
   .hot {
     display: flex;

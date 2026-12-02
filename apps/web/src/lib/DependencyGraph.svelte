@@ -9,8 +9,10 @@
     height?: number;
     onopen: (path: string) => void;
     onselect: (sel: Selection) => void;
+    /** Double-click on a file opens it in the source viewer (006) */
+    onview?: (path: string) => void;
   }
-  let { view, related, selected, width = 0, height = 360, onopen, onselect }: Props = $props();
+  let { view, related, selected, width = 0, height = 360, onopen, onselect, onview }: Props = $props();
 
   let measured = $state(0);
   let hovered = $state<string | null>(null);
@@ -66,7 +68,8 @@
     onselect(isFile(n) ? { kind: 'file', id: `file:${n.path}` } : { kind: 'folder', id: n.path });
   }
   function open(n: DepNode) {
-    if (n.kind === 'folder') onopen(n.path);
+    if (isFile(n) && n.kind !== 'outside') onview?.(n.path);
+    else if (n.kind === 'folder') onopen(n.path);
     else if (n.kind === 'outside') onopen(isFile(n) ? dirOf(n.path) : n.path);
   }
 

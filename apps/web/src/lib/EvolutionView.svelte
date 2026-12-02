@@ -1,13 +1,15 @@
 <script lang="ts">
   import type { SpecEvolution } from '@spectra/core';
+  import ViewButton from './ViewButton.svelte';
 
   interface Props {
     view: SpecEvolution;
     width?: number;
     onselectfile: (fileId: string) => void;
     onselecttask: (taskId: string) => void;
+    onview?: (path: string) => void;
   }
-  let { view, width = 0, onselectfile, onselecttask }: Props = $props();
+  let { view, width = 0, onselectfile, onselecttask, onview }: Props = $props();
 
   let measured = $state(0);
   let picked = $state<{ kind: 'feature'; id: string } | { kind: 'arc'; from: string; to: string } | null>(null);
@@ -117,6 +119,7 @@
           {#each f.introduced as x (x.file)}
             <li>
               <button type="button" class="file" aria-label={path(x.file)} onclick={() => onselectfile(x.file)}>{path(x.file)}</button>
+              {#if onview}<ViewButton path={path(x.file)} {onview} />{/if}
               {#each x.laterBy as id (id)}<span class="chip">then {id}</span>{/each}
             </li>
           {/each}
@@ -126,6 +129,7 @@
           {#each f.modified as x (x.file)}
             <li>
               <button type="button" class="file" aria-label={path(x.file)} onclick={() => onselectfile(x.file)}>{path(x.file)}</button>
+              {#if onview}<ViewButton path={path(x.file)} {onview} />{/if}
               <span class="chip">from {x.from}</span>
             </li>
           {/each}
@@ -144,7 +148,10 @@
         <p class="muted">Files {pickedArc.from} introduced that {pickedArc.to} changed.</p>
         <ul>
           {#each pickedArc.files as file (file)}
-            <li><button type="button" class="file" aria-label={path(file)} onclick={() => onselectfile(file)}>{path(file)}</button></li>
+            <li>
+              <button type="button" class="file" aria-label={path(file)} onclick={() => onselectfile(file)}>{path(file)}</button>
+              {#if onview}<ViewButton path={path(file)} {onview} />{/if}
+            </li>
           {/each}
         </ul>
       </section>

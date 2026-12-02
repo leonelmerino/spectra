@@ -1,31 +1,13 @@
 <script lang="ts">
   import type { Detail, EvidenceItem, Selection, SourceRef } from '@spectra/core';
-  import SourceView from './SourceView.svelte';
 
   interface Props {
     detail: Detail | null;
-    readFile: (path: string) => Promise<string>;
     onselect: (sel: Selection) => void;
+    /** Opens a file at a line in the source viewer (feature 006) */
+    onview: (path: string, line: number) => void;
   }
-  let { detail, readFile, onselect }: Props = $props();
-
-  let opened = $state<{ path: string; line: number; text: string } | null>(null);
-  let error = $state<string | null>(null);
-
-  $effect(() => {
-    void detail;
-    opened = null;
-    error = null;
-  });
-
-  async function open(r: SourceRef) {
-    error = null;
-    try {
-      opened = { path: r.path, line: r.line, text: await readFile(r.path) };
-    } catch (e) {
-      error = `Could not read ${r.path}: ${(e as Error).message}`;
-    }
-  }
+  let { detail, onselect, onview }: Props = $props();
 
   const badge = (i: EvidenceItem) =>
     i.provenance === 'inferred' && i.confidence !== undefined ? `inferred ${i.confidence.toFixed(2)}` : i.provenance;
@@ -45,7 +27,7 @@
 
 {#snippet refLine(r: SourceRef)}
   <div class="ref">
-    <button type="button" class="open" aria-label={`Open ${r.path} at line ${r.line}`} onclick={() => open(r)}>{base(r.path)}:{r.line}</button>
+    <button type="button" class="open" aria-label={`Open ${r.path} at line ${r.line}`} onclick={() => onview(r.path, r.line)}>{base(r.path)}:{r.line}</button>
     {#if r.excerpt}
       <code class="excerpt">{#each segments(r) as s, i (i)}{#if s.mark}<mark>{s.text}</mark>{:else}{s.text}{/if}{/each}</code>
     {/if}
@@ -76,10 +58,6 @@
         </li>
       {/each}
     </ul>
-  {/if}
-  {#if error}<p class="error" role="alert">{error}</p>{/if}
-  {#if opened}
-    <SourceView path={opened.path} text={opened.text} line={opened.line} onclose={() => (opened = null)} />
   {/if}
 {/if}
 
@@ -166,8 +144,5 @@
     background: var(--inferred-soft);
     color: inherit;
     border-bottom: 2px solid var(--inferred);
-  }
-  .error {
-    color: var(--danger);
   }
 </style>
