@@ -626,6 +626,10 @@
         ],
         [
           "shared",
+          "packages/core/test/ai/hash.test.ts"
+        ],
+        [
+          "shared",
           "packages/core/test/contract/graph-schema.test.ts"
         ],
         [
@@ -634,10 +638,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T005",
-          "packages/core/test/ai/hash.test.ts"
-        ],
         [
           "T006",
           "packages/core/src/ai/hash.ts"
