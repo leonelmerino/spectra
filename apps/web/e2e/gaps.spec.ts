@@ -11,10 +11,10 @@ test.describe('US4: gaps', () => {
     await page.getByRole('checkbox', { name: /^Inferred/ }).uncheck();
     const gaps = page.getByRole('region', { name: 'Gaps' });
     await expect(gaps.getByText('Code no specification reaches (3)')).toBeVisible();
-    await expect(gaps.getByRole('button', { name: 'backend/test-performance.js' })).toBeVisible();
+    await expect(gaps.getByRole('button', { name: 'backend/test-performance.js', exact: true })).toBeVisible();
     await expect(gaps.getByRole('button', { name: /backend\/src\/services\/cache\.js$/ })).toBeVisible();
 
-    await gaps.getByRole('button', { name: 'backend/test-performance.js' }).click();
+    await gaps.getByRole('button', { name: 'backend/test-performance.js', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Selection' })).toContainText('test-performance.js');
   });
 });

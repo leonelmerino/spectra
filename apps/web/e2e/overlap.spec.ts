@@ -20,7 +20,7 @@ test.describe('003: feature overlap', () => {
     await page.getByRole('button', { name: '004 × 005: 11 shared files' }).click();
     await page
       .getByRole('region', { name: 'Shared by 004 and 005' })
-      .getByRole('button', { name: 'src/Relego.Server/Endpoints/SettingsEndpoints.cs' })
+      .getByRole('button', { name: 'src/Relego.Server/Endpoints/SettingsEndpoints.cs', exact: true })
       .click();
     await expect(page.getByRole('tab', { name: 'Dashboard' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('region', { name: 'Selection' })).toContainText('SettingsEndpoints.cs');

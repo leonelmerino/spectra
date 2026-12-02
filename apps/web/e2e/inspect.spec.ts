@@ -16,7 +16,7 @@ test.describe('US3: inspect at the source', () => {
 
     // 2. Open the code behind one of its links.
     await detail.getByRole('button', { name: /^Open backend\/src\/services\/storage\.js at line \d+$/ }).first().click();
-    const source = page.getByRole('region', { name: 'Source backend/src/services/storage.js' });
+    const source = page.getByRole('dialog', { name: 'Source backend/src/services/storage.js' });
     await expect(source).toBeVisible();
     await expect(source.locator('[aria-current="true"] .num')).toHaveText(/^\d+$/);
   });

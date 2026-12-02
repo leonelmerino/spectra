@@ -14,7 +14,8 @@ test.describe('004: specification evolution', () => {
     // Arcs from the same feature overlap; the keyboard reaches each one.
     await page.getByRole('button', { name: '004 → 005: 10 files' }).focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('region', { name: '004 → 005' }).getByRole('button')).toHaveCount(10);
+    // One view button per file (006).
+    await expect(page.getByRole('region', { name: '004 → 005' }).getByRole('button', { name: /^View source of / })).toHaveCount(10);
 
     await page.getByRole('button', { name: /^002 Core Infrastructure:/ }).click();
     await page.getByRole('region', { name: 'Feature 002' }).getByRole('button', { name: 'src/Relego.Core/Models/Highlight.cs — T011' }).click();
