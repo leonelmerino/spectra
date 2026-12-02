@@ -1345,6 +1345,89 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "010",
+      "dir": "specs/010-confidence-explorer",
+      "title": "Confidence Explorer",
+      "artifacts": {
+        "spec": "specs/010-confidence-explorer/spec.md",
+        "tasks": "specs/010-confidence-explorer/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 6,
+        "requirements": 5,
+        "criteria": 3,
+        "tasks": 9,
+        "taggedTasks": 8
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 30,
+          "scenarios": 2
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 45,
+          "scenarios": 4
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005"
+      ],
+      "explicitLinks": [
+        [
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US2",
+          "packages/core/src/view/matrix.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/view/trace-index.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "packages/core/test/view/confidence.test.ts"
+        ],
+        [
+          "T002",
+          "packages/core/test/view/confidence.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/src/lib/ConfidenceView.test.ts"
+        ],
+        [
+          "T004",
+          "apps/web/e2e/confidence.spec.ts"
+        ],
+        [
+          "T006",
+          "packages/core/src/view/confidence.ts"
+        ],
+        [
+          "T007",
+          "apps/web/src/lib/ConfidenceView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -1485,6 +1568,21 @@
     {
       "id": "R4",
       "featureId": "009",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "010",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "010",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "010",
       "met": true
     },
     {
