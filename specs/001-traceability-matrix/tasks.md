@@ -218,7 +218,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Tests for User Story 7 ⚠️
 
-- [ ] T078 [P] [US7] Test constitution parsing in packages/core/test/speckit/constitution.test.ts
+- [X] T078 [P] [US7] Test constitution parsing in packages/core/test/speckit/constitution.test.ts
 - [ ] T079 [P] [US7] Test Constitution Check parsing, name matching, statuses and stale rows in packages/core/test/speckit/constitution-check.test.ts
 - [ ] T080 [P] [US7] Write compliance inventories with an independent script and test them (SC-009, R6) in scripts/constitution_inventory.py, packages/core/test/expected/constitution.json and packages/core/test/speckit/constitution-inventory.test.ts
 - [ ] T081 [P] [US7] Test the constitution view and selection (weights, edges, gaps) in packages/core/test/view/constitution.test.ts

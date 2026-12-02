@@ -12,53 +12,53 @@
       },
       "counts": {
         "stories": 7,
-        "scenarios": 32,
-        "requirements": 27,
+        "scenarios": 34,
+        "requirements": 28,
         "criteria": 9,
-        "tasks": 87,
-        "taggedTasks": 72
+        "tasks": 93,
+        "taggedTasks": 78
       },
       "stories": [
         {
           "id": "US1",
           "priority": "P1",
-          "line": 61,
+          "line": 63,
           "scenarios": 5
         },
         {
           "id": "US5",
           "priority": "P1",
-          "line": 79,
-          "scenarios": 7
+          "line": 81,
+          "scenarios": 9
         },
         {
           "id": "US6",
           "priority": "P2",
-          "line": 109,
+          "line": 113,
           "scenarios": 5
         },
         {
           "id": "US7",
           "priority": "P2",
-          "line": 135,
+          "line": 139,
           "scenarios": 5
         },
         {
           "id": "US2",
           "priority": "P3",
-          "line": 163,
+          "line": 167,
           "scenarios": 4
         },
         {
           "id": "US3",
           "priority": "P2",
-          "line": 184,
+          "line": 188,
           "scenarios": 3
         },
         {
           "id": "US4",
           "priority": "P2",
-          "line": 206,
+          "line": 210,
           "scenarios": 3
         }
       ],
@@ -89,7 +89,8 @@
         "FR-024",
         "FR-025",
         "FR-026",
-        "FR-027"
+        "FR-027",
+        "FR-028"
       ],
       "explicitLinks": [
         [
@@ -278,7 +279,15 @@
         ],
         [
           "US5",
+          "apps/web/e2e/tasks.spec.ts"
+        ],
+        [
+          "US5",
           "apps/web/src/App.svelte"
+        ],
+        [
+          "US5",
+          "apps/web/src/lib/Connectors.test.ts"
         ],
         [
           "US5",
@@ -339,6 +348,10 @@
         [
           "US5",
           "packages/core/test/view/spec-tree.test.ts"
+        ],
+        [
+          "US5",
+          "packages/core/test/view/task-tree.test.ts"
         ],
         [
           "US6",
@@ -402,6 +415,14 @@
         ],
         [
           "US7",
+          "apps/web/e2e/constitution.spec.ts"
+        ],
+        [
+          "US7",
+          "apps/web/src/lib/ConstitutionAxis.test.ts"
+        ],
+        [
+          "US7",
           "apps/web/src/lib/Dashboard.svelte"
         ],
         [
@@ -415,6 +436,26 @@
         [
           "US7",
           "packages/core/src/view/selection.ts"
+        ],
+        [
+          "US7",
+          "packages/core/test/speckit/constitution-check.test.ts"
+        ],
+        [
+          "US7",
+          "packages/core/test/speckit/constitution-inventory.test.ts"
+        ],
+        [
+          "US7",
+          "packages/core/test/speckit/constitution.test.ts"
+        ],
+        [
+          "US7",
+          "packages/core/test/view/constitution.test.ts"
+        ],
+        [
+          "US7",
+          "scripts/constitution_inventory.py"
         ],
         [
           "shared",
@@ -467,38 +508,6 @@
       ],
       "missingFiles": [
         [
-          "T078",
-          "packages/core/test/speckit/constitution.test.ts"
-        ],
-        [
-          "T079",
-          "packages/core/test/speckit/constitution-check.test.ts"
-        ],
-        [
-          "T080",
-          "scripts/constitution_inventory.py"
-        ],
-        [
-          "T080",
-          "packages/core/test/expected/constitution.json"
-        ],
-        [
-          "T080",
-          "packages/core/test/speckit/constitution-inventory.test.ts"
-        ],
-        [
-          "T081",
-          "packages/core/test/view/constitution.test.ts"
-        ],
-        [
-          "T082",
-          "apps/web/src/lib/ConstitutionAxis.test.ts"
-        ],
-        [
-          "T083",
-          "apps/web/e2e/constitution.spec.ts"
-        ],
-        [
           "T084",
           "packages/core/src/speckit/constitution.ts"
         ],
@@ -513,6 +522,10 @@
         [
           "T087",
           "apps/web/src/lib/ConstitutionAxis.svelte"
+        ],
+        [
+          "T093",
+          "apps/web/src/lib/Connectors.svelte"
         ],
         [
           "T071",
@@ -554,6 +567,10 @@
     },
     {
       "id": "R5",
+      "met": true
+    },
+    {
+      "id": "R6",
       "met": true
     }
   ]
