@@ -120,7 +120,7 @@ description: "Task list for 001 Traceability Matrix"
 ### Implementation for User Story 5
 
 - [X] T042 [US5] Count lines of code per file in the pipeline in packages/core/src/analyze.ts
-- [ ] T043 [US5] Implement the code tree in packages/core/src/view/code-tree.ts
+- [X] T043 [US5] Implement the code tree in packages/core/src/view/code-tree.ts
 - [ ] T044 [US5] Implement the spec tree in packages/core/src/view/spec-tree.ts
 - [ ] T045 [US5] Implement the task strip and linked selection in packages/core/src/view/tasks.ts and packages/core/src/view/selection.ts
 - [ ] T046 [US5] Implement SpecPanel, Treemap (d3-hierarchy squarify) and TaskStrip in apps/web/src/lib/SpecPanel.svelte, apps/web/src/lib/Treemap.svelte and apps/web/src/lib/TaskStrip.svelte
