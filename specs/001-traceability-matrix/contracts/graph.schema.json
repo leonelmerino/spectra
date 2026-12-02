@@ -62,7 +62,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[0-9]{3}$"
+            "pattern": "^[0-9]+$"
           },
           "dir": {
             "type": "string"
