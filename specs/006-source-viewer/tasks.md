@@ -24,4 +24,4 @@ description: "Task list for 006 Source Viewer With Syntax Highlighting"
 
 ## Phase 4: Polish
 
-- [ ] T008 Measure SC-002 and SC-003 and document the viewer in README.md
+- [X] T008 Measure SC-002 and SC-003 and document the viewer in README.md

@@ -59,6 +59,7 @@ Spectra only reads. It never changes the repository it analyzes.
 3. Read the checks at the top. They say which [repository requirements](#what-your-repository-needs) are met and what Spectra could not understand.
 4. Pick a feature in the **Feature** filter, or leave **All features**.
 5. Click anything (a principle, a story, a requirement, a task, a file or a folder). The related items light up in every view, and the **Selection** panel explains each link.
+6. Read any file in the **source viewer**: double-click it in the treemap or the dependency graph, press **view** beside it in a list, or click an evidence line.
 
 Example repositories to try:
 
@@ -92,13 +93,13 @@ The main tab shows coordinated views. A selection in one updates all of them.
 - **Code treemap.**
   - Every code file, nested by folder. Area is lines of code.
   - Color is the strongest link that reaches the file: **explicit** (blue), **inferred only** (orange) or **no link** (gray).
-  - Click a folder to zoom in. The breadcrumb takes you back up.
+  - Click a folder to zoom in. The breadcrumb takes you back up. Double-click a file to read it.
 - **Dependencies.**
   - The files and folders inside the current treemap folder, laid out by levels: what uses others on top, foundations at the bottom.
-  - Reads imports of JavaScript/TypeScript, Go and C#. Double-click a node to open it.
+  - Reads imports of JavaScript/TypeScript, Go and C#. Double-click a folder to open it, or a file to read it.
 - **Selection.**
   - Explains every link of the selected item: what it is, why Spectra believes it, and where.
-  - Each evidence line opens the spec, task or code file at that exact line.
+  - Each evidence line opens the spec, task or code file at that exact line, in the source viewer.
 - **Gaps.**
   - Requirements with no code.
   - Code no specification reaches.
@@ -108,6 +109,17 @@ The main tab shows coordinated views. A selection in one updates all of them.
 ![Evidence for FR-010 of product-api, opened at the code line](docs/screenshots/evidence-product-api.png)
 
 *Requirement FR-010 of feature 002 in product-api names `POST /auth/login`. Spectra links it to the login test, which calls that route, and to `internal/server/router.go`, which registers it. The Selection panel highlights the matching words and opens the router at line 36.*
+
+### Source viewer
+
+Every view that shows files can open them in one viewer, docked on the right, without leaving the view:
+- double-click a file in the treemap or the dependency graph;
+- press **view** beside a file in Gaps, Overlap or Evolution;
+- click an evidence line in the Selection panel.
+
+The viewer shows line numbers, brings the cited line into view and highlights it. Code is colored by language, chosen by extension: about 25 languages, including JavaScript/TypeScript, Go, C#, Python, Java, HTML, CSS, SQL and shell. Spec Kit artifacts are colored as Markdown. The colors follow the light and dark themes. Escape closes the viewer.
+
+![The source viewer on product-api's router, at line 36](docs/screenshots/viewer-product-api.png)
 
 ### Matrix
 
@@ -243,7 +255,7 @@ Project layout:
 | Path | What it holds |
 |---|---|
 | `packages/core` | The analysis, as plain TypeScript with no DOM: Spec Kit parsers, link inference, dependencies, the traceability graph (schema in [`graph.schema.json`](specs/001-traceability-matrix/contracts/graph.schema.json)) and the data of every view. It runs in the browser and in Node. |
-| `apps/web` | The Svelte 5 app that draws the views. |
+| `apps/web` | The Svelte 5 app that draws the views. Syntax highlighting uses [highlight.js](https://highlightjs.org/), loaded only when the source viewer first opens. |
 | `specs/` | Spectra's own specification, feature by feature. |
 | `fixtures/` | The script that fetches the example repositories used as test fixtures. |
 | `docs/` | Vision, plan, metamodel and screenshots. |
@@ -258,6 +270,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [003 Feature Overlap](specs/003-feature-overlap/spec.md).
 - [004 Specification Evolution](specs/004-spec-evolution/spec.md).
 - [005 Better Inferred Links Without AI](specs/005-better-inference/spec.md): HTTP methods in calls and story context, measured on two benchmarks.
+- [006 Source Viewer](specs/006-source-viewer/spec.md): read any file from any view, with syntax highlighting.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

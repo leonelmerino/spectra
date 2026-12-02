@@ -51,3 +51,8 @@ apps/web/src/lib/DetailPanel.svelte, Treemap.svelte, DependencyGraph.svelte,
 apps/web/src/app.css                                 # token colors, light and dark
 apps/web/e2e/source-viewer.spec.ts
 ```
+
+## Measurements (T008, 2026-12-02)
+
+- **SC-002:** a 1,999-line TypeScript file is colored in 31 ms, and `Dashboard.svelte` (≈ 260 lines) in 21 ms, in Node on the development laptop. The target is ≤ 300 ms.
+- **SC-003:** the initial bundle grows from 57.5 to 60.1 KB gzip. That includes feature 005's core changes, so the viewer's own share is less than 2.6 KB; the target is < 5 KB. highlight.js and its languages build as a separate chunk (`hljs-*.js`, 43.8 KB gzip), loaded when the viewer first opens.
