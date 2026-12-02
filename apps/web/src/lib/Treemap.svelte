@@ -27,9 +27,11 @@
       .size([W, height])
       .paddingOuter(2)
       .paddingInner(2)
-      .paddingTop((d) => (d.depth === 1 ? 18 : 2))
+      .paddingTop((d) => (d.depth === 1 ? 18 : d.depth === 2 && d.children && d.y1 - d.y0 > 40 ? 14 : 2))
       .round(true)(h);
-    return (h as HierarchyRectangularNode<CodeNode>).descendants().filter((d) => d.depth === 1 || d.depth === 2);
+    return (h as HierarchyRectangularNode<CodeNode>)
+      .descendants()
+      .filter((d) => d.depth === 1 || d.depth === 2 || (d.depth === 3 && d.x1 - d.x0 >= 4 && d.y1 - d.y0 >= 4));
   });
 
   const relatedDirs = $derived.by(() => {
@@ -83,7 +85,7 @@
       title={label(n)}
       onclick={() => choose(n)}
     >
-      {#if (b.depth === 1 && w > 30) || (w > 46 && h > 16)}
+      {#if (b.depth === 1 && w > 30) || (b.depth === 2 && n.kind === 'folder' && w > 40 && h > 40) || (w > 46 && h > 16 && !(b.depth === 2 && n.kind === 'folder'))}
         <span class="name">{n.kind === 'folder' ? `${n.name}/` : n.name}</span>
       {/if}
     </button>
@@ -152,21 +154,29 @@
   .d1.file {
     z-index: 1;
   }
-  .d2.explicit,
-  .d1.file.explicit {
+  .d3 {
+    z-index: 2;
+    font-size: 0.66rem;
+  }
+  .file.explicit,
+  .d3.explicit {
     background: var(--accent-soft);
     border-color: var(--accent);
   }
-  .d2.inferred,
-  .d1.file.inferred {
+  .file.inferred,
+  .d3.inferred {
     background: var(--inferred-soft);
     border-color: var(--inferred);
   }
-  .d2.none,
-  .d1.file.none {
+  .file.none,
+  .d3.none {
     background: var(--surface-2);
   }
   .d2.folder {
+    background: var(--surface);
+    border-style: dashed;
+  }
+  .d3.folder {
     border-style: dashed;
   }
   .box:hover {

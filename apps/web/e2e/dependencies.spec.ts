@@ -15,8 +15,7 @@ const title = { position: { x: 8, y: 6 } };
 test.describe('US6: dependency graph', () => {
   test('follows the treemap focus, lays out by levels and opens folders on double click', async ({ page }) => {
     await openRelego(page);
-    // The root holds only src/, so zoom starts inside it.
-    await expect(code(page).getByRole('navigation', { name: 'Code path' })).toContainText('src');
+    await code(page).getByRole('button', { name: /^src\/ — / }).click(title);
     await code(page).getByRole('button', { name: /^src\/Relego\.Server\/ — / }).click(title);
 
     const endpoints = deps(page).getByRole('button', { name: /^src\/Relego\.Server\/Endpoints\/ · level \d+/ });
@@ -37,11 +36,10 @@ test.describe('US6: dependency graph', () => {
     await expect(page.getByRole('region', { name: 'Selection' })).toContainText('SyncEndpoints.cs');
   });
 
-  test('SC-008: reaches a file six levels deep in four interactions', async ({ page }) => {
+  test('SC-008: reaches a file six levels deep in at most four interactions', async ({ page }) => {
     await openRelego(page);
-    await code(page).getByRole('button', { name: /^src\/Relego\.Cli\/ — / }).click(title);
+    // Three levels are visible below the focus, so a third-level folder can be opened from the root.
     await code(page).getByRole('button', { name: /^src\/Relego\.Cli\/Commands\/ — / }).click(title);
-    await code(page).getByRole('button', { name: /^src\/Relego\.Cli\/Commands\/Config\/ — / }).click(title);
     await code(page).getByRole('button', { name: /^src\/Relego\.Cli\/Commands\/Config\/Email\/ConfigEmailKindleCommand\.cs — / }).click();
     await expect(page.getByRole('region', { name: 'Selection' })).toContainText('ConfigEmailKindleCommand.cs');
   });

@@ -1,6 +1,8 @@
 <script lang="ts">
   import {
     codeTree,
+    dependencyView,
+    findCodeNode,
     indexTrace,
     related,
     specTree,
@@ -10,6 +12,7 @@
     type Selection,
     type TraceGraph,
   } from '@spectra/core';
+  import DependencyGraph from './DependencyGraph.svelte';
   import Matrix from './Matrix.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -26,7 +29,14 @@
   let { graph, feature, onfeature }: Props = $props();
 
   let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
-  let focus = $state('');
+  /** Follows single-folder levels down (a folder with one subfolder and no files), so no click is spent on them. */
+  function descend(path: string): string {
+    let node = findCodeNode(codeTree(indexTrace(graph, { feature: null, provenance: new Set() })), path);
+    while (node && node.kind === 'folder' && node.children.length === 1 && node.children[0]!.kind === 'folder') node = node.children[0]!;
+    return node?.path ?? path;
+  }
+  let focus = $state(descend(''));
+  const setFocus = (path: string) => (focus = descend(path));
   let selection = $state<Selection | null>(null);
   let tab = $state<'dashboard' | 'matrix'>('dashboard');
   let expanded = $state<string[]>([]);
@@ -36,6 +46,7 @@
   const spec = $derived(specTree(ix));
   const strip = $derived(taskStrip(ix));
   const rel = $derived(selection ? related(ix, selection) : null);
+  const deps = $derived(dependencyView(graph, focus));
   const counts = $derived(linkCounts(graph, feature));
   const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
   const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
@@ -89,13 +100,27 @@
           {focus}
           related={rel}
           selected={selectedId}
-          onfocus={(p) => (focus = p)}
+          onfocus={setFocus}
           onselect={selectFromCode}
         />
         <p class="legend" aria-hidden="true">
           <span class="sw explicit"></span> explicit <span class="sw inferred"></span> inferred only
           <span class="sw none"></span> no link
         </p>
+      </section>
+
+      <section class="panel deps" aria-label="Dependencies">
+        <h3>Dependencies <span class="hint">inside {focus || 'the repository'} · top uses bottom · double-click to open</span></h3>
+        <DependencyGraph
+          view={deps}
+          related={rel}
+          selected={selectedId}
+          onopen={(p) => {
+            setFocus(p);
+            selectFromCode({ kind: 'folder', id: p });
+          }}
+          onselect={selectFromCode}
+        />
       </section>
 
       <section class="panel detail" aria-label="Selection">
@@ -190,6 +215,7 @@
     grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr) minmax(12rem, 17rem);
     grid-template-areas:
       'spec code detail'
+      'spec deps detail'
       'tasks tasks tasks';
     gap: 0.75rem;
     align-items: start;
@@ -197,7 +223,7 @@
   @media (max-width: 1000px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'code' 'spec' 'detail' 'tasks';
+      grid-template-areas: 'code' 'deps' 'spec' 'detail' 'tasks';
     }
   }
   .panel {
@@ -209,11 +235,14 @@
   }
   .spec {
     grid-area: spec;
-    max-height: 520px;
+    max-height: 940px;
     overflow: auto;
   }
   .code {
     grid-area: code;
+  }
+  .deps {
+    grid-area: deps;
   }
   .detail {
     grid-area: detail;

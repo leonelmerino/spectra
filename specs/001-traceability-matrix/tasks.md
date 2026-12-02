@@ -153,7 +153,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T057 [P] [US6] Implement C# dependencies in packages/core/src/deps/csharp.ts
 - [X] T058 [US6] Add dependency links to the pipeline in packages/core/src/deps/index.ts and packages/core/src/analyze.ts
 - [X] T059 [US6] Implement the dependency view and levels layout in packages/core/src/view/dependencies.ts
-- [ ] T060 [US6] Implement DependencyGraph and sync it with the dashboard in apps/web/src/lib/DependencyGraph.svelte and apps/web/src/lib/Dashboard.svelte
+- [X] T060 [US6] Implement DependencyGraph and sync it with the dashboard in apps/web/src/lib/DependencyGraph.svelte and apps/web/src/lib/Dashboard.svelte
 
 **Checkpoint**: Treemap and graph navigate the code top-down
 
