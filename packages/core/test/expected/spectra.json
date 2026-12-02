@@ -1312,11 +1312,23 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/ImpactView.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ImpactView.test.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/view/impact.ts"
         ],
         [
           "US1",
           "packages/core/test/view/impact.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/e2e/impact.spec.ts"
         ],
         [
           "US2",
@@ -1327,20 +1339,7 @@
           "fixtures/repos/product-api/internal/server/router.go"
         ]
       ],
-      "missingFiles": [
-        [
-          "T002",
-          "apps/web/src/lib/ImpactView.test.ts"
-        ],
-        [
-          "T003",
-          "apps/web/e2e/impact.spec.ts"
-        ],
-        [
-          "T005",
-          "apps/web/src/lib/ImpactView.svelte"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",
