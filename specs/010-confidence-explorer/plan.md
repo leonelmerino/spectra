@@ -50,3 +50,10 @@ apps/web/src/lib/ConfidenceView.svelte (+ .test.ts)
 apps/web/src/lib/Dashboard.svelte       # threshold state, indicator, tab
 apps/web/e2e/confidence.spec.ts
 ```
+
+## Measurements (T009, 2026-12-02)
+
+- **SC-001:** the bins add up, and kept plus dropped equals the total, at five thresholds on every fixture (core test).
+- **SC-002:** at five thresholds on every fixture, the requirements listed as losing all their code are exactly those Gaps adds (core test).
+- **SC-003:** on relego (1,026 inferred links), moving the minimum to 0.60 updates the tab in 27 ms in Chromium. The target is ≤ 100 ms.
+- **Finding:** in relego, 865 of the 1,026 inferred links (84%) score below 0.50.

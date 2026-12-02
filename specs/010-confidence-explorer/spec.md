@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: option 4 of the proposed visualizations. "A histogram of the confidence of inferred links, with a threshold slider that recomputes live. How much can I trust the orange links? What do I gain or lose with a stricter threshold?"
 
