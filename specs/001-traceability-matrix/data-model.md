@@ -19,8 +19,10 @@ Errors are `SourceError` values with a `reason`: `not-found`, `private-or-missin
 ```
 TraceGraph {
   schemaVersion: "1.0.0"
-  source: { kind, label, commit? }
+  source: { kind, label, commit?, fileCount? }
   features: Feature[]
+  checks: Check[]       // Repository Requirements R1–R5 (FR-017)
+  warnings: Warning[]   // e.g. too-large (> 1,000 files)
   nodes: Node[]
   links: Link[]
   gaps: Gap[]
@@ -72,6 +74,12 @@ Rules:
 | `unlinked-file` | A code file no node of the selected feature links to, directly or through a task |
 | `missing-file` | A task names a path that is not in the repository |
 | `missing-artifact` | The feature has no `spec.md` or `tasks.md` |
+
+### Check
+`{ id: "R1".."R5", featureId?, met, detail }`. R1 and R5 apply to the repository (no `featureId`). R2–R4 apply to each feature.
+
+### Warning
+`{ code: "too-large", message }`
 
 ### Unparsed
 `{ path, line, text, reason }`. The reason is, for example, "line in Requirements section matches no requirement pattern".
