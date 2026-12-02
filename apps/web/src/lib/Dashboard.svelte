@@ -6,6 +6,7 @@
     detailFor,
     featureOverlap,
     featureScorecards,
+    fileImpact,
     verificationView,
     gapSummary,
     findCodeNode,
@@ -29,6 +30,7 @@
   import EvolutionView from './EvolutionView.svelte';
   import ScorecardsView from './ScorecardsView.svelte';
   import VerificationView from './VerificationView.svelte';
+  import ImpactView from './ImpactView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -61,7 +63,10 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  /** The file the Impact tab is centered on (feature 009) */
+  let impactFile = $state<string | null>(null);
+  const showImpact = (fileId: string) => ((impactFile = fileId), (tab = 'impact'));
   let expanded = $state<string[]>([]);
 
   const ix = $derived(indexTrace(graph, { feature, provenance }));
@@ -144,6 +149,7 @@
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
       <button type="button" role="tab" aria-selected={tab === 'scorecards'} onclick={() => (tab = 'scorecards')}>Scorecards</button>
       <button type="button" role="tab" aria-selected={tab === 'verification'} onclick={() => (tab = 'verification')}>Verification</button>
+      <button type="button" role="tab" aria-selected={tab === 'impact'} onclick={() => (tab = 'impact')}>Impact</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
@@ -206,6 +212,10 @@
           {#if selection}
             <button type="button" class="secondary clear" onclick={() => ((selection = null), (context = null))}>Clear</button>
           {/if}
+          {#if selection?.kind === 'file'}
+            {@const fileId = selection.id}
+            <button type="button" class="secondary clear" onclick={() => showImpact(fileId)}>Show impact</button>
+          {/if}
         </h3>
         {#if rel && selection}
           <p class="muted">
@@ -239,6 +249,19 @@
           tab = 'dashboard';
           select({ kind: 'element', id });
         }}
+      />
+    </section>
+  {:else if tab === 'impact'}
+    <section class="panel" aria-label="Impact">
+      <ImpactView
+        impact={impactFile ? fileImpact(ix, impactFile) : null}
+        files={ix.files.map((f) => f.id)}
+        onpick={(id) => (impactFile = id)}
+        onselect={(sel) => {
+          tab = 'dashboard';
+          select(sel);
+        }}
+        onview={view}
       />
     </section>
   {:else if tab === 'evolution'}
