@@ -1427,6 +1427,75 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "011",
+      "dir": "specs/011-spec-flow",
+      "title": "Specification Flow",
+      "artifacts": {
+        "spec": "specs/011-spec-flow/spec.md",
+        "tasks": "specs/011-spec-flow/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 5,
+        "requirements": 4,
+        "criteria": 2,
+        "tasks": 7,
+        "taggedTasks": 6
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 37,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 53,
+          "scenarios": 2
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004"
+      ],
+      "explicitLinks": [
+        [
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "packages/core/test/view/flow.test.ts"
+        ],
+        [
+          "T002",
+          "apps/web/src/lib/FlowView.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/e2e/flow.spec.ts"
+        ],
+        [
+          "T004",
+          "packages/core/src/view/flow.ts"
+        ],
+        [
+          "T005",
+          "apps/web/src/lib/FlowView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002"
+      ]
     }
   ],
   "checks": [
@@ -1582,6 +1651,21 @@
     {
       "id": "R4",
       "featureId": "010",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "011",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "011",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "011",
       "met": true
     },
     {
