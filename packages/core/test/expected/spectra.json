@@ -606,11 +606,23 @@
         ],
         [
           "US1",
+          "apps/web/src/lib/ai/AiPanel.svelte"
+        ],
+        [
+          "US1",
           "apps/web/src/lib/ai/AiPanel.test.ts"
         ],
         [
           "US1",
           "apps/web/src/lib/ai/client.test.ts"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ai/client.ts"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ai/store.ts"
         ],
         [
           "US1",
@@ -653,6 +665,14 @@
           "packages/core/src/view/trace-index.ts"
         ],
         [
+          "US3",
+          "apps/web/src/lib/ai/AiPanel.svelte"
+        ],
+        [
+          "US3",
+          "apps/web/src/lib/ai/store.ts"
+        ],
+        [
           "shared",
           "packages/core/src/ai/hash.ts"
         ],
@@ -678,18 +698,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T014",
-          "apps/web/src/lib/ai/client.ts"
-        ],
-        [
-          "T015",
-          "apps/web/src/lib/ai/store.ts"
-        ],
-        [
-          "T015",
-          "apps/web/src/lib/ai/AiPanel.svelte"
-        ],
         [
           "T016",
           "packages/core/test/ai/apply.test.ts"
@@ -725,14 +733,6 @@
         [
           "T026",
           "apps/web/e2e/ai-cache.spec.ts"
-        ],
-        [
-          "T027",
-          "apps/web/src/lib/ai/store.ts"
-        ],
-        [
-          "T027",
-          "apps/web/src/lib/ai/AiPanel.svelte"
         ]
       ],
       "criterionIds": [
