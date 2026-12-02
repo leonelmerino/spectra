@@ -1,0 +1,89 @@
+import { isCodeFile } from './code/classify.ts';
+import { SCHEMA_VERSION, type TraceGraph, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
+import { isIgnoredPath, type FileEntry, type RepoSource } from './sources/source.ts';
+import { discoverFeatures } from './speckit/discover.ts';
+import { evaluateChecks } from './speckit/requirements.ts';
+import { parseSpec } from './speckit/spec-parser.ts';
+import { parseTasks } from './speckit/tasks-parser.ts';
+
+export const MAX_FILES = 1000;
+const READ_CONCURRENCY = 16;
+
+const byPath = (a: FileEntry, b: FileEntry) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+
+async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
+/** Reads a repository and builds its TraceGraph (data-model.md). */
+export async function analyze(source: RepoSource): Promise<TraceGraph> {
+  const files = (await source.list()).filter((f) => !isIgnoredPath(f.path)).sort(byPath);
+  const warnings: Warning[] = [];
+  if (files.length > MAX_FILES) {
+    warnings.push({
+      code: 'too-large',
+      message: `The repository has ${files.length} files; Spectra supports up to ${MAX_FILES}. Results may be slow.`,
+    });
+  }
+
+  const { features, unparsed: discoverUnparsed } = discoverFeatures(files);
+  const unparsed: Unparsed[] = [...discoverUnparsed];
+  const nodes: TraceNode[] = [];
+
+  const texts = await mapLimit(features, READ_CONCURRENCY, async (f) => ({
+    spec: f.artifacts.spec ? await source.read(f.artifacts.spec) : null,
+    tasks: f.artifacts.tasks ? await source.read(f.artifacts.tasks) : null,
+  }));
+
+  features.forEach((f, i) => {
+    const { spec, tasks } = texts[i]!;
+    if (spec !== null) {
+      const parsed = parseSpec(f.artifacts.spec!, spec, f.id);
+      if (parsed.title) f.title = parsed.title;
+      nodes.push(...parsed.nodes);
+      unparsed.push(...parsed.unparsed);
+    }
+    if (tasks !== null) {
+      const parsed = parseTasks(f.artifacts.tasks!, tasks, f.id);
+      nodes.push(...parsed.nodes);
+      unparsed.push(...parsed.unparsed);
+    }
+  });
+
+  const codeFiles = files.filter((f) => isCodeFile(f.path, f.size));
+  for (const f of codeFiles) {
+    const slash = f.path.lastIndexOf('/');
+    nodes.push({
+      id: `file:${f.path}`,
+      kind: 'file',
+      label: f.path,
+      attrs: { size: f.size, folder: slash < 0 ? '' : f.path.slice(0, slash) },
+    });
+  }
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    source: {
+      kind: source.kind,
+      label: source.label,
+      ...(source.commit ? { commit: source.commit } : {}),
+      fileCount: files.length,
+    },
+    features,
+    nodes,
+    links: [],
+    gaps: [],
+    unparsed,
+    checks: evaluateChecks(features, nodes, codeFiles.length),
+    warnings,
+  };
+}
