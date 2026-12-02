@@ -614,6 +614,18 @@
         ],
         [
           "US1",
+          "packages/core/src/ai/pricing.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/ai/prompt.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/ai/requests.ts"
+        ],
+        [
+          "US1",
           "packages/core/test/ai/prompt.test.ts"
         ],
         [
@@ -646,6 +658,10 @@
         ],
         [
           "shared",
+          "packages/core/src/ai/pricing.ts"
+        ],
+        [
+          "shared",
           "packages/core/src/links/infer.ts"
         ],
         [
@@ -662,18 +678,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T012",
-          "packages/core/src/ai/requests.ts"
-        ],
-        [
-          "T013",
-          "packages/core/src/ai/prompt.ts"
-        ],
-        [
-          "T013",
-          "packages/core/src/ai/pricing.ts"
-        ],
         [
           "T014",
           "apps/web/src/lib/ai/client.ts"
@@ -729,10 +733,6 @@
         [
           "T027",
           "apps/web/src/lib/ai/AiPanel.svelte"
-        ],
-        [
-          "T028",
-          "packages/core/src/ai/pricing.ts"
         ]
       ],
       "criterionIds": [
