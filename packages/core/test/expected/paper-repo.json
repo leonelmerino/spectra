@@ -15,8 +15,8 @@
         "scenarios": 5,
         "requirements": 20,
         "criteria": 4,
-        "tasks": 87,
-        "taggedTasks": 39
+        "tasks": 81,
+        "taggedTasks": 33
       },
       "stories": [
         {

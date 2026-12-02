@@ -147,8 +147,8 @@
         "tasks": "specs/004-rest-api-storage/tasks.md"
       },
       "counts": {
-        "stories": 8,
-        "scenarios": 26,
+        "stories": 5,
+        "scenarios": 22,
         "requirements": 22,
         "criteria": 8,
         "tasks": 39,
@@ -184,24 +184,6 @@
           "priority": "P3",
           "line": 80,
           "scenarios": 4
-        },
-        {
-          "id": "US1",
-          "priority": "P1",
-          "line": 188,
-          "scenarios": 2
-        },
-        {
-          "id": "US2",
-          "priority": "P2",
-          "line": 203,
-          "scenarios": 1
-        },
-        {
-          "id": "US3",
-          "priority": "P3",
-          "line": 217,
-          "scenarios": 1
         }
       ],
       "requirementIds": [

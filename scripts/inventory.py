@@ -33,6 +33,9 @@ def spec_inventory(path):
             title = re.sub(r'^#\s+(Feature Specification:\s*)?', '', line).strip()
         m = STORY.match(line)
         if m:
+            if any(x['id'] == 'US' + m.group(1) for x in stories):
+                current = None  # duplicate story id: first one wins
+                continue
             current = {'id': 'US' + m.group(1), 'title': m.group(2).strip(), 'priority': m.group(3), 'line': n, 'scenarios': 0}
             stories.append(current)
             continue
@@ -54,7 +57,7 @@ def tasks_inventory(path):
     tasks = []
     for line in open(path, encoding='utf-8'):
         m = TASK.match(line)
-        if m:
+        if m and all(t['id'] != m.group(2) for t in tasks):  # duplicate task id: first one wins
             story = re.search(r'\[(US\d+)\]', m.group(3))
             tasks.append({'id': m.group(2), 'done': m.group(1) != ' ',
                           'parallel': '[P]' in m.group(3), 'story': story.group(1) if story else None})

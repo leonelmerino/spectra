@@ -36,7 +36,7 @@ export class FsSource implements RepoSource {
       }
     };
     walk(this.root);
-    return out.sort((a, b) => a.path.localeCompare(b.path));
+    return out.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   }
 
   async read(path: string): Promise<string> {

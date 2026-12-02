@@ -19,7 +19,7 @@ const DEFAULT_SHA = 'a'.repeat(40);
 
 /** A fetch that answers like api.github.com and raw.githubusercontent.com, from directories on disk. */
 export function fakeGitHubFetch(repos: FakeRepo[], opts: FakeOptions = {}): typeof fetch {
-  return async (input: RequestInfo | URL): Promise<Response> => {
+  return async (input: Parameters<typeof fetch>[0]): Promise<Response> => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
     opts.calls?.push(url.href);
     const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
