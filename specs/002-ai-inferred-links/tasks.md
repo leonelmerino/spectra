@@ -89,7 +89,7 @@ description: "Task list for 002 AI-Inferred Links"
 
 **Purpose**: Remove the AI (Constitution 1.1.0). Name matching stays as the only inference.
 
-- [ ] T030 Contract test for graph schema 2.0.0 (no method, rationale or discarded on links) in packages/core/test/contract/graph-schema.test.ts, and the schema in packages/core/src/model/graph.ts
+- [X] T030 Contract test for graph schema 2.0.0 (no method, rationale or discarded on links) in packages/core/test/contract/graph-schema.test.ts, and the schema in packages/core/src/model/graph.ts
 - [X] T031 Remove the AI panel, client, key storage, SDK and their tests from the web app in apps/web/src/lib/ai/, apps/web/src/lib/Dashboard.svelte, apps/web/package.json and apps/web/e2e/
 - [X] T032 Remove request building, prompt, pricing, hashing and applying from the core in packages/core/src/ai/, packages/core/test/ai/ and packages/core/src/index.ts
 - [X] T033 Restore the three-option provenance filter and the detail without AI in packages/core/src/view/trace-index.ts, packages/core/src/view/matrix.ts, packages/core/src/view/evidence.ts, apps/web/src/lib/ProvenanceFilter.svelte, apps/web/src/lib/summary.ts and apps/web/src/lib/DetailPanel.svelte

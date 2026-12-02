@@ -84,7 +84,7 @@ describe('SC-003 on product-api', () => {
   });
 });
 
-describe('nameScores (feature 002, candidates for the AI)', () => {
+describe('nameScores (scores below θ, for future heuristics)', () => {
   it('scores every file sharing names with an element, best first, including those below θ', async () => {
     const { nameScores } = await import('../../src/links/infer.ts');
     const { isCodeFile } = await import('../../src/code/classify.ts');
@@ -99,12 +99,5 @@ describe('nameScores (feature 002, candidates for the AI)', () => {
     expect(scores.length).toBeGreaterThan(linked);
     expect(scores.some((s) => s.confidence < THETA)).toBe(true);
     expect(scores[0]!.matched).toContain('route:post:/auth/login');
-  });
-
-  it('marks name-matching links with method "names"', async () => {
-    const g = await analyze(fixtureSource('product-api'));
-    const traces = g.links.filter((l) => l.kind === 'traces');
-    expect(traces.length).toBeGreaterThan(0);
-    expect(traces.every((l) => l.method === 'names')).toBe(true);
   });
 });

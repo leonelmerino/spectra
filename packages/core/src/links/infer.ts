@@ -118,7 +118,6 @@ export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOpti
         from: e.id,
         to,
         provenance: 'inferred',
-        method: 'names',
         confidence: Math.round(s.confidence * 100) / 100,
         matched: s.matched,
         evidence: [

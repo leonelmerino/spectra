@@ -1,6 +1,6 @@
 // TraceGraph types. Mirror of specs/001-traceability-matrix/contracts/graph.schema.json.
 
-export const SCHEMA_VERSION = '1.3.0';
+export const SCHEMA_VERSION = '2.0.0';
 
 export type Provenance = 'explicit' | 'derived' | 'inferred';
 export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle';
@@ -55,12 +55,6 @@ export interface TraceLink {
   matched?: string[];
   /** For `complies` links: the status declared in the plan */
   status?: ComplianceStatus;
-  /** For inferred links: inferred by name matching or by AI (feature 002) */
-  method?: 'names' | 'ai';
-  /** For AI links: the model's one-sentence explanation */
-  rationale?: string;
-  /** A name-matching link the AI did not confirm; views ignore it */
-  discarded?: { by: 'ai'; reason: string };
   evidence: Evidence[];
 }
 
