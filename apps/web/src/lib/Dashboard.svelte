@@ -6,6 +6,7 @@
     detailFor,
     featureOverlap,
     featureScorecards,
+    taskProgress,
     vocabularyView,
     specFlow,
     type FlowNode,
@@ -39,6 +40,7 @@
   import ConfidenceView from './ConfidenceView.svelte';
   import FlowView from './FlowView.svelte';
   import VocabularyView from './VocabularyView.svelte';
+  import ProgressView from './ProgressView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -71,7 +73,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'progress' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let flowDepth = $state(2);
   /** Opens a flow node in the dashboard (feature 011) */
   function openFlowNode(n: FlowNode) {
@@ -184,6 +186,7 @@
       <button type="button" role="tab" aria-selected={tab === 'confidence'} onclick={() => (tab = 'confidence')}>Confidence</button>
       <button type="button" role="tab" aria-selected={tab === 'flow'} onclick={() => (tab = 'flow')}>Flow</button>
       <button type="button" role="tab" aria-selected={tab === 'vocabulary'} onclick={() => (tab = 'vocabulary')}>Vocabulary</button>
+      <button type="button" role="tab" aria-selected={tab === 'progress'} onclick={() => (tab = 'progress')}>Progress</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
@@ -326,6 +329,16 @@
         onselect={(id) => {
           tab = 'dashboard';
           select({ kind: 'element', id });
+        }}
+      />
+    </section>
+  {:else if tab === 'progress'}
+    <section class="panel" aria-label="Progress">
+      <ProgressView
+        progress={taskProgress(ix)}
+        onselect={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'task', id });
         }}
       />
     </section>
