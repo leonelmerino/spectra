@@ -1467,6 +1467,10 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/FlowView.svelte"
+        ],
+        [
+          "US1",
           "packages/core/src/view/flow.ts"
         ],
         [
@@ -1475,23 +1479,18 @@
         ],
         [
           "US2",
-          "apps/web/src/lib/Dashboard.svelte"
-        ]
-      ],
-      "missingFiles": [
-        [
-          "T002",
-          "apps/web/src/lib/FlowView.test.ts"
-        ],
-        [
-          "T003",
           "apps/web/e2e/flow.spec.ts"
         ],
         [
-          "T005",
-          "apps/web/src/lib/FlowView.svelte"
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/FlowView.test.ts"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002"
