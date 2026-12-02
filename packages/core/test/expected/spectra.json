@@ -226,7 +226,15 @@
         ],
         [
           "US3",
+          "apps/web/src/lib/DetailPanel.svelte"
+        ],
+        [
+          "US3",
           "apps/web/src/lib/DetailPanel.test.ts"
+        ],
+        [
+          "US3",
+          "apps/web/src/lib/SourceView.svelte"
         ],
         [
           "US3",
@@ -239,6 +247,10 @@
         [
           "US4",
           "apps/web/e2e/gaps.spec.ts"
+        ],
+        [
+          "US4",
+          "apps/web/src/lib/GapSummary.svelte"
         ],
         [
           "US4",
@@ -454,18 +466,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T065",
-          "apps/web/src/lib/DetailPanel.svelte"
-        ],
-        [
-          "T065",
-          "apps/web/src/lib/SourceView.svelte"
-        ],
-        [
-          "T070",
-          "apps/web/src/lib/GapSummary.svelte"
-        ],
         [
           "T078",
           "packages/core/test/speckit/constitution.test.ts"
