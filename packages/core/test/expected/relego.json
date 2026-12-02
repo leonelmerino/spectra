@@ -1,0 +1,1223 @@
+{
+  "fixture": "relego",
+  "generatedBy": "scripts/inventory.py, reviewed by hand",
+  "features": [
+    {
+      "id": "001",
+      "dir": "specs/001-sunny-sunday",
+      "title": "Spec: Relego — Kindle Highlights Recap Delivery",
+      "artifacts": {
+        "spec": "specs/001-sunny-sunday/spec.md",
+        "tasks": null
+      },
+      "counts": {
+        "stories": 0,
+        "scenarios": 0,
+        "requirements": 0,
+        "criteria": 0,
+        "tasks": 0,
+        "taggedTasks": 0
+      },
+      "stories": [],
+      "requirementIds": [],
+      "criterionIds": []
+    },
+    {
+      "id": "002",
+      "dir": "specs/002-core-infrastructure",
+      "title": "Core Infrastructure",
+      "artifacts": {
+        "spec": "specs/002-core-infrastructure/spec.md",
+        "tasks": "specs/002-core-infrastructure/tasks.md"
+      },
+      "counts": {
+        "stories": 3,
+        "scenarios": 8,
+        "requirements": 7,
+        "criteria": 4,
+        "tasks": 29,
+        "taggedTasks": 14
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 2
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 25,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P3",
+          "line": 41,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004"
+      ]
+    },
+    {
+      "id": "003",
+      "dir": "specs/003-highlight-parser",
+      "title": "Highlight Parser",
+      "artifacts": {
+        "spec": "specs/003-highlight-parser/spec.md",
+        "tasks": "specs/003-highlight-parser/tasks.md"
+      },
+      "counts": {
+        "stories": 4,
+        "scenarios": 15,
+        "requirements": 11,
+        "criteria": 6,
+        "tasks": 42,
+        "taggedTasks": 32
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 27,
+          "scenarios": 4
+        },
+        {
+          "id": "US3",
+          "priority": "P3",
+          "line": 44,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P4",
+          "line": 60,
+          "scenarios": 4
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006"
+      ]
+    },
+    {
+      "id": "004",
+      "dir": "specs/004-rest-api-storage",
+      "title": "REST API & Storage Layer",
+      "artifacts": {
+        "spec": "specs/004-rest-api-storage/spec.md",
+        "tasks": "specs/004-rest-api-storage/tasks.md"
+      },
+      "counts": {
+        "stories": 8,
+        "scenarios": 26,
+        "requirements": 22,
+        "criteria": 8,
+        "tasks": 39,
+        "taggedTasks": 28
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 27,
+          "scenarios": 5
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 45,
+          "scenarios": 2
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 60,
+          "scenarios": 7
+        },
+        {
+          "id": "US5",
+          "priority": "P3",
+          "line": 80,
+          "scenarios": 4
+        },
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 188,
+          "scenarios": 2
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 203,
+          "scenarios": 1
+        },
+        {
+          "id": "US3",
+          "priority": "P3",
+          "line": 217,
+          "scenarios": 1
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008"
+      ]
+    },
+    {
+      "id": "005",
+      "dir": "specs/005-scheduler-recap-engine",
+      "title": "005 Scheduler + Recap Engine",
+      "artifacts": {
+        "spec": "specs/005-scheduler-recap-engine/spec.md",
+        "tasks": "specs/005-scheduler-recap-engine/tasks.md"
+      },
+      "counts": {
+        "stories": 4,
+        "scenarios": 12,
+        "requirements": 18,
+        "criteria": 5,
+        "tasks": 26,
+        "taggedTasks": 15
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 26,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P1",
+          "line": 42,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P1",
+          "line": 58,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-005-01",
+        "FR-005-02",
+        "FR-005-03",
+        "FR-005-04",
+        "FR-005-05",
+        "FR-005-06",
+        "FR-005-07",
+        "FR-005-08",
+        "FR-005-09",
+        "FR-005-10",
+        "FR-005-11",
+        "FR-005-12",
+        "FR-005-13",
+        "FR-005-14",
+        "FR-005-15",
+        "FR-005-16",
+        "FR-005-17",
+        "FR-005-18"
+      ],
+      "criterionIds": [
+        "SC-005-01",
+        "SC-005-02",
+        "SC-005-03",
+        "SC-005-04",
+        "SC-005-05"
+      ]
+    },
+    {
+      "id": "006",
+      "dir": "specs/006-client-cli",
+      "title": "006 Client CLI",
+      "artifacts": {
+        "spec": "specs/006-client-cli/spec.md",
+        "tasks": "specs/006-client-cli/tasks.md"
+      },
+      "counts": {
+        "stories": 8,
+        "scenarios": 26,
+        "requirements": 23,
+        "criteria": 7,
+        "tasks": 37,
+        "taggedTasks": 26
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 28,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 44,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 60,
+          "scenarios": 2
+        },
+        {
+          "id": "US5",
+          "priority": "P2",
+          "line": 75,
+          "scenarios": 4
+        },
+        {
+          "id": "US6",
+          "priority": "P3",
+          "line": 92,
+          "scenarios": 3
+        },
+        {
+          "id": "US7",
+          "priority": "P2",
+          "line": 108,
+          "scenarios": 3
+        },
+        {
+          "id": "US8",
+          "priority": "P1",
+          "line": 124,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-006-01",
+        "FR-006-02",
+        "FR-006-03",
+        "FR-006-04",
+        "FR-006-05",
+        "FR-006-06",
+        "FR-006-07",
+        "FR-006-08",
+        "FR-006-09",
+        "FR-006-10",
+        "FR-006-11",
+        "FR-006-12",
+        "FR-006-13",
+        "FR-006-14",
+        "FR-006-15",
+        "FR-006-16",
+        "FR-006-17",
+        "FR-006-18",
+        "FR-006-19",
+        "FR-006-20",
+        "FR-006-21",
+        "FR-006-22",
+        "FR-006-23"
+      ],
+      "criterionIds": [
+        "SC-006-01",
+        "SC-006-02",
+        "SC-006-03",
+        "SC-006-04",
+        "SC-006-05",
+        "SC-006-06",
+        "SC-006-07"
+      ]
+    },
+    {
+      "id": "007",
+      "dir": "specs/007-evolve-cli-to-tui",
+      "title": "007 Evolve CLI to TUI",
+      "artifacts": {
+        "spec": "specs/007-evolve-cli-to-tui/spec.md",
+        "tasks": "specs/007-evolve-cli-to-tui/tasks.md"
+      },
+      "counts": {
+        "stories": 9,
+        "scenarios": 54,
+        "requirements": 29,
+        "criteria": 9,
+        "tasks": 36,
+        "taggedTasks": 28
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 28,
+          "scenarios": 7
+        },
+        {
+          "id": "US3",
+          "priority": "P1",
+          "line": 48,
+          "scenarios": 4
+        },
+        {
+          "id": "US9",
+          "priority": "P1",
+          "line": 65,
+          "scenarios": 8
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 86,
+          "scenarios": 8
+        },
+        {
+          "id": "US5",
+          "priority": "P1",
+          "line": 107,
+          "scenarios": 4
+        },
+        {
+          "id": "US6",
+          "priority": "P2",
+          "line": 124,
+          "scenarios": 9
+        },
+        {
+          "id": "US7",
+          "priority": "P3",
+          "line": 146,
+          "scenarios": 5
+        },
+        {
+          "id": "US8",
+          "priority": "P1",
+          "line": 164,
+          "scenarios": 4
+        }
+      ],
+      "requirementIds": [
+        "FR-007-01",
+        "FR-007-02",
+        "FR-007-03",
+        "FR-007-04",
+        "FR-007-05",
+        "FR-007-06",
+        "FR-007-07",
+        "FR-007-08",
+        "FR-007-09",
+        "FR-007-09a",
+        "FR-007-09b",
+        "FR-007-09c",
+        "FR-007-09d",
+        "FR-007-09e",
+        "FR-007-10",
+        "FR-007-11",
+        "FR-007-12",
+        "FR-007-12a",
+        "FR-007-12b",
+        "FR-007-13",
+        "FR-007-14",
+        "FR-007-15",
+        "FR-007-16",
+        "FR-007-16a",
+        "FR-007-17",
+        "FR-007-18",
+        "FR-007-19",
+        "FR-007-20",
+        "FR-007-21"
+      ],
+      "criterionIds": [
+        "SC-007-01",
+        "SC-007-02",
+        "SC-007-03",
+        "SC-007-04",
+        "SC-007-05",
+        "SC-007-06",
+        "SC-007-07",
+        "SC-007-08",
+        "SC-007-09"
+      ]
+    },
+    {
+      "id": "008",
+      "dir": "specs/008-landing-page",
+      "title": "008 Landing Page",
+      "artifacts": {
+        "spec": "specs/008-landing-page/spec.md",
+        "tasks": "specs/008-landing-page/tasks.md"
+      },
+      "counts": {
+        "stories": 7,
+        "scenarios": 25,
+        "requirements": 24,
+        "criteria": 7,
+        "tasks": 47,
+        "taggedTasks": 11
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 10,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 28,
+          "scenarios": 4
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 45,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 61,
+          "scenarios": 2
+        },
+        {
+          "id": "US5",
+          "priority": "P2",
+          "line": 76,
+          "scenarios": 4
+        },
+        {
+          "id": "US6",
+          "priority": "P3",
+          "line": 93,
+          "scenarios": 3
+        },
+        {
+          "id": "US7",
+          "priority": "P2",
+          "line": 109,
+          "scenarios": 4
+        }
+      ],
+      "requirementIds": [
+        "FR-008-01",
+        "FR-008-02",
+        "FR-008-03",
+        "FR-008-04",
+        "FR-008-05",
+        "FR-008-06",
+        "FR-008-07",
+        "FR-008-08",
+        "FR-008-09",
+        "FR-008-10",
+        "FR-008-11",
+        "FR-008-12",
+        "FR-008-13",
+        "FR-008-14",
+        "FR-008-15",
+        "FR-008-16",
+        "FR-008-17",
+        "FR-008-18",
+        "FR-008-19",
+        "FR-008-20",
+        "FR-008-21",
+        "FR-008-22",
+        "FR-008-23",
+        "FR-008-24"
+      ],
+      "criterionIds": [
+        "SC-008-01",
+        "SC-008-02",
+        "SC-008-03",
+        "SC-008-04",
+        "SC-008-05",
+        "SC-008-06",
+        "SC-008-07"
+      ]
+    },
+    {
+      "id": "009",
+      "dir": "specs/009-email-delivery",
+      "title": "009 Email Delivery",
+      "artifacts": {
+        "spec": "specs/009-email-delivery/spec.md",
+        "tasks": "specs/009-email-delivery/tasks.md"
+      },
+      "counts": {
+        "stories": 8,
+        "scenarios": 42,
+        "requirements": 23,
+        "criteria": 10,
+        "tasks": 34,
+        "taggedTasks": 30
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 11,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 28,
+          "scenarios": 5
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 46,
+          "scenarios": 4
+        },
+        {
+          "id": "US4",
+          "priority": "P1",
+          "line": 63,
+          "scenarios": 4
+        },
+        {
+          "id": "US5",
+          "priority": "P1",
+          "line": 80,
+          "scenarios": 4
+        },
+        {
+          "id": "US6",
+          "priority": "P2",
+          "line": 97,
+          "scenarios": 5
+        },
+        {
+          "id": "US7",
+          "priority": "P1",
+          "line": 115,
+          "scenarios": 9
+        },
+        {
+          "id": "US8",
+          "priority": "P2",
+          "line": 137,
+          "scenarios": 7
+        }
+      ],
+      "requirementIds": [
+        "FR-009-01",
+        "FR-009-02",
+        "FR-009-03",
+        "FR-009-04",
+        "FR-009-05",
+        "FR-009-05b",
+        "FR-009-06",
+        "FR-009-07",
+        "FR-009-08",
+        "FR-009-09",
+        "FR-009-10",
+        "FR-009-11",
+        "FR-009-12",
+        "FR-009-13",
+        "FR-009-14",
+        "FR-009-15",
+        "FR-009-16",
+        "FR-009-17",
+        "FR-009-18",
+        "FR-009-19",
+        "FR-009-20",
+        "FR-009-21",
+        "FR-009-22"
+      ],
+      "criterionIds": [
+        "SC-009-01",
+        "SC-009-02",
+        "SC-009-03",
+        "SC-009-04",
+        "SC-009-05",
+        "SC-009-06",
+        "SC-009-07",
+        "SC-009-08",
+        "SC-009-09",
+        "SC-009-10"
+      ]
+    },
+    {
+      "id": "011",
+      "dir": "specs/011-kindle-background-sync",
+      "title": "Kindle Background Synchronization",
+      "artifacts": {
+        "spec": "specs/011-kindle-background-sync/spec.md",
+        "tasks": "specs/011-kindle-background-sync/tasks.md"
+      },
+      "counts": {
+        "stories": 5,
+        "scenarios": 21,
+        "requirements": 31,
+        "criteria": 14,
+        "tasks": 70,
+        "taggedTasks": 43
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 18,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 34,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 50,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P1",
+          "line": 64,
+          "scenarios": 5
+        },
+        {
+          "id": "US5",
+          "priority": "P1",
+          "line": 82,
+          "scenarios": 7
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-029",
+        "FR-030",
+        "FR-031"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-011",
+        "SC-012",
+        "SC-013",
+        "SC-014"
+      ]
+    },
+    {
+      "id": "012",
+      "dir": "specs/012-reading-annotations",
+      "title": "Reading Annotations, Notes, Chapters, and Tags",
+      "artifacts": {
+        "spec": "specs/012-reading-annotations/spec.md",
+        "tasks": "specs/012-reading-annotations/tasks.md"
+      },
+      "counts": {
+        "stories": 8,
+        "scenarios": 37,
+        "requirements": 56,
+        "criteria": 16,
+        "tasks": 69,
+        "taggedTasks": 52
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 13,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 31,
+          "scenarios": 5
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 49,
+          "scenarios": 6
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 68,
+          "scenarios": 4
+        },
+        {
+          "id": "US5",
+          "priority": "P3",
+          "line": 85,
+          "scenarios": 3
+        },
+        {
+          "id": "US6",
+          "priority": "P2",
+          "line": 101,
+          "scenarios": 5
+        },
+        {
+          "id": "US7",
+          "priority": "P2",
+          "line": 119,
+          "scenarios": 6
+        },
+        {
+          "id": "US8",
+          "priority": "P3",
+          "line": 138,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-029",
+        "FR-030",
+        "FR-031",
+        "FR-032",
+        "FR-033",
+        "FR-034",
+        "FR-035",
+        "FR-036",
+        "FR-037",
+        "FR-038",
+        "FR-039",
+        "FR-040",
+        "FR-041",
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-045",
+        "FR-046",
+        "FR-047",
+        "FR-048",
+        "FR-049",
+        "FR-050",
+        "FR-051",
+        "FR-052",
+        "FR-053",
+        "FR-054",
+        "FR-055",
+        "FR-056"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-011",
+        "SC-012",
+        "SC-013",
+        "SC-014",
+        "SC-015",
+        "SC-016"
+      ]
+    },
+    {
+      "id": "016",
+      "dir": "specs/016-kobo",
+      "title": "Kobo Integration",
+      "artifacts": {
+        "spec": "specs/016-kobo/spec.md",
+        "tasks": "specs/016-kobo/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 15,
+        "requirements": 18,
+        "criteria": 10,
+        "tasks": 50,
+        "taggedTasks": 36
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 11,
+          "scenarios": 7
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 31,
+          "scenarios": 8
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-018"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008",
+        "SC-009",
+        "SC-010"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "001",
+      "met": false
+    },
+    {
+      "id": "R3",
+      "featureId": "001",
+      "met": false
+    },
+    {
+      "id": "R4",
+      "featureId": "001",
+      "met": false
+    },
+    {
+      "id": "R2",
+      "featureId": "002",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "002",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "002",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "003",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "003",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "003",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "004",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "004",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "004",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "005",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "005",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "005",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "006",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "006",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "006",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "007",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "007",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "007",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "008",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "008",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "008",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "009",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "009",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "009",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "011",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "011",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "011",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "012",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "012",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "012",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "016",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "016",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "016",
+      "met": true
+    },
+    {
+      "id": "R5",
+      "met": true
+    }
+  ]
+}

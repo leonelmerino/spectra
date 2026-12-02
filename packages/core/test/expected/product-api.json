@@ -1,0 +1,246 @@
+{
+  "fixture": "product-api",
+  "generatedBy": "scripts/inventory.py, reviewed by hand",
+  "features": [
+    {
+      "id": "001",
+      "dir": "specs/001-product-api-mvp",
+      "title": "Product Management REST API",
+      "artifacts": {
+        "spec": "specs/001-product-api-mvp/spec.md",
+        "tasks": "specs/001-product-api-mvp/tasks.md"
+      },
+      "counts": {
+        "stories": 6,
+        "scenarios": 16,
+        "requirements": 0,
+        "criteria": 0,
+        "tasks": 74,
+        "taggedTasks": 2
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 19,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 25,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 31,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 37,
+          "scenarios": 2
+        },
+        {
+          "id": "US5",
+          "priority": "P2",
+          "line": 42,
+          "scenarios": 2
+        },
+        {
+          "id": "US6",
+          "priority": "P2",
+          "line": 47,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [],
+      "criterionIds": []
+    },
+    {
+      "id": "002",
+      "dir": "specs/002-jwt-authz-write-routes",
+      "title": "JWT Authentication and Write-Route Authorization",
+      "artifacts": {
+        "spec": "specs/002-jwt-authz-write-routes/spec.md",
+        "tasks": "specs/002-jwt-authz-write-routes/tasks.md"
+      },
+      "counts": {
+        "stories": 4,
+        "scenarios": 12,
+        "requirements": 20,
+        "criteria": 0,
+        "tasks": 34,
+        "taggedTasks": 0
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 24,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 30,
+          "scenarios": 4
+        },
+        {
+          "id": "US3",
+          "priority": "P1",
+          "line": 37,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 43,
+          "scenarios": 2
+        }
+      ],
+      "requirementIds": [
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-024",
+        "NFR-005",
+        "NFR-006",
+        "NFR-007",
+        "NFR-008",
+        "NFR-009"
+      ],
+      "criterionIds": []
+    },
+    {
+      "id": "003",
+      "dir": "specs/003-swagger-api-docs",
+      "title": "Swagger/OpenAPI Documentation for REST API",
+      "artifacts": {
+        "spec": "specs/003-swagger-api-docs/spec.md",
+        "tasks": "specs/003-swagger-api-docs/tasks.md"
+      },
+      "counts": {
+        "stories": 4,
+        "scenarios": 11,
+        "requirements": 16,
+        "criteria": 0,
+        "tasks": 25,
+        "taggedTasks": 0
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 24,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 30,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P1",
+          "line": 36,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 42,
+          "scenarios": 2
+        }
+      ],
+      "requirementIds": [
+        "FR-025",
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-029",
+        "FR-030",
+        "FR-031",
+        "FR-032",
+        "FR-033",
+        "FR-034",
+        "FR-035",
+        "NFR-010",
+        "NFR-011",
+        "NFR-012",
+        "NFR-013",
+        "NFR-014"
+      ],
+      "criterionIds": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "001",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "001",
+      "met": false
+    },
+    {
+      "id": "R4",
+      "featureId": "001",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "002",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "002",
+      "met": false
+    },
+    {
+      "id": "R4",
+      "featureId": "002",
+      "met": false
+    },
+    {
+      "id": "R2",
+      "featureId": "003",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "003",
+      "met": false
+    },
+    {
+      "id": "R4",
+      "featureId": "003",
+      "met": false
+    },
+    {
+      "id": "R5",
+      "met": true
+    }
+  ]
+}

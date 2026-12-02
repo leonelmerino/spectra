@@ -1,0 +1,100 @@
+{
+  "fixture": "spectra",
+  "generatedBy": "scripts/inventory.py, reviewed by hand",
+  "features": [
+    {
+      "id": "001",
+      "dir": "specs/001-traceability-matrix",
+      "title": "Traceability Matrix",
+      "artifacts": {
+        "spec": "specs/001-traceability-matrix/spec.md",
+        "tasks": "specs/001-traceability-matrix/tasks.md"
+      },
+      "counts": {
+        "stories": 4,
+        "scenarios": 15,
+        "requirements": 17,
+        "criteria": 5,
+        "tasks": 50,
+        "taggedTasks": 34
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 47,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 65,
+          "scenarios": 4
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 86,
+          "scenarios": 3
+        },
+        {
+          "id": "US4",
+          "priority": "P2",
+          "line": 106,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017"
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "001",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "001",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "001",
+      "met": true
+    },
+    {
+      "id": "R5",
+      "met": true
+    }
+  ]
+}

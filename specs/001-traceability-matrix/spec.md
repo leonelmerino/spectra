@@ -37,7 +37,7 @@ A repository can be analyzed when it follows Spec Kit's conventions. Spectra che
 | **R1 (must)** | One or more feature folders `specs/NNN-short-name/` (NNN = digits) | Nothing to analyze; Spectra explains the expected layout |
 | **R2 (must)** | Each feature has `spec.md` with user stories as `### User Story N - Title (P1)` headings (any dash, `(Priority: P1)` or `(P1)`) | The feature is listed, with "no stories" |
 | **R3 (should)** | Requirements as `FR-###` (bold or plain), success criteria as `SC-###`, scenarios as numbered Given/When/Then lines | Missing kinds are shown as zero; rows only show stories |
-| **R4 (should)** | `tasks.md` with checkbox tasks `- [ ] T###` (optional letter suffix, e.g. `T002b`), story tags `[US1]` and file paths in the text | No explicit links; the matrix relies on inferred links |
+| **R4 (should)** | `tasks.md` with checkbox tasks `- [ ] T###` (optional letter suffix, e.g. `T002b`, `T102A`), story tags `[US1]` and file paths in the text | No explicit links; the matrix relies on inferred links |
 | **R5 (may)** | Source code in the same repository | No columns; only the spec is shown |
 
 Spectra never requires a Spec Kit CLI version, agent folders or `.specify/`.
