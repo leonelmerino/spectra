@@ -598,7 +598,19 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/e2e/ai-run.spec.ts"
+        ],
+        [
+          "US1",
           "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ai/AiPanel.test.ts"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ai/client.test.ts"
         ],
         [
           "US1",
@@ -650,18 +662,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T009",
-          "apps/web/src/lib/ai/client.test.ts"
-        ],
-        [
-          "T010",
-          "apps/web/src/lib/ai/AiPanel.test.ts"
-        ],
-        [
-          "T011",
-          "apps/web/e2e/ai-run.spec.ts"
-        ],
         [
           "T012",
           "packages/core/src/ai/requests.ts"
