@@ -5,11 +5,15 @@
     items: SpecItem[];
     related: Related | null;
     selected: string | null;
+    /** Show every story's requirements (used when one feature is filtered) */
+    expandAll?: boolean;
     onselect: (sel: Selection) => void;
   }
-  let { items, related, selected, onselect }: Props = $props();
+  let { items, related, selected, expandAll = false, onselect }: Props = $props();
 
-  let open = $state<Set<string>>(new Set());
+  /** Stories toggled away from the default (closed by default, open with expandAll). */
+  let toggled = $state<Set<string>>(new Set());
+  const isOpen = (id: string) => expandAll !== toggled.has(id);
   let closed = $state<Set<string>>(new Set());
 
   const total = (i: SpecItem) => i.coverage.explicit + i.coverage.derived + i.coverage.inferred;
@@ -22,7 +26,12 @@
     else next.add(id);
     return next;
   };
-  const coverageText = (i: SpecItem) => (i.gap ? 'no code' : `${total(i)} file${total(i) === 1 ? '' : 's'}`);
+  const coverageText = (i: SpecItem) => {
+    if (i.gap) return 'no code';
+    const parts = [`${i.coverage.explicit} explicit`, ...(i.coverage.derived ? [`${i.coverage.derived} derived`] : []), `${i.coverage.inferred} inferred`];
+    return `${total(i)} file${total(i) === 1 ? '' : 's'}: ${parts.join(', ')}`;
+  };
+  const reqCount = (s: SpecItem) => `${s.children.length} requirement${s.children.length === 1 ? '' : 's'}`;
   const maxOf = (list: SpecItem[]) => Math.max(1, ...list.map(total));
 </script>
 
@@ -54,6 +63,11 @@
   </li>
 {/snippet}
 
+<p class="legend">
+  bar length = files reached, relative to the largest story in the feature ·
+  <span class="sw explicit"></span> explicit <span class="sw inferred"></span> inferred
+</p>
+
 <ul class="tree">
   {#each items as f (f.id)}
     <li class="feature">
@@ -81,9 +95,9 @@
                   <button
                     type="button"
                     class="toggle"
-                    aria-label={`${open.has(s.id) ? 'Hide' : 'Show'} requirements of ${s.id}`}
-                    aria-expanded={open.has(s.id)}
-                    onclick={() => (open = toggle(open, s.id))}>{open.has(s.id) ? '▾' : '▸'}</button
+                    aria-label={`${isOpen(s.id) ? 'Hide' : 'Show'} requirements of ${s.id}`}
+                    aria-expanded={isOpen(s.id)}
+                    onclick={() => (toggled = toggle(toggled, s.id))}>{isOpen(s.id) ? '▾' : '▸'} <span class="n">{reqCount(s)}</span></button
                   >
                 {:else}
                   <span class="toggle" aria-hidden="true"></span>
@@ -108,7 +122,7 @@
                   </button>
                 {/if}
               </div>
-              {#if open.has(s.id) && s.children.length}
+              {#if isOpen(s.id) && s.children.length}
                 {@const rmax = maxOf(s.children)}
                 <ul class="reqs">
                   {#each s.children as r (r.id)}
@@ -141,10 +155,15 @@
   }
   .story-line {
     display: flex;
-    align-items: stretch;
+    flex-direction: column;
+  }
+  .story-line > .toggle {
+    order: 2;
+    align-self: flex-start;
+    margin-left: 1.4rem;
   }
   .toggle {
-    flex: 0 0 1.2rem;
+    flex: none;
     padding: 0;
     border: none;
     background: none;
@@ -152,12 +171,33 @@
     cursor: pointer;
     font-size: 0.75rem;
   }
+  .n {
+    font-size: 0.72rem;
+  }
+  .legend {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .sw {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+  .sw.explicit {
+    background: var(--accent);
+  }
+  .sw.inferred {
+    background: var(--inferred);
+  }
   .row {
     flex: 1;
     min-width: 0;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
     column-gap: 0.45rem;
     align-items: baseline;
     width: 100%;
@@ -194,9 +234,13 @@
     white-space: nowrap;
   }
   .cov {
+    grid-column: 2;
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     white-space: nowrap;
+  }
+  .feat .cov {
+    grid-column: auto;
   }
   .gap .cov {
     color: var(--warn);
