@@ -1,4 +1,6 @@
 import { isCodeFile } from './code/classify.ts';
+import { explicitLinks } from './links/explicit.ts';
+import { inferLinks } from './links/infer.ts';
 import { SCHEMA_VERSION, type TraceGraph, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
 import { isIgnoredPath, type FileEntry, type RepoSource } from './sources/source.ts';
 import { discoverFeatures } from './speckit/discover.ts';
@@ -70,6 +72,10 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     });
   }
 
+  const explicit = explicitLinks(nodes, files);
+  const contents = await mapLimit(codeFiles, READ_CONCURRENCY, async (f) => ({ path: f.path, content: await source.read(f.path) }));
+  const inferred = inferLinks(nodes, contents);
+
   return {
     schemaVersion: SCHEMA_VERSION,
     source: {
@@ -80,7 +86,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     },
     features,
     nodes,
-    links: [],
+    links: [...explicit.links, ...inferred.links],
     gaps: [],
     unparsed,
     checks: evaluateChecks(features, nodes, codeFiles.length),

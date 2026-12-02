@@ -145,6 +145,34 @@
           "packages/core/test/speckit/tasks-parser.test.ts"
         ],
         [
+          "US2",
+          "packages/core/src/links/explicit.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/links/infer.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/links/terms.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/links/explicit.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/links/infer.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/links/terms.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/view/matrix.test.ts"
+        ],
+        [
           "shared",
           "apps/web/index.html"
         ],
