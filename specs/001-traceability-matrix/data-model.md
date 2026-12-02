@@ -1,6 +1,6 @@
 # Data Model: Traceability Matrix
 
-The core produces a **TraceGraph** (schema `contracts/graph.schema.json`, version 1.0.0). The web app derives a **MatrixView** from it and from nothing else (FR-016).
+The core produces a **TraceGraph** (schema `contracts/graph.schema.json`, version 1.1.0). The web app derives every view (dashboard and matrix) from it and from nothing else (FR-016, FR-023).
 
 ## RepoSource (runtime, not serialized)
 
@@ -18,7 +18,7 @@ Errors are `SourceError` values with a `reason`: `not-found`, `private-or-missin
 
 ```
 TraceGraph {
-  schemaVersion: "1.0.0"
+  schemaVersion: "1.1.0"
   source: { kind, label, commit?, fileCount? }
   features: Feature[]
   checks: Check[]       // Repository Requirements R1–R5 (FR-017)
@@ -44,7 +44,7 @@ TraceGraph {
 | `requirement` | `001/FR-003` | `nonFunctional: boolean` (NFR-###) |
 | `criterion` | `001/SC-001` | |
 | `task` | `001/T018` | `done, parallel, storyRef: "US1"\|null, paths: string[], phase` |
-| `file` | `file:backend/src/services/storage.js` | `size, folder` |
+| `file` | `file:backend/src/services/storage.js` | `size, folder, lines` (lines of code, since 1.1.0) |
 
 Rules:
 - Node ids are unique within a graph. `featureId` is set for every non-file node.
@@ -60,6 +60,7 @@ Rules:
 | `touches` | task → file | explicit (path in the task text) |
 | `refines` | requirement → story | inferred (R4.7) |
 | `traces` | requirement → file, story → file | inferred (R4) |
+| `imports` | file → file | derived (R11): evidence is the import or usage line; `matched` holds the imported specifier or used type names |
 
 - **Resolving a path named in a task (`touches`)**, in order:
   1. The path, minus a leading `./`, equals a repository file.
@@ -117,10 +118,24 @@ A **collapsed folder** column aggregates the cells of every file below it, with 
 
 A **provenance filter** removes chains whose provenance is not selected, before aggregation.
 
+## Dashboard views (derived, in `packages/core/src/view/`)
+
+Dashboard state: `{ feature: string | null, provenance: Set<Provenance>, focus: folder path, selection: Selection | null }`, where `Selection = { kind: 'element' | 'task' | 'file' | 'folder' | 'link', id }`.
+
+- **SpecTree** (`spec-tree.ts`): features → stories → requirements and criteria, ordered as in the matrix. Each item has a `coverage`: the count of files reached by its links (explicit, inferred) and whether it is a gap.
+- **CodeTree** (`code-tree.ts`): folders and files. Each node has `lines` (a folder sums its files) and `state`: `explicit` if any kept explicit chain reaches it, `inferred` if only inferred chains do, `none` otherwise. A folder's state is the strongest among its files. Chains are the ones of MatrixView, for the filtered features and provenances.
+- **TaskStrip** (`tasks.ts`): the tasks of the filtered features in file order, grouped by feature and phase, with done state and story.
+- **Related** (`selection.ts`): for a selection, the ids to highlight:
+  - a story or requirement → its files (by chains) and its tasks;
+  - a file or folder → the elements whose chains reach it, and the tasks that touch it;
+  - a task → its story and its files;
+  - a link → both ends.
+- **DependencyView** (`dependencies.ts`): `{ nodes: { id, kind: file | folder | outside, path, level, order, lines, cycle }, edges: { from, to, count, cycle, linkIds } }` for the focus (R12).
+
 ## State transitions (app)
 
-`idle → loading(source) → loaded(graph) → featureSelected(featureId) → inspecting(selection)`
+`idle → loading(source) → loaded(graph)`. In `loaded`, the dashboard state changes by filter, focus and selection. The matrix tab uses the feature filter (the first feature if none is set).
 
 The other transitions:
 - Any loading failure goes to `error(SourceError)` and returns to `idle`.
-- Selecting another feature recomputes the MatrixView. It does not reload the source.
+- Changing the filter, focus or selection recomputes the views. It does not reload the source.

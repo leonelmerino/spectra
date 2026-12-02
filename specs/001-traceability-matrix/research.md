@@ -88,3 +88,56 @@ For large fixtures (relego: 12 features, ~480 tasks), counts per feature come fr
 ## R9. Deployment
 
 **Decision**: GitHub Actions builds `apps/web` with base path `/spectra/` and publishes it to GitHub Pages. CI runs typecheck, unit/component tests and Playwright (Chromium and WebKit) after fetching the fixtures.
+
+## R10. Treemap layout
+
+**Decision**: Squarified treemap from `d3-hierarchy` (runtime dependency of `apps/web`), rendered as absolutely positioned DOM boxes. The treemap shows two levels below the current focus: folders with their children as nested boxes. Zooming into a folder re-lays out its subtree. Area is lines of code, counted in the core as newline-separated lines of each code file.
+
+**Rationale**: Squarify is the standard algorithm for readable aspect ratios. `d3-hierarchy` is small (about 10 KB minified), pure and well tested; writing it again buys nothing (Constitution VII). DOM boxes keep selection accessible and testable, like the matrix.
+
+**Alternatives considered**:
+- Canvas: faster for thousands of boxes, but not accessible. ≤ 1,000 files does not need it.
+- A full treemap library: more than we need.
+
+## R11. Dependency extraction
+
+**Decision**: One extractor per language, each producing file → file `imports` links with provenance *derived* and the import or usage line as evidence.
+
+- **JS/TS** (`.js .jsx .mjs .cjs .ts .tsx .mts .svelte .vue`): read `import … from '…'`, `import '…'`, `export … from '…'`, `require('…')` and `import('…')`. Only relative specifiers (`./`, `../`) are resolved:
+  - first the exact path;
+  - then with each extension;
+  - then as `<dir>/index.*`;
+  - and a `.js` specifier also tries `.ts`/`.tsx` (the TypeScript ESM convention).
+- **Go**: read `module` from `go.mod` (at the root or the nearest parent folder). An import `"<module>/<dir>"` links to the files of `<dir>` that declare an identifier the importing file uses as `<pkg>.<Ident>`. If none match, it links to every non-test file of the package.
+- **C#**: for each file, read its namespace (block or file-scoped), its `using` directives and the types it declares (`class`, `record`, `interface`, `enum`, `struct`). The candidate namespaces are the file's own namespace, its enclosing namespaces and its `using`s. A file links to another file that declares a type in a candidate namespace when that type's name appears as a whole word in the file, outside the declaring file itself.
+
+**Rationale**: The fixtures use exactly these three: relego (C# plus TS), product-api (Go) and paper-repo (JS ES modules). On relego, C# `using` directives name project namespaces 160+ times (e.g. 60 × `Relego.Core.Contracts`), but a namespace holds up to 24 files. Linking to every file of a namespace would overstate dependencies, so matching the used type names brings them down to the file. No compiler or language server is needed, and everything runs in the browser.
+
+**Alternatives considered**:
+- Roslyn, tsc or go/packages: exact, but not runnable in a static browser app.
+- Namespace-level edges only: too coarse for C#.
+
+## R12. Dependency graph layout by levels
+
+**Decision**: A small layered layout written in the core (`view/dependencies.ts`):
+
+1. Build the graph of the focus's children (files and subfolders) plus one aggregated node per outside folder. Aggregate file → file `imports` links into node → node edges with a count.
+2. Collapse strongly connected components (Tarjan). Members of a cycle share a level, and their edges are marked `cycle`.
+3. Assign levels by longest path: a node that uses nothing is level 0; a node's level is 1 + the highest level among the nodes it uses. Draw the highest level on top, so what depends on others sits above its foundations.
+4. Order nodes within each level by the barycenter of their neighbors, with 4 alternating sweeps to reduce crossings.
+5. If there are more than 60 nodes, the files of the largest subfolders are grouped into their subfolder node until 60 or fewer remain.
+
+**Rationale**: A deterministic layout that is easy to test, needs no dependency, and fits ≤ 60 nodes. ELK (`elkjs`) produces better Sugiyama layouts, but weighs more than 1 MB. It stays an option if measurements demand it.
+
+## R13. Coordinated views
+
+**Decision**: The dashboard state is `{ feature filter, provenance filter, focus folder, selection }`. Pure functions in the core derive each view from the graph and this state:
+- `specTree` (with coverage);
+- `codeTree` (lines and link state);
+- `taskStrip`;
+- `dependencyView`;
+- `related(selection)`, which returns the ids to highlight in every view.
+
+The web app only renders them and updates the state.
+
+**Rationale**: Constitution III: any client, such as a future XR client, can rebuild the same views from the graph. Pure functions also make SC-006 (≤ 200 ms) testable without a browser.

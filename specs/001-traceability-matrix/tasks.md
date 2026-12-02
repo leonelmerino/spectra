@@ -2,7 +2,7 @@
 description: "Task list for 001 Traceability Matrix"
 ---
 
-# Tasks: Traceability Matrix
+# Tasks: Traceability Dashboard
 
 **Input**: Design documents from `/specs/001-traceability-matrix/`
 
@@ -15,7 +15,9 @@ description: "Task list for 001 Traceability Matrix"
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: The user story the task belongs to (US1–US4)
+- **[Story]**: The user story the task belongs to (US1–US6)
+
+> Revised 2026-12-02: T001–T036 are done. T037 onward replace the earlier pending tasks, following the dashboard revision of spec.md (US5, US6).
 
 ---
 
@@ -74,7 +76,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ---
 
-## Phase 4: User Story 2 - See the specification × code matrix (Priority: P1)
+## Phase 4: User Story 2 - Analyze with the specification × code matrix (Priority: P3, built first; secondary view since the 2026-12-02 revision)
 
 **Goal**: Show stories and requirements × code files with explicit and inferred links, collapsible folders and a provenance filter.
 
@@ -101,71 +103,125 @@ description: "Task list for 001 Traceability Matrix"
 
 ---
 
-## Phase 5: User Story 3 - Inspect a link at its source (Priority: P2)
+## Phase 5: User Story 5 - See the traceability dashboard (Priority: P1) 🎯
 
-**Goal**: A detail panel shows row, column or cell sources at exact lines, with matched terms highlighted.
+**Goal**: Coordinated specification panel, code treemap, task strip and detail placeholder over the whole repository, with feature and provenance filters and linked selection.
 
-**Independent Test**: Selecting paper-repo US1 × storage.js shows task T018's line in tasks.md and opens storage.js.
+**Independent Test**: In relego, selecting 004/US1 highlights `src/Relego.Server/Data/SyncRepository.cs` in the treemap and the US1 tasks in the strip; selecting that file highlights 004/US1.
 
-### Tests for User Story 3 ⚠️
+### Tests for User Story 5 ⚠️
 
-- [ ] T037 [P] [US3] Test evidence lookup (excerpts with lines, highlight ranges for matched terms) in packages/core/test/view/evidence.test.ts
-- [ ] T038 [P] [US3] Component tests for DetailPanel and SourceView (line numbers, scroll target, highlights) in apps/web/src/lib/DetailPanel.test.ts
-- [ ] T039 [P] [US3] E2E: select a cell and reach the code line in at most two selections, in apps/web/e2e/inspect.spec.ts
+- [ ] T037 [P] [US5] Test lines of code per file and the code tree (folder sums, link state per feature and provenance filter) in packages/core/test/view/code-tree.test.ts
+- [ ] T038 [P] [US5] Test the spec tree with coverage by provenance and gap marks in packages/core/test/view/spec-tree.test.ts
+- [ ] T039 [P] [US5] Test the task strip and linked selection (story, requirement, file, folder, task) under filters in packages/core/test/view/selection.test.ts
+- [ ] T040 [P] [US5] Component tests for SpecPanel, Treemap and TaskStrip in apps/web/src/lib/SpecPanel.test.ts, apps/web/src/lib/Treemap.test.ts and apps/web/src/lib/TaskStrip.test.ts
+- [ ] T041 [P] [US5] E2E: relego dashboard, select a story then a file, zoom and breadcrumb, feature filter, matrix tab, in apps/web/e2e/dashboard.spec.ts
 
-### Implementation for User Story 3
+### Implementation for User Story 5
 
-- [ ] T040 [US3] Implement evidence lookup in packages/core/src/view/evidence.ts
-- [ ] T041 [US3] Implement DetailPanel and SourceView in apps/web/src/lib/DetailPanel.svelte and apps/web/src/lib/SourceView.svelte
+- [ ] T042 [US5] Count lines of code per file in the pipeline in packages/core/src/analyze.ts
+- [ ] T043 [US5] Implement the code tree in packages/core/src/view/code-tree.ts
+- [ ] T044 [US5] Implement the spec tree in packages/core/src/view/spec-tree.ts
+- [ ] T045 [US5] Implement the task strip and linked selection in packages/core/src/view/tasks.ts and packages/core/src/view/selection.ts
+- [ ] T046 [US5] Implement SpecPanel, Treemap (d3-hierarchy squarify) and TaskStrip in apps/web/src/lib/SpecPanel.svelte, apps/web/src/lib/Treemap.svelte and apps/web/src/lib/TaskStrip.svelte
+- [ ] T047 [US5] Implement the dashboard layout and shared state, with the matrix as a secondary tab, in apps/web/src/lib/Dashboard.svelte and apps/web/src/App.svelte
 
-**Checkpoint**: US1–US3 work
+**Checkpoint**: The dashboard replaces the matrix as the main view
 
 ---
 
-## Phase 6: User Story 4 - See the gaps (Priority: P2)
+## Phase 6: User Story 6 - Navigate the code's dependencies (Priority: P2)
 
-**Goal**: Summarize and mark unlinked requirements, unlinked files, missing files and missing artifacts.
+**Goal**: File → file dependencies for JS/TS, Go and C#, and a levels-layout graph synced with the treemap focus and the selection.
+
+**Independent Test**: In relego, focusing `src/Relego.Server/` shows `Endpoints/` above `Data/` and `Models/` with an edge `Endpoints/ → Data/`.
+
+### Tests for User Story 6 ⚠️
+
+- [ ] T048 [P] [US6] Test JS/TS import extraction and resolution in packages/core/test/deps/js.test.ts
+- [ ] T049 [P] [US6] Test Go import extraction in packages/core/test/deps/go.test.ts
+- [ ] T050 [P] [US6] Test C# type-usage dependencies in packages/core/test/deps/csharp.test.ts
+- [ ] T051 [P] [US6] Write hand-made dependency inventories (paper-repo JS, product-api Go, 20 relego C# files) and test them against SC-007 in packages/core/test/expected/deps.json and packages/core/test/deps/inventory.test.ts
+- [ ] T052 [P] [US6] Test the dependency view (focus children, outside aggregation, cycles, levels, ordering, 60-node cap) in packages/core/test/view/dependencies.test.ts
+- [ ] T053 [P] [US6] Component test for DependencyGraph in apps/web/src/lib/DependencyGraph.test.ts
+- [ ] T054 [P] [US6] E2E: graph on relego, open folder nodes, hover and select, and reach a file at depth 6 in at most 4 interactions (SC-008), in apps/web/e2e/dependencies.spec.ts
+
+### Implementation for User Story 6
+
+- [ ] T055 [P] [US6] Implement JS/TS dependencies in packages/core/src/deps/js.ts
+- [ ] T056 [P] [US6] Implement Go dependencies in packages/core/src/deps/go.ts
+- [ ] T057 [P] [US6] Implement C# dependencies in packages/core/src/deps/csharp.ts
+- [ ] T058 [US6] Add dependency links to the pipeline in packages/core/src/deps/index.ts and packages/core/src/analyze.ts
+- [ ] T059 [US6] Implement the dependency view and levels layout in packages/core/src/view/dependencies.ts
+- [ ] T060 [US6] Implement DependencyGraph and sync it with the dashboard in apps/web/src/lib/DependencyGraph.svelte and apps/web/src/lib/Dashboard.svelte
+
+**Checkpoint**: Treemap and graph navigate the code top-down
+
+---
+
+## Phase 7: User Story 3 - Inspect at the source (Priority: P2)
+
+**Goal**: The detail panel shows the selected element, task, file, link or dependency at its exact line, with matched names highlighted.
+
+**Independent Test**: In paper-repo, with US1 selected, selecting `storage.js` shows task T018's line in tasks.md and opens storage.js.
+
+### Tests for User Story 3 ⚠️
+
+- [ ] T061 [P] [US3] Test evidence lookup (elements, tasks, links, dependencies; lines and highlight ranges) in packages/core/test/view/evidence.test.ts
+- [ ] T062 [P] [US3] Component tests for DetailPanel and SourceView in apps/web/src/lib/DetailPanel.test.ts
+- [ ] T063 [P] [US3] E2E: reach the code line behind a link in at most two selections in apps/web/e2e/inspect.spec.ts
+
+### Implementation for User Story 3
+
+- [ ] T064 [US3] Implement evidence lookup in packages/core/src/view/evidence.ts
+- [ ] T065 [US3] Implement DetailPanel and SourceView in apps/web/src/lib/DetailPanel.svelte and apps/web/src/lib/SourceView.svelte
+
+---
+
+## Phase 8: User Story 4 - See the gaps (Priority: P2)
+
+**Goal**: Summarize and mark unlinked requirements, unlinked files, missing files and missing artifacts in the dashboard.
 
 **Independent Test**: paper-repo's gap summary lists its three performance-test files as unlinked.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T042 [P] [US4] Test gap detection against inventories in packages/core/test/gaps.test.ts
-- [ ] T043 [P] [US4] Component test for GapSummary in apps/web/src/lib/GapSummary.test.ts
-- [ ] T044 [P] [US4] E2E: gap summary and gap marks per fixture in apps/web/e2e/gaps.spec.ts
+- [ ] T066 [P] [US4] Test gap detection against inventories in packages/core/test/gaps.test.ts
+- [ ] T067 [P] [US4] Component test for GapSummary in apps/web/src/lib/GapSummary.test.ts
+- [ ] T068 [P] [US4] E2E: gap summary and gap marks per fixture in apps/web/e2e/gaps.spec.ts
 
 ### Implementation for User Story 4
 
-- [ ] T045 [US4] Implement gap detection in packages/core/src/gaps.ts
-- [ ] T046 [US4] Implement GapSummary and gap marks in the matrix in apps/web/src/lib/GapSummary.svelte and apps/web/src/lib/Matrix.svelte
+- [ ] T069 [US4] Implement gap detection in packages/core/src/gaps.ts
+- [ ] T070 [US4] Implement GapSummary and gap marks in apps/web/src/lib/GapSummary.svelte and apps/web/src/lib/SpecPanel.svelte
 
 **Checkpoint**: All stories work
 
 ---
 
-## Phase 7: Polish & Cross-Cutting Concerns
+## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T047 [P] Performance test: 1,000 synthetic files analyzed in ≤ 2 s, in packages/core/test/perf.test.ts
-- [ ] T048 [P] Deploy to GitHub Pages in .github/workflows/pages.yml
-- [ ] T049 Update the Spectra self-inventory to the final tasks in packages/core/test/expected/spectra.json
-- [ ] T050 Run the quickstart.md validation, including the manual live check, and update README.md
+- [ ] T071 [P] Performance tests: 1,000 synthetic files analyzed in ≤ 2 s, and selection on relego in ≤ 200 ms, in packages/core/test/perf.test.ts
+- [ ] T072 [P] Deploy to GitHub Pages in .github/workflows/pages.yml
+- [ ] T073 Run the quickstart.md validation, including the manual live check, and update README.md
 
 ---
 
 ## Dependencies & Execution Order
 
-- **Setup** (T001–T005) → **Foundational** (T006–T012) → user stories.
-- **US1** is the MVP and is required by the others: they reuse its parsers and pipeline.
-- **US2** depends on US1. **US3** and **US4** depend on US2 (MatrixView) and are independent of each other.
+- Setup (T001–T005) → Foundational (T006–T012) → US1 → US2 (done).
+- **US5** depends on US1 and on US2's chains (MatrixView logic). **US6** depends on US5 (focus and selection). **US3** and **US4** depend on US5 and are independent of each other.
 - Within each story: tests first and failing → core → UI → the story's E2E passes.
 
 ## Implementation Strategy (short cycles)
 
 Each cycle ends with green tests, a commit per task and a push:
 
-1. **Cycle 1:** Setup + Foundational + US1 → demo: open a repo, see its features.
-2. **Cycle 2:** US2 → demo: the matrix. Review the SC-003 numbers and adjust θ or the spec.
-3. **Cycle 3:** US3 + US4 → demo: inspection and gaps.
-4. **Cycle 4:** Polish, deploy, live check.
+1. **Cycle 1 (done):** Setup + Foundational + US1.
+2. **Cycle 2 (done):** US2, the matrix.
+3. **Cycle 3:** US5 → demo: the dashboard with linked selection.
+4. **Cycle 4:** US6 → demo: the dependency graph and top-down navigation.
+5. **Cycle 5:** US3 + US4 → demo: evidence at the line and gaps.
+6. **Cycle 6:** Polish, deploy, live check.
 
 Feedback between cycles goes into the spec first (a Clarifications entry or new requirements), then into tasks.

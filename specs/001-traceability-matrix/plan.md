@@ -1,4 +1,4 @@
-# Implementation Plan: Traceability Matrix
+# Implementation Plan: Traceability Dashboard
 
 **Branch**: `001-traceability-matrix` (on `main`) | **Date**: 2026-12-02 | **Spec**: [spec.md](spec.md)
 
@@ -14,15 +14,18 @@ A static web app, deployed to GitHub Pages, opens a Spec Kit repository from a p
    - **Explicit links** come from tasks (`[USn]` tag, named paths).
    - **Inferred links** come from IDF-weighted name matching between spec text and code files.
    - **Gaps** are derived from the graph.
-4. It derives a **MatrixView** (spec rows × file columns) from the graph.
+4. It derives the dashboard views from the graph: specification tree with coverage, code treemap (lines of code, link state), task strip, and a dependency graph laid out by levels. It also derives the matrix as a secondary view.
+5. It extracts file → file dependencies for JS/TS, Go and C# (`imports`, derived).
 
-The Svelte UI renders the matrix, a detail panel with sources at exact lines, and a gap summary.
+The Svelte UI renders the coordinated views with a shared state (feature filter, provenance filter, focus folder, selection), plus a detail panel with sources at exact lines and a gap summary.
+
+*Revised 2026-12-02 (Option B): coordinated dashboard as main view; matrix secondary; dependency graph added.*
 
 ## Technical Context
 
 **Language/Version**: TypeScript 5.x (strict), ES2023 target; Node 26 for tooling and tests
 
-**Primary Dependencies**: Runtime: Svelte 5 only. Dev: Vite, Vitest, @testing-library/svelte, jsdom, Playwright, Ajv
+**Primary Dependencies**: Runtime: Svelte 5 and `d3-hierarchy` (squarified treemap, R10). Dev: Vite, Vitest, @testing-library/svelte, jsdom, Playwright, Ajv
 
 **Storage**: None. All state stays in memory; nothing is persisted in 001
 
@@ -36,7 +39,7 @@ The Svelte UI renders the matrix, a detail panel with sources at exact lines, an
 
 **Constraints**: No backend and no installation. At most 2 GitHub API calls per repository opened. Spectra never writes to the analyzed repository
 
-**Scale/Scope**: ≤ 1,000 files, tens of stories and requirements per feature, 4 screens or panels
+**Scale/Scope**: ≤ 1,000 files, tens of stories and requirements per feature, one dashboard with 5 coordinated panels, plus the matrix tab. The graph shows ≤ 60 nodes. Selection updates all views in ≤ 200 ms (SC-006)
 
 ## Constitution Check
 
@@ -50,7 +53,7 @@ The Svelte UI renders the matrix, a detail panel with sources at exact lines, an
 | IV. Test-first | `tasks.md` puts each story's tests before its implementation: unit and contract (core), component (web), and one Playwright E2E per story | ✅ |
 | V. Fixture-grounded | Inventories for `paper-repo`, `product-api` and Spectra itself (R8). The feature closes only when all pass | ✅ |
 | VI. Tolerant parsing | Line parser with variants (R3). Unrecognized lines become `unparsed`. Missing artifacts become gaps | ✅ |
-| VII. Simplicity | One runtime dependency (Svelte). No markdown library, no graph library, no virtualization | ✅ |
+| VII. Simplicity | Two runtime dependencies: Svelte, and `d3-hierarchy`, justified in R10. Layered graph layout written in the core (R12) instead of `elkjs` (>1 MB). No markdown library, no virtualization | ✅ |
 
 Post-design re-check: no violations. Complexity Tracking is empty.
 
@@ -92,10 +95,20 @@ packages/core/
 │   │   ├── explicit.ts      # implements, touches
 │   │   ├── terms.ts         # tokenize, singularize, synonyms, routes
 │   │   └── infer.ts         # IDF scoring: traces, refines
+│   ├── deps/
+│   │   ├── js.ts            # JS/TS imports (R11)
+│   │   ├── go.ts            # Go package imports
+│   │   ├── csharp.ts        # C# type usage
+│   │   └── index.ts         # imports links for all languages
 │   ├── gaps.ts
 │   ├── analyze.ts           # pipeline: source → TraceGraph
 │   └── view/
-│       ├── matrix.ts        # TraceGraph → MatrixView
+│       ├── matrix.ts        # TraceGraph → MatrixView (secondary)
+│       ├── spec-tree.ts     # features → stories → requirements, coverage
+│       ├── code-tree.ts     # folders/files, lines, link state
+│       ├── tasks.ts         # task strip
+│       ├── selection.ts     # related ids across views
+│       ├── dependencies.ts  # dependency view + levels layout (R12)
 │       └── evidence.ts      # selection → excerpts with lines and highlights
 └── test/
     ├── helpers/fs-source.ts # Node-only source over fixtures/repos/*
@@ -112,6 +125,11 @@ apps/web/
 │       ├── OpenRepo.svelte
 │       ├── FeaturePicker.svelte
 │       ├── UnparsedList.svelte
+│       ├── Dashboard.svelte  # shared state, layout, tabs (dashboard / matrix)
+│       ├── SpecPanel.svelte
+│       ├── Treemap.svelte
+│       ├── DependencyGraph.svelte
+│       ├── TaskStrip.svelte
 │       ├── Matrix.svelte
 │       ├── ProvenanceFilter.svelte
 │       ├── DetailPanel.svelte
