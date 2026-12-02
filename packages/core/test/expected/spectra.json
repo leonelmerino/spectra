@@ -1085,20 +1085,20 @@
         [
           "US2",
           "apps/web/src/app.css"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/source/highlight.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/source/highlight.ts"
         ]
       ],
       "missingFiles": [
         [
           "T001",
           "highlight.js"
-        ],
-        [
-          "T002",
-          "apps/web/src/lib/source/highlight.test.ts"
-        ],
-        [
-          "T003",
-          "apps/web/src/lib/source/highlight.ts"
         ],
         [
           "T004",
