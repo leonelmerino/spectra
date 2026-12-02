@@ -152,7 +152,7 @@ Selecting a principle highlights its features (and, through them, their stories,
 
 **Why this priority**: The constitution is the top of the SDD hierarchy. Seeing which principles actually reach the features, and which features carry more of the constitution, shows whether the governing rules are applied or only written.
 
-**Independent Test**: Open relego. Principle "I. Client/Server Separation" connects to the features whose plans cite it with PASS. Feature 011 shows a deviation edge for a technology constraint and notes on II, III and V. Feature 004's row "II. CLI-First, No GUI" appears as a stale reference.
+**Independent Test**: Open relego. Principle "I. Client/Server Separation" connects to the 11 features whose plans cite it with PASS. Feature 011 shows pass-with-note edges to II, III and V (its deviation is on a technology constraint, which is not a principle and stays off the axis). Feature 004's row "II. CLI-First, No GUI" appears as a stale reference, as in 9 of the 12 features: the constitution dropped that principle after they were planned.
 
 **Acceptance Scenarios**:
 
