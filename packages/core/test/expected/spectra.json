@@ -146,6 +146,22 @@
         ],
         [
           "US2",
+          "apps/web/e2e/matrix.spec.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/Matrix.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/Matrix.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/ProvenanceFilter.svelte"
+        ],
+        [
+          "US2",
           "packages/core/src/links/explicit.ts"
         ],
         [
@@ -175,6 +191,10 @@
         [
           "US2",
           "packages/core/test/view/matrix.test.ts"
+        ],
+        [
+          "US4",
+          "apps/web/src/lib/Matrix.svelte"
         ],
         [
           "shared",
