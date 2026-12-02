@@ -57,6 +57,12 @@
         }
       ],
       "requirementIds": [],
+      "explicitLinks": [
+        [
+          "shared",
+          "cmd/api/main.go"
+        ]
+      ],
       "criterionIds": []
     },
     {
@@ -123,6 +129,12 @@
         "NFR-008",
         "NFR-009"
       ],
+      "explicitLinks": [
+        [
+          "shared",
+          "internal/config/config.go"
+        ]
+      ],
       "criterionIds": []
     },
     {
@@ -185,6 +197,7 @@
         "NFR-013",
         "NFR-014"
       ],
+      "explicitLinks": [],
       "criterionIds": []
     }
   ],

@@ -54,14 +54,83 @@ def spec_inventory(path):
 
 
 def tasks_inventory(path):
-    tasks = []
+    tasks = []  # each: id, done, parallel, story, text
     for line in open(path, encoding='utf-8'):
         m = TASK.match(line)
         if m and all(t['id'] != m.group(2) for t in tasks):  # duplicate task id: first one wins
             story = re.search(r'\[(US\d+)\]', m.group(3))
             tasks.append({'id': m.group(2), 'done': m.group(1) != ' ',
-                          'parallel': '[P]' in m.group(3), 'story': story.group(1) if story else None})
+                          'parallel': '[P]' in m.group(3), 'story': story.group(1) if story else None,
+                          'text': m.group(3)})
     return tasks
+
+
+URL_RE = re.compile(r'\b[a-z][a-z0-9+.-]*://\S+', re.I)
+TOKEN_RE = re.compile(r'(?:[\w.@-]*/)*[\w.@-]*\{[^}\s]*\}[\w./@-]*|[\w./@-]+')
+BARE_EXT = CODE_EXT - {'m', 'mm', 'cxx', 'erl', 'clj', 'zsh', 'psm1'} | {
+    'md', 'json', 'yaml', 'yml', 'toml', 'xml', 'csproj', 'sln', 'slnx', 'props', 'gradle', 'mod'}
+NOT_FILES = {'node', 'express', 'vue', 'next', 'nuxt', 'react', 'three', 'chart', 'socket', 'angular',
+             'ember', 'alpine', 'backbone'}
+EXCLUDED_DIRS = {'node_modules', 'dist', 'build', 'out', 'bin', 'obj', 'target', 'vendor', 'coverage', '__pycache__'}
+
+
+def expand(tok):
+    m = re.search(r'\{([^}]*)\}', tok)
+    if not m:
+        return [tok]
+    return [x for part in m.group(1).split(',') for x in expand(tok[:m.start()] + part + tok[m.end():])]
+
+
+def named_paths(text):
+    out = []
+    for raw in TOKEN_RE.findall(URL_RE.sub(' ', text)):
+        for p in expand(raw):
+            p = re.sub(r'[.,:;]+$', '', p)
+            if not p or p.startswith('/') or '//' in p:
+                continue
+            ext = re.search(r'\.([A-Za-z0-9]{1,10})$', p)
+            slashes = p.count('/')
+            if slashes:
+                ok = bool(ext) or p.endswith('/') or slashes >= 2
+            else:
+                ok = bool(ext) and ext.group(1).lower() in BARE_EXT and p[:-len(ext.group(0))].lower() not in NOT_FILES
+            if ok and p not in out:
+                out.append(p)
+    return out
+
+
+def repo_files(root):
+    out = {}
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if not x.startswith('.') and x != 'node_modules']
+        for f in files:
+            if f.startswith('.'):
+                continue
+            rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
+            out[rel] = os.path.getsize(os.path.join(d, f))
+    return out
+
+
+def is_code(path, size):
+    parts = path.split('/')
+    if size > 1_000_000 or parts[0] == 'specs' or any(p in EXCLUDED_DIRS for p in parts[:-1]):
+        return False
+    name = parts[-1].lower()
+    if re.search(r'\.min\.(js|css)$', name) or '.' not in name[1:]:
+        return False
+    return name.rsplit('.', 1)[-1] in CODE_EXT
+
+
+def resolve(p, files):
+    """data-model.md: exact file, folder, unique suffix match, else missing."""
+    p = p[2:] if p.startswith('./') else p
+    if p in files:
+        return p
+    d = p.rstrip('/') + '/'
+    if p.endswith('/') or any(f.startswith(d) for f in files):
+        return None
+    hits = [f for f in files if f.endswith('/' + p)]
+    return hits[0] if len(hits) == 1 else None
 
 
 def has_code(root):
@@ -77,10 +146,26 @@ def has_code(root):
     return False
 
 
+def explicit_links(tasks, stories, files):
+    story_ids = {s['id'] for s in stories}
+    pairs = set()
+    for t in tasks:
+        text = re.sub(r'^(\s*\[(?:P|US\d+)\])*\s*', '', t['text']).strip()
+        row = t['story'] if t['story'] in story_ids else ('shared' if not t['story'] else None)
+        if row is None:
+            continue
+        for p in named_paths(text):
+            f = resolve(p, files)
+            if f and is_code(f, files[f]):
+                pairs.add((row, f))
+    return [list(x) for x in sorted(pairs)]
+
+
 def main(root, name):
     specs = os.path.join(root, 'specs')
     features = []
     checks = []
+    files = repo_files(root)
     dirs = sorted(d for d in os.listdir(specs) if re.match(r'^\d+-', d)) if os.path.isdir(specs) else []
     for d in dirs:
         fid = re.match(r'^(\d+)-', d).group(1)
@@ -98,6 +183,7 @@ def main(root, name):
                        'criteria': len(set(crits)), 'tasks': len(tl), 'taggedTasks': tagged},
             'stories': [{k: s[k] for k in ('id', 'priority', 'line', 'scenarios')} for s in stories],
             'requirementIds': sorted(set(reqs)),
+            'explicitLinks': explicit_links(tl, stories, files),
             'criterionIds': sorted(set(crits)),
         })
         checks += [
