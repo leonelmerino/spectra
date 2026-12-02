@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { analyze, GitHubSource, LocalSource, SourceError, type RepoSource, type TraceGraph } from '@spectra/core';
+  import { analyze, GitHubSource, LocalSource, SourceError, toMatrix, type Provenance, type RepoSource, type TraceGraph } from '@spectra/core';
   import FeaturePicker from './lib/FeaturePicker.svelte';
+  import Matrix from './lib/Matrix.svelte';
+  import ProvenanceFilter from './lib/ProvenanceFilter.svelte';
   import OpenRepo from './lib/OpenRepo.svelte';
   import UnparsedList from './lib/UnparsedList.svelte';
-  import { CHECK_NAMES, featureChecks, featureSummaries, plural, repoChecks, unparsedFor } from './lib/summary.ts';
+  import { CHECK_NAMES, featureChecks, featureSummaries, linkCounts, plural, repoChecks, unparsedFor } from './lib/summary.ts';
   import './app.css';
 
   type State =
@@ -13,6 +15,15 @@
 
   let app = $state<State>({ kind: 'idle', error: null });
   let selected = $state<string | null>(null);
+  let expanded = $state<string[]>([]);
+  let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
+
+  function select(id: string) {
+    selected = id;
+    expanded = [];
+  }
+  const expand = (path: string) => (expanded = [...expanded, path]);
+  const collapse = (path: string) => (expanded = expanded.filter((p) => p !== path && !p.startsWith(`${path}/`)));
 
   async function load(label: string, open: () => Promise<RepoSource>) {
     app = { kind: 'loading', label };
@@ -20,7 +31,7 @@
     try {
       const graph = await analyze(await open());
       app = { kind: 'loaded', graph };
-      if (graph.features.length === 1) selected = graph.features[0]!.id;
+      if (graph.features.length === 1) select(graph.features[0]!.id);
     } catch (err) {
       const message = err instanceof SourceError ? err.message : `Could not read the repository: ${(err as Error).message}`;
       const reset = err instanceof SourceError && err.resetAt ? ` (resets at ${err.resetAt.toLocaleTimeString()})` : '';
@@ -32,6 +43,8 @@
   const summaries = $derived(graph ? featureSummaries(graph) : []);
   const feature = $derived(graph?.features.find((f) => f.id === selected) ?? null);
   const summary = $derived(summaries.find((s) => s.id === selected) ?? null);
+  const view = $derived(graph && selected ? toMatrix(graph, selected, { expanded: new Set(expanded), provenance }) : null);
+  const counts = $derived(graph && selected ? linkCounts(graph, selected) : null);
 </script>
 
 <header>
@@ -69,7 +82,7 @@
     </section>
 
     <div class="layout">
-      <FeaturePicker features={summaries} {selected} onselect={(id) => (selected = id)} />
+      <FeaturePicker features={summaries} {selected} onselect={select} />
 
       {#if feature && summary}
         <section class="feature" aria-label={`Feature ${feature.id}`}>
@@ -81,6 +94,12 @@
             <li>{plural(summary.counts.criteria, 'success criterion', 'success criteria')}</li>
             <li>{plural(summary.counts.tasks, 'task')}</li>
           </ul>
+          {#if view && counts}
+            <section class="matrix" aria-label="Matrix">
+              <ProvenanceFilter selected={provenance} {counts} onchange={(next) => (provenance = next)} />
+              <Matrix {view} {expanded} onexpand={expand} oncollapse={collapse} />
+            </section>
+          {/if}
           <h3>Repository Requirements</h3>
           <ul class="checks">
             {#each featureChecks(graph, feature.id) as c (c.id)}
@@ -152,7 +171,7 @@
   }
   .layout {
     display: grid;
-    grid-template-columns: minmax(14rem, 22rem) 1fr;
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
   }
@@ -190,6 +209,11 @@
     border-radius: 999px;
     padding: 0.2rem 0.7rem;
     font-size: 0.85rem;
+  }
+  .matrix {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
   }
   .pick {
     margin: 0.5rem 0;

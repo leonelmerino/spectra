@@ -15,14 +15,14 @@ test.describe('US2: specification × code matrix', () => {
     await expect(m.getByRole('rowheader').first()).toContainText('US1');
     await expect(m.getByLabel(/^US1 × src\/: explicit/)).toBeVisible();
 
-    await m.getByRole('button', { name: 'Expand src/' }).click();
+    await m.getByRole('button', { name: 'Expand src/', exact: true }).click();
     await expect(m.getByRole('button', { name: 'Expand src/Relego.Server/' })).toBeVisible();
     await m.getByRole('button', { name: 'Expand src/Relego.Server/' }).click();
     await expect(m.getByLabel(/^US1 × src\/Relego\.Server\/Data\/: explicit/)).toBeVisible();
-    await page.getByRole('button', { name: 'Collapse src/' }).click();
-    await expect(m.getByRole('button', { name: 'Expand src/' })).toBeVisible();
+    await page.getByRole('button', { name: 'Collapse src/', exact: true }).click();
+    await expect(m.getByRole('button', { name: 'Expand src/', exact: true })).toBeVisible();
 
-    await page.getByLabel(/^Explicit/).uncheck();
+    await page.getByRole('checkbox', { name: /^Explicit/ }).uncheck();
     await expect(m.locator('td .explicit')).toHaveCount(0);
     await expect(m.locator('td .inferred').first()).toBeVisible();
   });

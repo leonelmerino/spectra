@@ -1,4 +1,4 @@
-import type { MatrixView } from '@spectra/core';
+import type { MatrixView, Provenance } from '@spectra/core';
 import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import Matrix from './Matrix.svelte';
@@ -58,7 +58,7 @@ describe('Matrix', () => {
 describe('ProvenanceFilter', () => {
   it('toggles a provenance', async () => {
     const onchange = vi.fn();
-    render(ProvenanceFilter, { selected: new Set(['explicit', 'inferred']), counts: { explicit: 3, derived: 0, inferred: 5 }, onchange });
+    render(ProvenanceFilter, { selected: new Set<Provenance>(['explicit', 'inferred']), counts: { explicit: 3, derived: 0, inferred: 5 }, onchange });
     expect(screen.getByLabelText('Explicit (3)')).toBeChecked();
     expect(screen.getByLabelText('Derived (0)')).toBeDisabled();
     await fireEvent.click(screen.getByLabelText('Inferred (5)'));
