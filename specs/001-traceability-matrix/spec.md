@@ -25,6 +25,7 @@
 - Q: Default layout of the dependency graph? → A: By levels: what depends on others on top, foundations at the bottom.
 - Q: One feature at a time or the whole repository? → A: The whole repository, with features as a filter (default: all features). This replaces "one feature at a time" from FR-005.
 - Q: Treemap color with nothing selected? → A: Link state: explicit link, inferred link only, or no link (a gap).
+- Q: Does zooming into a folder replace a selected story? → A: No. Found while building the dashboard: replacing it lost the story's highlights exactly when the developer navigates to find its files (US5, scenario 6).
 - Q: Spec formats that deviate from the template (e.g. `(P1)` without `Priority:`, `FR-010 The API…` without bold, lowercase `when/then`)? → A: Accepted as equivalent. Content that matches no pattern is reported as unparsed (Constitution VI).
 
 ## Context from the fixtures
@@ -93,6 +94,7 @@ Selecting something in one view highlights what is related in the others:
 1. **Given** a loaded repository, **When** the dashboard opens, **Then** it shows all features in the specification panel and all code files in the treemap, sized by lines of code and colored by link state.
 2. **Given** the dashboard, **When** the developer selects a story, **Then** the treemap highlights the files linked to it, the strip highlights its tasks, and everything else is dimmed.
 3. **Given** the treemap, **When** the developer selects a folder, **Then** it zooms into that folder, a breadcrumb shows the path, and the specification panel highlights the elements linked to any file below it.
+6. **Given** a selected story, requirement or task, **When** the developer zooms into a folder, **Then** the selection is kept, so its files stay highlighted while navigating. Only with no selection, or with a file or folder selected, does the folder become the selection.
 4. **Given** a feature filter, **When** the developer picks a feature, **Then** all views restrict to that feature's specification and links.
 5. **Given** the dashboard, **When** the developer filters by provenance, **Then** colors and highlights use only links of that provenance.
 
