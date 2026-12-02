@@ -45,6 +45,34 @@ describe('inferLinks', () => {
   });
 });
 
+describe('story context (005 FR-001, FR-002)', () => {
+  const files = [
+    { path: 'internal/handlers/auth_handler.go', content: 'package handlers\n\nfunc Login(w, r) { issueToken(username, password) }\n' },
+    { path: 'internal/handlers/product_handler.go', content: 'package handlers\n\nfunc CreateProduct(w, r) { sign(product) }\n' },
+  ];
+  const story = node('US1', 'story', 'Login With Username and Password. Given valid username and password, when login, then a token.');
+  const req = node('FR-013', 'requirement', 'The API MUST return a signed token on success.', 30);
+
+  it("lets a requirement reach code through its story's terms, marked story:", () => {
+    const { links } = inferLinks([story, req], files);
+    expect(links.find((l) => l.kind === 'refines' && l.from === '001/FR-013')?.to).toBe('001/US1');
+    const t = links.find((l) => l.kind === 'traces' && l.from === '001/FR-013' && l.to === 'file:internal/handlers/auth_handler.go');
+    expect(t).toBeDefined();
+    expect(t!.matched).toEqual(expect.arrayContaining(['story:login']));
+    expect(t!.matched!.filter((m) => !m.startsWith('story:'))).toEqual(expect.arrayContaining(['token']));
+  });
+
+  it('leaves an unassigned requirement as before', () => {
+    const lone = node('FR-099', 'requirement', 'Products MUST be signed before they are created.', 31);
+    const all = inferLinks([story, lone], files).links;
+    expect(all.some((l) => l.kind === 'refines' && l.from === '001/FR-099')).toBe(false);
+    const withStory = all.filter((l) => l.from === '001/FR-099' && l.kind === 'traces');
+    const without = inferLinks([lone], files).links.filter((l) => l.from === '001/FR-099');
+    expect(withStory.every((l) => !(l.matched ?? []).some((m) => m.startsWith('story:')))).toBe(true);
+    expect(withStory.map((l) => l.to)).toEqual(without.map((l) => l.to));
+  });
+});
+
 /** SC-003: requirement → test-file links on product-api, against tests/feature_traceability.md. */
 async function measureSc003() {
   const g = await analyze(fixtureSource('product-api'));
@@ -93,7 +121,8 @@ describe('nameScores (scores below θ, for future heuristics)', () => {
     const files = (await src.list()).filter((f) => isCodeFile(f.path, f.size));
     const code = await Promise.all(files.map(async (f) => ({ path: f.path, content: await src.read(f.path) })));
     const scores = nameScores(g.nodes, code).get('002/FR-010')!;
-    expect(scores[0]!.path).toBe('internal/server/router.go');
+    // The route is registered in router.go and called with its method in the login test (005 FR-003).
+    expect(scores.slice(0, 3).map((s) => s.path)).toEqual(expect.arrayContaining(['internal/server/router.go', 'tests/integration/auth_integration_test.go']));
     expect(scores.every((s, i) => i === 0 || s.score <= scores[i - 1]!.score)).toBe(true);
     const linked = g.links.filter((l) => l.kind === 'traces' && l.from === '002/FR-010').length;
     expect(scores.length).toBeGreaterThan(linked);
