@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: option 6 of the proposed visualizations. "Vocabulary spec ↔ code: domain terms that appear only in the spec, only in the code, or in both. Which concepts were specified and never appear in the code, and the other way around?"
 

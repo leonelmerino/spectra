@@ -55,3 +55,10 @@ apps/web/src/lib/VocabularyView.svelte (+ .test.ts)
 apps/web/src/lib/Dashboard.svelte      # Vocabulary tab
 apps/web/e2e/vocabulary.spec.ts
 ```
+
+## Measurements (T009, 2026-12-02)
+
+- **SC-001:** on every fixture, a term's items and files agree with the inference terms (core test, sampled every 7th term), every spec term is recorded, and the code-only cap keeps the widest terms.
+- **SC-002:** relego's vocabulary is 270 KB serialized (1,695 terms), next to a 2.16 MB graph without it. The target is ≤ 1 MB.
+- **SC-003:** the Vocabulary tab renders relego in 24 ms in Chromium. The target is ≤ 200 ms.
+- **Finding:** in relego, "tui" is used by 41 items of feature 007 and by no code file.

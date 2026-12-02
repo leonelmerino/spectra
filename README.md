@@ -72,7 +72,7 @@ Example repositories to try:
 
 ## A tour of the views
 
-The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and nine tabs: **Dashboard**, **Scorecards**, **Verification**, **Impact**, **Confidence**, **Flow**, **Matrix**, **Overlap** and **Evolution**.
+The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and ten tabs: **Dashboard**, **Scorecards**, **Verification**, **Impact**, **Confidence**, **Flow**, **Vocabulary**, **Matrix**, **Overlap** and **Evolution**.
 
 ### Dashboard
 
@@ -167,6 +167,17 @@ Band width is the number of distinct files. Click a node to light up everything 
 
 ![Flow of relego with explicit links, feature 004 selected](docs/screenshots/flow-relego.png)
 
+### Vocabulary
+
+The language of the specification next to the language of the code, using the same terms name matching uses (words and HTTP routes). Three lists:
+- **Only in the specification:** concepts the code never names. These are possible gaps.
+- **In both:** the shared language, by how many spec items use each term.
+- **Only in code:** names the specification never uses. These are unspecified behavior, or just implementation words.
+
+Click a term to see its spec items (they open in the dashboard) and its files (they open in the source viewer). A search field filters the lists. The specification side follows the Feature filter.
+
+![Vocabulary of relego, the term "tui" selected](docs/screenshots/vocabulary-relego.png)
+
 ### Source viewer
 
 Every view that shows files can open them in one viewer, docked on the right, without leaving the view:
@@ -229,6 +240,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **If I change this file, what part of the specification do I touch?** | **Impact** tab, or **Show impact** on a selected file. | relego, explicit links: `SchemaBootstrap.cs` serves 5 features (and their 5 principles), 3 stories and 7 tasks, and 32 files depend on it. |
 | **How much can I trust the orange links?** | **Confidence** tab. | relego: 84% of its 1,026 inferred links score below 0.50. Demanding 0.50 leaves 241 spec items without code and 42 files unreached. |
 | **Where does the work guided by a principle or a story land in the code?** | **Flow** tab; click the principle or story. | relego, explicit links: feature 004's stories send their files mostly into `src/Relego.Server` and `src/Relego.Core`. |
+| **Which specified concepts never appear in the code?** | **Vocabulary** tab, *Only in the specification*. | relego: "tui" is used by 41 items of feature 007 (*Evolve CLI to TUI*) and by no code file, which matches 007's 29 absent paths. `POST /settings/test-email` is specified, with no such route in the code. |
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
@@ -338,6 +350,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [009 File Impact](specs/009-file-impact/spec.md): the specification and code around one file.
 - [010 Confidence Explorer](specs/010-confidence-explorer/spec.md): the confidence of inferred links, and a minimum that applies everywhere.
 - [011 Specification Flow](specs/011-spec-flow/spec.md): principles → features → stories → code folders, as a Sankey diagram.
+- [012 Specification Vocabulary](specs/012-vocabulary/spec.md): terms only in the spec, in both, and only in code.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 
