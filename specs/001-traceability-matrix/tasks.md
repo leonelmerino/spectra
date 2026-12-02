@@ -54,7 +54,7 @@ description: "Task list for 001 Traceability Matrix"
 ### Tests for User Story 1 ⚠️ (write first, see them fail)
 
 - [X] T013 [P] [US1] Test feature discovery and spec parsing (template and variant formats incl. em-dash titles and T002b ids, line numbers, unparsed, R1–R5 status) against inventories in packages/core/test/speckit/spec-parser.test.ts
-- [ ] T014 [P] [US1] Test task parsing (id, [P], [USn], done, paths including brace groups) in packages/core/test/speckit/tasks-parser.test.ts
+- [X] T014 [P] [US1] Test task parsing (id, [P], [USn], done, paths including brace groups) in packages/core/test/speckit/tasks-parser.test.ts
 - [ ] T015 [P] [US1] Test GitHubSource with a fake fetch (ref → commit, tree, raw, not-found, private, rate-limited, too-large warning above 1,000 files) in packages/core/test/sources/github-source.test.ts and packages/core/test/helpers/fake-github.ts
 - [ ] T016 [P] [US1] Test LocalSource from a File list with webkitRelativePath (root prefix stripped, dot-folders dropped, too-large warning above 1,000 files, no write methods exposed per FR-004) in packages/core/test/sources/local-source.test.ts
 - [ ] T017 [P] [US1] Component tests for OpenRepo (URL validation, errors) and FeaturePicker in apps/web/src/lib/OpenRepo.test.ts and apps/web/src/lib/FeaturePicker.test.ts
