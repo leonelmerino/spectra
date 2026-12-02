@@ -284,7 +284,15 @@
         ],
         [
           "US6",
+          "apps/web/e2e/dependencies.spec.ts"
+        ],
+        [
+          "US6",
           "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US6",
+          "apps/web/src/lib/DependencyGraph.test.ts"
         ],
         [
           "US6",
@@ -305,6 +313,10 @@
         [
           "US6",
           "packages/core/test/deps/js.test.ts"
+        ],
+        [
+          "US6",
+          "packages/core/test/view/dependencies.test.ts"
         ],
         [
           "shared",
