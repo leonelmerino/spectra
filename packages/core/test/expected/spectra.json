@@ -1585,6 +1585,75 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "013",
+      "dir": "specs/013-task-progress",
+      "title": "Task Progress",
+      "artifacts": {
+        "spec": "specs/013-task-progress/spec.md",
+        "tasks": "specs/013-task-progress/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 5,
+        "requirements": 4,
+        "criteria": 2,
+        "tasks": 7,
+        "taggedTasks": 6
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 28,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 49,
+          "scenarios": 2
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004"
+      ],
+      "explicitLinks": [
+        [
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "packages/core/test/view/progress.test.ts"
+        ],
+        [
+          "T002",
+          "apps/web/src/lib/ProgressView.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/e2e/progress.spec.ts"
+        ],
+        [
+          "T004",
+          "packages/core/src/view/progress.ts"
+        ],
+        [
+          "T005",
+          "apps/web/src/lib/ProgressView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002"
+      ]
     }
   ],
   "checks": [
@@ -1770,6 +1839,21 @@
     {
       "id": "R4",
       "featureId": "012",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "013",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "013",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "013",
       "met": true
     },
     {
