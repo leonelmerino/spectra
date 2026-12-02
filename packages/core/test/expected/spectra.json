@@ -784,6 +784,10 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/OverlapView.svelte"
+        ],
+        [
+          "US1",
           "apps/web/src/lib/OverlapView.test.ts"
         ],
         [
@@ -803,12 +807,7 @@
           "apps/web/src/lib/Dashboard.svelte"
         ]
       ],
-      "missingFiles": [
-        [
-          "T005",
-          "apps/web/src/lib/OverlapView.svelte"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002"
