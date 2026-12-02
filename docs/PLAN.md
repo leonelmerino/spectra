@@ -1,5 +1,7 @@
 # Plan
 
+> **2026-12-02:** Spectra se construye con SDD, siguiendo las plantillas de Spec Kit v1.4.6 en `.specify/`, escritas a mano. Los artifacts van en inglés y la constitución está en `.specify/memory/constitution.md`. El trabajo se corta en features verticales en `specs/NNN-*/`, en este orden: 001 trazabilidad explícita de punta a punta (escaneo + visor mínimo), 002 enlaces al código por nombres, 003 sistema en ejecución, 004 enlaces inferidos con IA. Las fases de abajo quedan como contexto.
+
 Cada fase termina en algo que se puede usar o medir. Se marca terminada cuando cumple su criterio con **ambos fixtures**.
 
 ## Arquitectura
