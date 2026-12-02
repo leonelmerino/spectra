@@ -212,7 +212,23 @@
         ],
         [
           "US5",
+          "apps/web/e2e/dashboard.spec.ts"
+        ],
+        [
+          "US5",
           "apps/web/src/App.svelte"
+        ],
+        [
+          "US5",
+          "apps/web/src/lib/SpecPanel.test.ts"
+        ],
+        [
+          "US5",
+          "apps/web/src/lib/TaskStrip.test.ts"
+        ],
+        [
+          "US5",
+          "apps/web/src/lib/Treemap.test.ts"
         ],
         [
           "US5",
