@@ -1,11 +1,14 @@
 // TraceGraph → MatrixView (data-model.md, "MatrixView").
 import type { Provenance, TraceGraph, TraceLink, TraceNode } from '../model/graph.ts';
+import { meetsConfidence } from './trace-index.ts';
 
 export interface MatrixOptions {
   /** Folder paths whose contents are shown as separate columns. */
   expanded: ReadonlySet<string>;
   /** Provenances whose chains are kept. */
   provenance: ReadonlySet<Provenance>;
+  /** Inferred links below this confidence are ignored (feature 010) */
+  minConfidence?: number;
 }
 
 export interface MatrixRow {
@@ -102,7 +105,7 @@ export function toMatrix(graph: TraceGraph, featureId: string, opts: MatrixOptio
     if (opts.provenance.has(c.provenance)) chainsOf.set(rowId, [...(chainsOf.get(rowId) ?? []), c]);
   };
   const traces = (rowId: string, nodeId: string) => {
-    for (const l of out(nodeId, 'traces')) add(rowId, { file: l.to, provenance: l.provenance, confidence: l.confidence, linkIds: [l.id] });
+    for (const l of out(nodeId, 'traces')) if (meetsConfidence(l, opts.minConfidence)) add(rowId, { file: l.to, provenance: l.provenance, confidence: l.confidence, linkIds: [l.id] });
   };
   for (const t of tasks) {
     for (const impl of out(t.id, 'implements')) {

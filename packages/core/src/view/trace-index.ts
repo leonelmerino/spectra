@@ -5,7 +5,13 @@ export interface ViewFilter {
   /** Feature id, or null for all features */
   feature: string | null;
   provenance: ReadonlySet<Provenance>;
+  /** Inferred links below this confidence are ignored (feature 010); absent = no minimum */
+  minConfidence?: number;
 }
+
+/** Whether a link passes a minimum confidence; compared in hundredths so 0.6 keeps a link of 0.60. */
+export const meetsConfidence = (l: Pick<TraceLink, 'provenance' | 'confidence'>, min: number | undefined): boolean =>
+  min === undefined || l.provenance !== 'inferred' || Math.round((l.confidence ?? 1) * 100) >= Math.round(min * 100);
 
 /** A path from a spec element or task to a code file, as strong as its weakest link. */
 export interface Chain {
@@ -81,6 +87,7 @@ export function indexTrace(graph: TraceGraph, filter: ViewFilter): TraceIndex {
   const assignedTo = new Map<string, string | null>();
   for (const e of elements) {
     for (const l of out(e.id, 'traces')) {
+      if (!meetsConfidence(l, filter.minConfidence)) continue;
       add({ from: e.id, file: l.to, provenance: l.provenance, ...(l.confidence !== undefined ? { confidence: l.confidence } : {}), linkIds: [l.id] });
     }
     if (e.kind !== 'story') assignedTo.set(e.id, out(e.id, 'refines').find((l) => storyIds.has(l.to))?.to ?? null);
