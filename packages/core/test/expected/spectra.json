@@ -300,6 +300,10 @@
         ],
         [
           "US6",
+          "packages/core/test/deps/inventory.test.ts"
+        ],
+        [
+          "US6",
           "packages/core/test/deps/js.test.ts"
         ],
         [
