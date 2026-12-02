@@ -6,3 +6,8 @@ export { analyze, MAX_FILES } from './analyze.ts';
 export { isCodeFile } from './code/classify.ts';
 export { toMatrix, SHARED_ROW, UNASSIGNED_ROW, type MatrixCell, type MatrixColumn, type MatrixOptions, type MatrixRow, type MatrixView } from './view/matrix.ts';
 export { THETA } from './links/infer.ts';
+export { indexTrace, coverageOf, type Chain, type TraceIndex, type ViewFilter } from './view/trace-index.ts';
+export { codeTree, findCodeNode, type CodeNode, type LinkState } from './view/code-tree.ts';
+export { specTree, type SpecItem } from './view/spec-tree.ts';
+export { taskStrip, type TaskGroup, type TaskItem } from './view/tasks.ts';
+export { related, type Related, type Selection } from './view/selection.ts';
