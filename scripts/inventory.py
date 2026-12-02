@@ -121,16 +121,23 @@ def is_code(path, size):
     return name.rsplit('.', 1)[-1] in CODE_EXT
 
 
-def resolve(p, files):
-    """data-model.md: exact file, folder, unique suffix match, else missing."""
+def resolve_kind(p, files):
+    """data-model.md: ('file', path) | ('folder', None) | ('ambiguous', None) | ('missing', None)."""
     p = p[2:] if p.startswith('./') else p
     if p in files:
-        return p
+        return 'file', p
     d = p.rstrip('/') + '/'
     if p.endswith('/') or any(f.startswith(d) for f in files):
-        return None
+        return 'folder', None
     hits = [f for f in files if f.endswith('/' + p)]
-    return hits[0] if len(hits) == 1 else None
+    if len(hits) == 1:
+        return 'file', hits[0]
+    return ('ambiguous', None) if hits else ('missing', None)
+
+
+def resolve(p, files):
+    kind, path = resolve_kind(p, files)
+    return path if kind == 'file' else None
 
 
 def has_code(root):
@@ -161,6 +168,24 @@ def explicit_links(tasks, stories, files):
     return [list(x) for x in sorted(pairs)]
 
 
+def looks_like_repo_path(p, files):
+    p = p[2:] if p.startswith('./') else p
+    if any(seg.startswith('.') for seg in p.split('/') if seg):
+        return False
+    top = {f.split('/')[0] for f in files if '/' in f}
+    return bool(re.search(r'\.[A-Za-z0-9]{1,10}$', p)) or p.split('/')[0] in top
+
+
+def missing_files(tasks, files):
+    out = []
+    for t in tasks:
+        text = re.sub(r'^(\s*\[(?:P|US\d+)\])*\s*', '', t['text']).strip()
+        for p in named_paths(text):
+            if resolve_kind(p, files)[0] == 'missing' and looks_like_repo_path(p, files):
+                out.append([t['id'], p])
+    return out
+
+
 def main(root, name):
     specs = os.path.join(root, 'specs')
     features = []
@@ -184,6 +209,7 @@ def main(root, name):
             'stories': [{k: s[k] for k in ('id', 'priority', 'line', 'scenarios')} for s in stories],
             'requirementIds': sorted(set(reqs)),
             'explicitLinks': explicit_links(tl, stories, files),
+            'missingFiles': missing_files(tl, files),
             'criterionIds': sorted(set(crits)),
         })
         checks += [

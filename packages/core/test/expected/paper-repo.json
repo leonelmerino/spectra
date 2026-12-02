@@ -170,6 +170,52 @@
           "frontend/src/styles/main.css"
         ]
       ],
+      "missingFiles": [
+        [
+          "T001",
+          "backend/data/backups"
+        ],
+        [
+          "T005",
+          "backend/data/papers.json"
+        ],
+        [
+          "T025",
+          "frontend/src/pages/index.html"
+        ],
+        [
+          "T027",
+          "frontend/src/pages/index.html"
+        ],
+        [
+          "T055",
+          "backend/src/services/cache.js"
+        ],
+        [
+          "T074",
+          "backend/data/papers.json"
+        ],
+        [
+          "T074",
+          "backend/tests/concurrency"
+        ],
+        [
+          "T076",
+          "backend/src/monitoring"
+        ],
+        [
+          "T078",
+          "frontend/tests/accessibility"
+        ],
+        [
+          "T064",
+          "frontend/src/pages/index.html"
+        ],
+        [
+          "T065",
+          "frontend/src/pages/index.html"
+        ]
+      ],
       "criterionIds": [
         "SC-001",
         "SC-002",

@@ -21,6 +21,7 @@
       "stories": [],
       "requirementIds": [],
       "explicitLinks": [],
+      "missingFiles": [],
       "criterionIds": []
     },
     {
@@ -88,6 +89,28 @@
         [
           "US3",
           "src/Relego.Server/Program.cs"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T011",
+          "src/Relego.Core/Models/Highlight.cs"
+        ],
+        [
+          "T012",
+          "src/Relego.Core/Models/Book.cs"
+        ],
+        [
+          "T013",
+          "src/Relego.Core/Models/Author.cs"
+        ],
+        [
+          "T014",
+          "src/Relego.Core/Models/User.cs"
+        ],
+        [
+          "T015",
+          "src/Relego.Core/Models/Settings.cs"
         ]
       ],
       "criterionIds": [
@@ -172,6 +195,40 @@
         [
           "shared",
           "src/Relego.Tests/Parsing/ClippingsParserTests.cs"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T002",
+          "src/Relego.Cli/Parsing/RawClipping.cs"
+        ],
+        [
+          "T003",
+          "src/Relego.Cli/Parsing/ParsedHighlight.cs"
+        ],
+        [
+          "T004",
+          "src/Relego.Cli/Parsing/ParsedBook.cs"
+        ],
+        [
+          "T005",
+          "src/Relego.Cli/Parsing/ParseResult.cs"
+        ],
+        [
+          "T014",
+          "src/Relego.Cli/Parsing/ClippingsParser.cs"
+        ],
+        [
+          "T025",
+          "src/Relego.Cli/Parsing/ClippingsParser.cs"
+        ],
+        [
+          "T030",
+          "src/Relego.Cli/Parsing/ClippingsParser.cs"
+        ],
+        [
+          "T037",
+          "src/Relego.Cli/Parsing/ClippingsParser.cs"
         ]
       ],
       "criterionIds": [
@@ -397,6 +454,12 @@
           "src/Relego.Server/Program.cs"
         ]
       ],
+      "missingFiles": [
+        [
+          "T005",
+          "src/Relego.Tests/Api/TestWebApplicationFactory.cs"
+        ]
+      ],
       "criterionIds": [
         "SC-001",
         "SC-002",
@@ -598,6 +661,28 @@
         [
           "shared",
           "src/Relego.Server/Services/SelectionCandidate.cs"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T008",
+          "src/Relego.Tests/Api/SunnyTestApplicationFactory.cs"
+        ],
+        [
+          "T018",
+          "META-INF/container.xml"
+        ],
+        [
+          "T018",
+          "OEBPS/content.opf"
+        ],
+        [
+          "T018",
+          "OEBPS/toc.ncx"
+        ],
+        [
+          "T018",
+          "OEBPS/highlights.xhtml"
         ]
       ],
       "criterionIds": [
@@ -809,6 +894,32 @@
           "src/Relego.Cli/Program.cs"
         ]
       ],
+      "missingFiles": [
+        [
+          "T003",
+          "src/Relego.Cli/Infrastructure/SunnyHttpClient.cs"
+        ],
+        [
+          "T003",
+          "System.Net.Http.Json"
+        ],
+        [
+          "T006",
+          "src/Relego.Cli/Infrastructure/KindleDetector.cs"
+        ],
+        [
+          "T007",
+          "src/Relego.Tests/Cli/KindleDetectorTests.cs"
+        ],
+        [
+          "T008",
+          "src/Relego.Tests/Cli/SyncCommandTests.cs"
+        ],
+        [
+          "T009",
+          "src/Relego.Cli/Commands/SyncCommand.cs"
+        ]
+      ],
       "criterionIds": [
         "SC-006-01",
         "SC-006-02",
@@ -942,6 +1053,124 @@
         [
           "US5",
           "src/Relego.Tests/Api/SettingsTestEmailEndpointTests.cs"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "src/Relego.Cli/Tui/IScreen.cs"
+        ],
+        [
+          "T002",
+          "src/Relego.Cli/Tui/ViewModels/BookViewModel.cs"
+        ],
+        [
+          "T003",
+          "src/Relego.Cli/Tui/ViewModels/HighlightViewModel.cs"
+        ],
+        [
+          "T004",
+          "src/Relego.Cli/Tui/TuiApp.cs"
+        ],
+        [
+          "T006",
+          "src/Relego.Cli/Infrastructure/SunnyHttpClient.cs"
+        ],
+        [
+          "T007",
+          "src/Relego.Cli/Infrastructure/SunnyJsonContext.cs"
+        ],
+        [
+          "T008",
+          "src/Relego.Tests/Tui/ModeDetectionTests.cs"
+        ],
+        [
+          "T009",
+          "src/Relego.Tests/Tui/BookGroupingTests.cs"
+        ],
+        [
+          "T010",
+          "src/Relego.Cli/Tui/StatusChrome.cs"
+        ],
+        [
+          "T011",
+          "TuiApp.cs"
+        ],
+        [
+          "T012",
+          "TuiApp.cs"
+        ],
+        [
+          "T013",
+          "src/Relego.Cli/Tui/BookListScreen.cs"
+        ],
+        [
+          "T014",
+          "src/Relego.Cli/Tui/SearchFilter.cs"
+        ],
+        [
+          "T017",
+          "src/Relego.Tests/Tui/SearchFilterTests.cs"
+        ],
+        [
+          "T018",
+          "src/Relego.Tests/Tui/BookListScreenTests.cs"
+        ],
+        [
+          "T032",
+          "src/SunnySunday.Cli/Sync/ClippingsSyncWorkflow.cs"
+        ],
+        [
+          "T032",
+          "src/SunnySunday.Cli/Commands/SyncCommand.cs"
+        ],
+        [
+          "T033",
+          "src/SunnySunday.Cli/Commands/SyncCommand.cs"
+        ],
+        [
+          "T034",
+          "src/SunnySunday.Cli/Tui/BookListScreen.cs"
+        ],
+        [
+          "T035",
+          "src/SunnySunday.Tests/Cli/ClippingsSyncWorkflowTests.cs"
+        ],
+        [
+          "T036",
+          "src/SunnySunday.Tests/Tui/BookListScreenTests.cs"
+        ],
+        [
+          "T019",
+          "src/Relego.Cli/Tui/HighlightDetailScreen.cs"
+        ],
+        [
+          "T020",
+          "src/Relego.Tests/Tui/HighlightDetailScreenTests.cs"
+        ],
+        [
+          "T021",
+          "src/Relego.Server/Services/DevMailDeliveryService.cs"
+        ],
+        [
+          "T024",
+          "src/Relego.Cli/Tui/SettingsScreen.cs"
+        ],
+        [
+          "T025",
+          "src/Relego.Tests/Tui/SettingsScreenTests.cs"
+        ],
+        [
+          "T026",
+          "src/Relego.Cli/Tui/TuiApp.cs"
+        ],
+        [
+          "T029",
+          "src/Relego.Cli/Tui/StatusChrome.cs"
+        ],
+        [
+          "T030",
+          "src/Relego.Cli/Tui/TuiApp.cs"
         ]
       ],
       "criterionIds": [
@@ -1144,6 +1373,12 @@
           "src/landing/tests/theme.spec.ts"
         ]
       ],
+      "missingFiles": [
+        [
+          "T025",
+          "src/landing/components/StepCard.astro"
+        ]
+      ],
       "criterionIds": [
         "SC-008-01",
         "SC-008-02",
@@ -1333,6 +1568,24 @@
         [
           "US8",
           "src/Relego.Tests/Cli/RecapTriggerCommandTests.cs"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T006",
+          "System.Text.Json"
+        ],
+        [
+          "T015",
+          "src/Relego.Server/Services/DevMailDeliveryService.cs"
+        ],
+        [
+          "T026",
+          "src/Relego.Cli/Tui/SettingsScreen.cs"
+        ],
+        [
+          "T027",
+          "src/Relego.Cli/Tui/StatusChrome.cs"
         ]
       ],
       "criterionIds": [
@@ -1653,6 +1906,20 @@
         [
           "shared",
           "src/relego.web/src/routes/SyncPage.tsx"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T018",
+          "src/relego.web/src/AppShell.tsx"
+        ],
+        [
+          "T018",
+          "src/relego.web/src/types.ts"
+        ],
+        [
+          "T039",
+          "src/relego.web/src/AppShell.tsx"
         ]
       ],
       "criterionIds": [
@@ -2042,6 +2309,108 @@
           "src/Relego.Tests/Infrastructure/SchemaBootstrapTests.cs"
         ]
       ],
+      "missingFiles": [
+        [
+          "T001",
+          "src/Relego.Core/Annotations/AnnotationMarkers.cs"
+        ],
+        [
+          "T002",
+          "src/Relego.Core/Annotations/SourceOrder.cs"
+        ],
+        [
+          "T006",
+          "src/Relego.Tests/Parsing/AnnotationMarkerParserTests.cs"
+        ],
+        [
+          "T007",
+          "src/Relego.Core/Parsing/AnnotationMarkerParser.cs"
+        ],
+        [
+          "T010",
+          "src/Relego.Tests/Parsing/HighlightAggregatorTests.cs"
+        ],
+        [
+          "T012",
+          "src/Relego.Tests/Data/SyncRepositoryAnnotationTests.cs"
+        ],
+        [
+          "T023",
+          "src/Relego.Tests/Annotations/ChapterTreeBuilderTests.cs"
+        ],
+        [
+          "T025",
+          "src/Relego.Core/Annotations/ChapterTreeBuilder.cs"
+        ],
+        [
+          "T026",
+          "src/Relego.Server/Services/AnnotationContextService.cs"
+        ],
+        [
+          "T029",
+          "src/Relego.Tests/Api/ChapterEndpointTests.cs"
+        ],
+        [
+          "T031",
+          "src/Relego.Core/Contracts/TableOfContentsResponse.cs"
+        ],
+        [
+          "T035",
+          "src/Relego.Tests/Infrastructure/SchemaBootstrapMigrationTests.cs"
+        ],
+        [
+          "T038",
+          "src/Relego.Tests/Data/SyncRepositoryAnnotationTests.cs"
+        ],
+        [
+          "T043",
+          "src/Relego.Tests/Annotations/StitchedPassageBuilderTests.cs"
+        ],
+        [
+          "T045",
+          "src/Relego.Core/Annotations/StitchedPassageBuilder.cs"
+        ],
+        [
+          "T046",
+          "src/Relego.Server/Services/AnnotationContextService.cs"
+        ],
+        [
+          "T047",
+          "src/Relego.Core/Parsing/AnnotationMarkerParser.cs"
+        ],
+        [
+          "T047",
+          "src/Relego.Core/Annotations/StitchedPassageBuilder.cs"
+        ],
+        [
+          "T049",
+          "src/Relego.Tests/Api/TagEndpointTests.cs"
+        ],
+        [
+          "T051",
+          "src/Relego.Core/Contracts/TagsResponse.cs"
+        ],
+        [
+          "T052",
+          "src/Relego.Server/Endpoints/TagEndpoints.cs"
+        ],
+        [
+          "T056",
+          "src/Relego.Tests/Cli/HighlightsCommandTests.cs"
+        ],
+        [
+          "T057",
+          "src/relego.web/tests/annotations.spec.ts"
+        ],
+        [
+          "T059",
+          "src/Relego.Cli/Commands/Highlights/HighlightsListCommand.cs"
+        ],
+        [
+          "T060",
+          "src/Relego.Cli/Commands/Highlights/HighlightsChaptersCommand.cs"
+        ]
+      ],
       "criterionIds": [
         "SC-001",
         "SC-002",
@@ -2131,6 +2500,68 @@
         [
           "US2",
           "src/Relego.Cli/Program.cs"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T005",
+          "src/Relego.Cli/Sources/IHighlightSource.cs"
+        ],
+        [
+          "T005",
+          "src/Relego.Cli/Sources/SourceDescriptor.cs"
+        ],
+        [
+          "T006",
+          "src/Relego.Cli/Parsing/HighlightAggregator.cs"
+        ],
+        [
+          "T006",
+          "src/Relego.Cli/Parsing/ClippingsParser.cs"
+        ],
+        [
+          "T007",
+          "src/Relego.Cli/Parsing/ClippingsParser.cs"
+        ],
+        [
+          "T008",
+          "src/Relego.Cli/Sources/KindleClippingsSource.cs"
+        ],
+        [
+          "T022",
+          "src/Relego.Cli/Sources/KoboBookmarkRow.cs"
+        ],
+        [
+          "T023",
+          "src/Relego.Cli/Sources/KoboReaderSource.cs"
+        ],
+        [
+          "T035",
+          "src/Relego.Cli/Sources/IHighlightSource.cs"
+        ],
+        [
+          "T035",
+          "src/Relego.Cli/Sources/SourceProbe.cs"
+        ],
+        [
+          "T036",
+          "src/Relego.Cli/Infrastructure/KoboDetector.cs"
+        ],
+        [
+          "T036",
+          "src/Relego.Cli/Infrastructure/KindleDetector.cs"
+        ],
+        [
+          "T038",
+          "src/Relego.Cli/Sources/ResolvedSource.cs"
+        ],
+        [
+          "T038",
+          "src/Relego.Cli/Sources/SourceResolution.cs"
+        ],
+        [
+          "T039",
+          "src/Relego.Cli/Sources/HighlightSourceResolver.cs"
         ]
       ],
       "criterionIds": [

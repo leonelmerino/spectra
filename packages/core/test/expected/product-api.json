@@ -63,6 +63,7 @@
           "cmd/api/main.go"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": []
     },
     {
@@ -135,6 +136,7 @@
           "internal/config/config.go"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": []
     },
     {
@@ -198,6 +200,7 @@
         "NFR-014"
       ],
       "explicitLinks": [],
+      "missingFiles": [],
       "criterionIds": []
     }
   ],
