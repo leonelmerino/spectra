@@ -140,7 +140,7 @@ description: "Task list for 001 Traceability Matrix"
 
 - [X] T048 [P] [US6] Test JS/TS import extraction and resolution in packages/core/test/deps/js.test.ts
 - [X] T049 [P] [US6] Test Go import extraction in packages/core/test/deps/go.test.ts
-- [ ] T050 [P] [US6] Test C# type-usage dependencies in packages/core/test/deps/csharp.test.ts
+- [X] T050 [P] [US6] Test C# type-usage dependencies in packages/core/test/deps/csharp.test.ts
 - [ ] T051 [P] [US6] Write hand-made dependency inventories (paper-repo JS, product-api Go, 20 relego C# files) and test them against SC-007 in packages/core/test/expected/deps.json and packages/core/test/deps/inventory.test.ts
 - [ ] T052 [P] [US6] Test the dependency view (focus children, outside aggregation, cycles, levels, ordering, 60-node cap) in packages/core/test/view/dependencies.test.ts
 - [ ] T053 [P] [US6] Component test for DependencyGraph in apps/web/src/lib/DependencyGraph.test.ts
