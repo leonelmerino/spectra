@@ -6,6 +6,7 @@
     detailFor,
     featureOverlap,
     featureScorecards,
+    verificationView,
     gapSummary,
     findCodeNode,
     specEvolution,
@@ -27,6 +28,7 @@
   import Matrix from './Matrix.svelte';
   import EvolutionView from './EvolutionView.svelte';
   import ScorecardsView from './ScorecardsView.svelte';
+  import VerificationView from './VerificationView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -59,7 +61,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let expanded = $state<string[]>([]);
 
   const ix = $derived(indexTrace(graph, { feature, provenance }));
@@ -141,6 +143,7 @@
     <div class="tabs" role="tablist" aria-label="Views">
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
       <button type="button" role="tab" aria-selected={tab === 'scorecards'} onclick={() => (tab = 'scorecards')}>Scorecards</button>
+      <button type="button" role="tab" aria-selected={tab === 'verification'} onclick={() => (tab = 'verification')}>Verification</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
@@ -224,6 +227,17 @@
         onopen={(id) => {
           tab = 'dashboard';
           openFeature(id);
+        }}
+      />
+    </section>
+  {:else if tab === 'verification'}
+    <section class="panel" aria-label="Verification">
+      <VerificationView
+        view={verificationView(ix)}
+        onview={view}
+        onselect={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'element', id });
         }}
       />
     </section>
