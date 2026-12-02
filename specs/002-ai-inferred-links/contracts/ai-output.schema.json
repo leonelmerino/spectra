@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spectra AI verdicts",
+  "description": "What Claude returns for one AI request (research.md R4). Element and file ids are the short ids given in the prompt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["links", "discarded"],
+  "properties": {
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["element", "file", "confidence", "line", "reason"],
+        "properties": {
+          "element": { "type": "string", "description": "Element id, e.g. E2" },
+          "file": { "type": "string", "description": "Candidate file id, e.g. F7" },
+          "confidence": { "type": "number", "description": "0 to 1" },
+          "line": { "type": "integer", "description": "The code line that best shows the link" },
+          "reason": { "type": "string", "description": "One sentence: why this file realizes or tests the element" }
+        }
+      }
+    },
+    "discarded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["element", "file", "reason"],
+        "properties": {
+          "element": { "type": "string" },
+          "file": { "type": "string" },
+          "reason": { "type": "string", "description": "One sentence: why the name-matching link is wrong" }
+        }
+      }
+    }
+  }
+}

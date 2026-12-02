@@ -542,6 +542,206 @@
         "SC-008",
         "SC-009"
       ]
+    },
+    {
+      "id": "002",
+      "dir": "specs/002-ai-inferred-links",
+      "title": "AI-Inferred Links",
+      "artifacts": {
+        "spec": "specs/002-ai-inferred-links/spec.md",
+        "tasks": "specs/002-ai-inferred-links/tasks.md"
+      },
+      "counts": {
+        "stories": 3,
+        "scenarios": 10,
+        "requirements": 14,
+        "criteria": 5,
+        "tasks": 29,
+        "taggedTasks": 21
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 27,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 44,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P2",
+          "line": 60,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/DetailPanel.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/DetailPanel.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/ProvenanceFilter.svelte"
+        ],
+        [
+          "US2",
+          "packages/core/src/view/evidence.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/view/trace-index.ts"
+        ],
+        [
+          "shared",
+          "packages/core/src/links/infer.ts"
+        ],
+        [
+          "shared",
+          "packages/core/test/contract/graph-schema.test.ts"
+        ],
+        [
+          "shared",
+          "packages/core/test/links/infer.test.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T005",
+          "packages/core/test/ai/hash.test.ts"
+        ],
+        [
+          "T006",
+          "packages/core/src/ai/hash.ts"
+        ],
+        [
+          "T007",
+          "packages/core/test/ai/requests.test.ts"
+        ],
+        [
+          "T008",
+          "packages/core/test/ai/prompt.test.ts"
+        ],
+        [
+          "T009",
+          "apps/web/src/lib/ai/client.test.ts"
+        ],
+        [
+          "T010",
+          "apps/web/src/lib/ai/AiPanel.test.ts"
+        ],
+        [
+          "T011",
+          "apps/web/e2e/ai-run.spec.ts"
+        ],
+        [
+          "T012",
+          "packages/core/src/ai/requests.ts"
+        ],
+        [
+          "T013",
+          "packages/core/src/ai/prompt.ts"
+        ],
+        [
+          "T013",
+          "packages/core/src/ai/pricing.ts"
+        ],
+        [
+          "T014",
+          "apps/web/src/lib/ai/client.ts"
+        ],
+        [
+          "T015",
+          "apps/web/src/lib/ai/store.ts"
+        ],
+        [
+          "T015",
+          "apps/web/src/lib/ai/AiPanel.svelte"
+        ],
+        [
+          "T016",
+          "packages/core/test/ai/apply.test.ts"
+        ],
+        [
+          "T017",
+          "packages/core/test/view/ai-filter.test.ts"
+        ],
+        [
+          "T018",
+          "packages/core/test/ai/eval.test.ts"
+        ],
+        [
+          "T020",
+          "apps/web/e2e/ai-inspect.spec.ts"
+        ],
+        [
+          "T021",
+          "packages/core/src/ai/apply.ts"
+        ],
+        [
+          "T024",
+          "scripts/eval-ai.ts"
+        ],
+        [
+          "T024",
+          "packages/core/test/expected/ai-product-api.json"
+        ],
+        [
+          "T025",
+          "apps/web/src/lib/ai/store.test.ts"
+        ],
+        [
+          "T026",
+          "apps/web/e2e/ai-cache.spec.ts"
+        ],
+        [
+          "T027",
+          "apps/web/src/lib/ai/store.ts"
+        ],
+        [
+          "T027",
+          "apps/web/src/lib/ai/AiPanel.svelte"
+        ],
+        [
+          "T028",
+          "packages/core/src/ai/pricing.ts"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005"
+      ]
     }
   ],
   "checks": [
@@ -562,6 +762,21 @@
     {
       "id": "R4",
       "featureId": "001",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "002",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "002",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "002",
       "met": true
     },
     {
