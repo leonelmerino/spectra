@@ -65,10 +65,9 @@ apps/web        visor (Vite + React), consume graph.json o la API local
 - Correr los tests con cobertura (c8 en Node, `-coverprofile` en Go) para enlazar cada test con el código que ejercita (`covers`).
 - **Criterio:** cada historia muestra su estado: especificada, implementada, testeada y observada.
 
-### F5 · Enlaces inferidos con IA
-- Claude propone `refines`, `verifies`, `models` y `constrains`, con evidencia y confianza.
-- En el visor, el usuario acepta o rechaza cada propuesta y la decisión se guarda.
-- Medir la precisión contra el inventario y contra `feature_traceability.md`.
+### F5 · Enlaces inferidos con IA (retirada)
+- Se construyó como feature 002 y se retiró el 2026-12-02: todo el análisis corre en el navegador, sin servicios externos aparte del host del repositorio (constitución 1.1.0).
+- Mejorar la inferencia sin IA, con heurísticas medibles contra `feature_traceability.md`, queda como feature posible.
 
 ### F6 · Después
 - Ver la construcción en vivo con los hooks del agente, como en Agent Atlas.
