@@ -92,7 +92,7 @@ description: "Task list for 001 Traceability Matrix"
 ### Implementation for User Story 2
 
 - [X] T032 [US2] Implement explicit links in packages/core/src/links/explicit.ts
-- [ ] T033 [P] [US2] Implement term extraction in packages/core/src/links/terms.ts
+- [X] T033 [P] [US2] Implement term extraction in packages/core/src/links/terms.ts
 - [ ] T034 [US2] Implement IDF inference and requirement → story assignment in packages/core/src/links/infer.ts
 - [ ] T035 [US2] Implement MatrixView in packages/core/src/view/matrix.ts
 - [ ] T036 [US2] Implement Matrix and ProvenanceFilter in apps/web/src/lib/Matrix.svelte and apps/web/src/lib/ProvenanceFilter.svelte

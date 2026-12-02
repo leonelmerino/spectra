@@ -47,7 +47,7 @@ describe('term weights', () => {
     expect(t.get('category')).toBe(3);
     expect(t.get('handler')).toBe(3);
     expect(t.get('route:post:/categories')).toBe(3);
-    expect(t.get('create')).toBeCloseTo(1 / 3);
+    expect(t.get('create')).toBeCloseTo(2 / 3); // CreateCategory + r.Post
     expect(t.get('token')).toBe(1);
   });
 });
