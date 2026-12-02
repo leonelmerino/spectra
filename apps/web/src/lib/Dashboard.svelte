@@ -6,6 +6,7 @@
     detailFor,
     featureOverlap,
     featureScorecards,
+    vocabularyView,
     specFlow,
     type FlowNode,
     confidenceView,
@@ -37,6 +38,7 @@
   import ImpactView from './ImpactView.svelte';
   import ConfidenceView from './ConfidenceView.svelte';
   import FlowView from './FlowView.svelte';
+  import VocabularyView from './VocabularyView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -69,7 +71,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let flowDepth = $state(2);
   /** Opens a flow node in the dashboard (feature 011) */
   function openFlowNode(n: FlowNode) {
@@ -181,6 +183,7 @@
       <button type="button" role="tab" aria-selected={tab === 'impact'} onclick={() => (tab = 'impact')}>Impact</button>
       <button type="button" role="tab" aria-selected={tab === 'confidence'} onclick={() => (tab = 'confidence')}>Confidence</button>
       <button type="button" role="tab" aria-selected={tab === 'flow'} onclick={() => (tab = 'flow')}>Flow</button>
+      <button type="button" role="tab" aria-selected={tab === 'vocabulary'} onclick={() => (tab = 'vocabulary')}>Vocabulary</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
@@ -314,6 +317,17 @@
   {:else if tab === 'flow'}
     <section class="panel" aria-label="Flow">
       <FlowView flow={specFlow(ix, flowDepth)} depth={flowDepth} ondepth={(d) => (flowDepth = d)} onopen={openFlowNode} />
+    </section>
+  {:else if tab === 'vocabulary'}
+    <section class="panel" aria-label="Vocabulary">
+      <VocabularyView
+        view={vocabularyView(ix)}
+        onview={view}
+        onselect={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'element', id });
+        }}
+      />
     </section>
   {:else if tab === 'evolution'}
     <section class="panel" aria-label="Evolution">
