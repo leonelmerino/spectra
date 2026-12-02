@@ -22,11 +22,13 @@ test.describe('US5: traceability dashboard', () => {
     await expect(tasks(page).getByRole('button', { name: /^004\/T00\d .*/ }).first()).toBeVisible();
     await expect(tasks(page).locator('button.hl').first()).toBeVisible();
 
-    await code(page).getByRole('button', { name: /^src\/ — / }).click();
+    await code(page).getByRole('button', { name: /^src\/ — / }).click({ position: { x: 8, y: 6 } });
     await expect(code(page).getByRole('button', { name: /^src\/Relego\.Server\/ — / })).toHaveClass(/hl/);
     await expect(code(page).getByRole('button', { name: /^src\/landing\/ — / })).toHaveClass(/dim/);
 
-    await code(page).getByRole('button', { name: /^src\/Relego\.Server\/ — / }).click();
+    // A folder's children cover its box except the title strip, so click the title.
+    await code(page).getByRole('button', { name: /^src\/Relego\.Server\/ — / }).click({ position: { x: 8, y: 6 } });
+    await code(page).getByRole('button', { name: /^src\/Relego\.Server\/Data\/ — / }).click({ position: { x: 8, y: 6 } });
     await code(page).getByRole('button', { name: /^src\/Relego\.Server\/Data\/SyncRepository\.cs — / }).click();
     await expect(spec(page).getByRole('button', { name: /^004\/US1 / })).toHaveClass(/hl/);
     await expect(page.getByRole('region', { name: 'Selection' })).toContainText('SyncRepository.cs');
@@ -37,7 +39,7 @@ test.describe('US5: traceability dashboard', () => {
 
   test('the feature filter restricts every view, and the matrix is a secondary tab', async ({ page }) => {
     await openRelego(page);
-    await page.getByLabel('Feature').selectOption('004');
+    await page.getByLabel('Feature', { exact: true }).selectOption('004');
     await expect(spec(page).getByRole('button', { name: /^0\d\d / })).toHaveCount(1);
     await expect(tasks(page).getByRole('button', { name: /^009\// })).toHaveCount(0);
 

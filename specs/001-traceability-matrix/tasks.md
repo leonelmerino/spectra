@@ -124,7 +124,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T044 [US5] Implement the spec tree in packages/core/src/view/spec-tree.ts
 - [X] T045 [US5] Implement the task strip and linked selection in packages/core/src/view/tasks.ts and packages/core/src/view/selection.ts
 - [X] T046 [US5] Implement SpecPanel, Treemap (d3-hierarchy squarify) and TaskStrip in apps/web/src/lib/SpecPanel.svelte, apps/web/src/lib/Treemap.svelte and apps/web/src/lib/TaskStrip.svelte
-- [ ] T047 [US5] Implement the dashboard layout and shared state, with the matrix as a secondary tab, in apps/web/src/lib/Dashboard.svelte and apps/web/src/App.svelte
+- [X] T047 [US5] Implement the dashboard layout and shared state, with the matrix as a secondary tab, in apps/web/src/lib/Dashboard.svelte and apps/web/src/App.svelte
 
 **Checkpoint**: The dashboard replaces the matrix as the main view
 

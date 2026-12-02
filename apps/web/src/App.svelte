@@ -1,11 +1,10 @@
 <script lang="ts">
-  import { analyze, GitHubSource, LocalSource, SourceError, toMatrix, type Provenance, type RepoSource, type TraceGraph } from '@spectra/core';
+  import { analyze, GitHubSource, LocalSource, SourceError, type RepoSource, type TraceGraph } from '@spectra/core';
+  import Dashboard from './lib/Dashboard.svelte';
   import FeaturePicker from './lib/FeaturePicker.svelte';
-  import Matrix from './lib/Matrix.svelte';
-  import ProvenanceFilter from './lib/ProvenanceFilter.svelte';
   import OpenRepo from './lib/OpenRepo.svelte';
   import UnparsedList from './lib/UnparsedList.svelte';
-  import { CHECK_NAMES, featureChecks, featureSummaries, linkCounts, plural, repoChecks, unparsedFor } from './lib/summary.ts';
+  import { CHECK_NAMES, featureChecks, featureSummaries, plural, repoChecks, unparsedFor } from './lib/summary.ts';
   import './app.css';
 
   type State =
@@ -14,16 +13,9 @@
     | { kind: 'loaded'; graph: TraceGraph };
 
   let app = $state<State>({ kind: 'idle', error: null });
+  /** Feature filter shared by the dashboard and the feature list (null = all features). */
   let selected = $state<string | null>(null);
-  let expanded = $state<string[]>([]);
-  let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
-
-  function select(id: string) {
-    selected = id;
-    expanded = [];
-  }
-  const expand = (path: string) => (expanded = [...expanded, path]);
-  const collapse = (path: string) => (expanded = expanded.filter((p) => p !== path && !p.startsWith(`${path}/`)));
+  const select = (id: string | null) => (selected = id);
 
   async function load(label: string, open: () => Promise<RepoSource>) {
     app = { kind: 'loading', label };
@@ -43,8 +35,6 @@
   const summaries = $derived(graph ? featureSummaries(graph) : []);
   const feature = $derived(graph?.features.find((f) => f.id === selected) ?? null);
   const summary = $derived(summaries.find((s) => s.id === selected) ?? null);
-  const view = $derived(graph && selected ? toMatrix(graph, selected, { expanded: new Set(expanded), provenance }) : null);
-  const counts = $derived(graph && selected ? linkCounts(graph, selected) : null);
 </script>
 
 <header>
@@ -81,6 +71,11 @@
       </ul>
     </section>
 
+    {#key graph}
+      <Dashboard {graph} feature={selected} onfeature={select} />
+    {/key}
+
+    <h2 class="section">Features</h2>
     <div class="layout">
       <FeaturePicker features={summaries} {selected} onselect={select} />
 
@@ -94,12 +89,6 @@
             <li>{plural(summary.counts.criteria, 'success criterion', 'success criteria')}</li>
             <li>{plural(summary.counts.tasks, 'task')}</li>
           </ul>
-          {#if view && counts}
-            <section class="matrix" aria-label="Matrix">
-              <ProvenanceFilter selected={provenance} {counts} onchange={(next) => (provenance = next)} />
-              <Matrix {view} {expanded} onexpand={expand} oncollapse={collapse} />
-            </section>
-          {/if}
           <h3>Repository Requirements</h3>
           <ul class="checks">
             {#each featureChecks(graph, feature.id) as c (c.id)}
@@ -109,7 +98,7 @@
           <UnparsedList items={unparsedFor(graph, feature)} />
         </section>
       {:else}
-        <p class="muted pick">Pick a feature to see its specification.</p>
+        <p class="muted pick">Pick a feature to filter the dashboard and see its details.</p>
       {/if}
     </div>
   {/if}
@@ -133,7 +122,7 @@
     padding: 1.25rem 1.5rem 3rem;
     display: grid;
     gap: 1.25rem;
-    max-width: 1400px;
+    max-width: 1600px;
   }
   .status,
   .muted {
@@ -210,10 +199,8 @@
     padding: 0.2rem 0.7rem;
     font-size: 0.85rem;
   }
-  .matrix {
-    display: grid;
-    gap: 0.6rem;
-    min-width: 0;
+  .section {
+    margin: 0.5rem 0 0;
   }
   .pick {
     margin: 0.5rem 0;

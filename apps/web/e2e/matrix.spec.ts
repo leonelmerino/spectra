@@ -10,6 +10,7 @@ test.describe('US2: specification × code matrix', () => {
     await page.getByLabel('GitHub repository URL').fill('https://github.com/krusty93/relego');
     await page.getByRole('button', { name: 'Open' }).click();
     await page.getByRole('navigation', { name: 'Features' }).getByRole('button').filter({ hasText: 'REST API & Storage Layer' }).click();
+    await page.getByRole('tab', { name: 'Matrix' }).click();
 
     const m = matrix(page);
     await expect(m.getByRole('rowheader').first()).toContainText('US1');
@@ -33,6 +34,7 @@ test.describe('US2: specification × code matrix', () => {
     await page.getByLabel('GitHub repository URL').fill('https://github.com/mfsimonbrz/spec-kit-example');
     await page.getByRole('button', { name: 'Open' }).click();
     await page.getByRole('navigation', { name: 'Features' }).getByRole('button').filter({ hasText: 'JWT' }).click();
+    await page.getByRole('tab', { name: 'Matrix' }).click();
 
     const m = matrix(page);
     await m.getByRole('button', { name: 'Expand internal/' }).click();

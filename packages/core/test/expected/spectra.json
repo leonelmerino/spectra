@@ -12,7 +12,7 @@
       },
       "counts": {
         "stories": 6,
-        "scenarios": 25,
+        "scenarios": 26,
         "requirements": 23,
         "criteria": 8,
         "tasks": 73,
@@ -22,37 +22,37 @@
         {
           "id": "US1",
           "priority": "P1",
-          "line": 55,
+          "line": 56,
           "scenarios": 5
         },
         {
           "id": "US5",
           "priority": "P1",
-          "line": 73,
-          "scenarios": 5
+          "line": 74,
+          "scenarios": 6
         },
         {
           "id": "US6",
           "priority": "P2",
-          "line": 101,
+          "line": 103,
           "scenarios": 5
         },
         {
           "id": "US2",
           "priority": "P3",
-          "line": 127,
+          "line": 129,
           "scenarios": 4
         },
         {
           "id": "US3",
           "priority": "P2",
-          "line": 148,
+          "line": 150,
           "scenarios": 3
         },
         {
           "id": "US4",
           "priority": "P2",
-          "line": 170,
+          "line": 172,
           "scenarios": 3
         }
       ],
@@ -224,6 +224,10 @@
         ],
         [
           "US5",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US5",
           "apps/web/src/lib/SpecPanel.svelte"
         ],
         [
@@ -277,6 +281,10 @@
         [
           "US5",
           "packages/core/test/view/spec-tree.test.ts"
+        ],
+        [
+          "US6",
+          "apps/web/src/lib/Dashboard.svelte"
         ],
         [
           "US6",

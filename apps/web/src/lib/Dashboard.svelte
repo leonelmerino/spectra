@@ -1,0 +1,266 @@
+<script lang="ts">
+  import {
+    codeTree,
+    indexTrace,
+    related,
+    specTree,
+    taskStrip,
+    toMatrix,
+    type Provenance,
+    type Selection,
+    type TraceGraph,
+  } from '@spectra/core';
+  import Matrix from './Matrix.svelte';
+  import ProvenanceFilter from './ProvenanceFilter.svelte';
+  import SpecPanel from './SpecPanel.svelte';
+  import TaskStrip from './TaskStrip.svelte';
+  import Treemap from './Treemap.svelte';
+  import { linkCounts, plural } from './summary.ts';
+
+  interface Props {
+    graph: TraceGraph;
+    /** Feature filter, shared with the feature list (null = all features) */
+    feature: string | null;
+    onfeature: (id: string | null) => void;
+  }
+  let { graph, feature, onfeature }: Props = $props();
+
+  let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
+  let focus = $state('');
+  let selection = $state<Selection | null>(null);
+  let tab = $state<'dashboard' | 'matrix'>('dashboard');
+  let expanded = $state<string[]>([]);
+
+  const ix = $derived(indexTrace(graph, { feature, provenance }));
+  const tree = $derived(codeTree(ix));
+  const spec = $derived(specTree(ix));
+  const strip = $derived(taskStrip(ix));
+  const rel = $derived(selection ? related(ix, selection) : null);
+  const counts = $derived(linkCounts(graph, feature));
+  const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
+  const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
+
+  const selectedId = $derived(selection?.id ?? null);
+  const node = $derived(selection && selection.kind !== 'folder' ? graph.nodes.find((n) => n.id === selection!.id) ?? null : null);
+
+  /** Zooming into a folder keeps a selected story, requirement or task, so its files stay highlighted while navigating. */
+  function selectFromCode(s: Selection) {
+    if (s.kind === 'folder' && selection && (selection.kind === 'element' || selection.kind === 'task')) return;
+    selection = s;
+  }
+
+  function setFeature(e: Event) {
+    const v = (e.currentTarget as HTMLSelectElement).value;
+    selection = null;
+    expanded = [];
+    onfeature(v === '' ? null : v);
+  }
+</script>
+
+<section class="dashboard" aria-label="Dashboard">
+  <div class="toolbar">
+    <span class="feature">
+      <label for="feature-filter">Feature</label>
+      <select id="feature-filter" value={feature ?? ''} onchange={setFeature}>
+        <option value="">All features</option>
+        {#each graph.features as f (f.id)}
+          <option value={f.id}>{f.id} {f.title}</option>
+        {/each}
+      </select>
+    </span>
+    <ProvenanceFilter selected={provenance} {counts} onchange={(next) => (provenance = next)} />
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
+      <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
+    </div>
+  </div>
+
+  {#if tab === 'dashboard'}
+    <div class="grid">
+      <section class="panel spec" aria-label="Specification">
+        <h3>Specification</h3>
+        <SpecPanel items={spec} related={rel} selected={selectedId} onselect={(s) => (selection = s)} />
+      </section>
+
+      <section class="panel code" aria-label="Code">
+        <h3>Code <span class="hint">area = lines of code · color = link</span></h3>
+        <Treemap
+          root={tree}
+          {focus}
+          related={rel}
+          selected={selectedId}
+          onfocus={(p) => (focus = p)}
+          onselect={selectFromCode}
+        />
+        <p class="legend" aria-hidden="true">
+          <span class="sw explicit"></span> explicit <span class="sw inferred"></span> inferred only
+          <span class="sw none"></span> no link
+        </p>
+      </section>
+
+      <section class="panel detail" aria-label="Selection">
+        <h3>Selection</h3>
+        {#if selection}
+          <p class="what">
+            {#if selection.kind === 'folder'}
+              <code>{selection.id || 'repository'}/</code>
+            {:else if node?.kind === 'file'}
+              <code>{node.label}</code> <span class="muted">{node.attrs.lines} lines</span>
+            {:else if node}
+              <span class="muted">{node.id}</span> {node.kind === 'story' ? node.label : node.text}
+            {/if}
+          </p>
+          {#if rel}
+            <p class="muted">
+              {plural(rel.elements.size, 'spec element')} · {plural(rel.files.size, 'file')} · {plural(rel.tasks.size, 'task')}
+            </p>
+          {/if}
+          <button type="button" class="secondary" onclick={() => (selection = null)}>Clear selection</button>
+        {:else}
+          <p class="muted">Select a story, requirement, file or task. Related items light up in every view.</p>
+        {/if}
+      </section>
+
+      <section class="panel tasks" aria-label="Tasks">
+        <h3>Tasks</h3>
+        <TaskStrip groups={strip} related={rel} selected={selectedId} onselect={(s) => (selection = s)} />
+      </section>
+    </div>
+  {:else if matrix}
+    <section class="panel" aria-label="Matrix">
+      <p class="muted">Feature {matrixFeature}. Choose another in the Feature filter.</p>
+      <Matrix
+        view={matrix}
+        {expanded}
+        onexpand={(p) => (expanded = [...expanded, p])}
+        oncollapse={(p) => (expanded = expanded.filter((x) => x !== p && !x.startsWith(`${p}/`)))}
+      />
+    </section>
+  {/if}
+</section>
+
+<style>
+  .dashboard {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+  }
+  .feature {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  select {
+    font: inherit;
+    font-weight: 400;
+    padding: 0.3rem 0.4rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: inherit;
+    max-width: 22rem;
+  }
+  .tabs {
+    margin-left: auto;
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tabs button {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--fg);
+    padding: 0.35rem 0.8rem;
+  }
+  .tabs button[aria-selected='true'] {
+    background: var(--accent);
+    color: #fff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr) minmax(12rem, 17rem);
+    grid-template-areas:
+      'spec code detail'
+      'tasks tasks tasks';
+    gap: 0.75rem;
+    align-items: start;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'code' 'spec' 'detail' 'tasks';
+    }
+  }
+  .panel {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 0.6rem 0.75rem;
+  }
+  .spec {
+    grid-area: spec;
+    max-height: 520px;
+    overflow: auto;
+  }
+  .code {
+    grid-area: code;
+  }
+  .detail {
+    grid-area: detail;
+    font-size: 0.85rem;
+  }
+  .tasks {
+    grid-area: tasks;
+  }
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    text-transform: none;
+  }
+  .hint,
+  .muted {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .what {
+    margin: 0 0 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  .legend {
+    margin: 0.4rem 0 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .sw {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    margin-left: 0.5rem;
+  }
+  .sw.explicit {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .sw.inferred {
+    background: var(--inferred-soft);
+    border-color: var(--inferred);
+  }
+  .sw.none {
+    background: var(--surface-2);
+  }
+</style>
