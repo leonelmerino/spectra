@@ -42,3 +42,19 @@ describe('SpecPanel', () => {
   });
 });
 
+
+describe('SpecPanel readability (US5 revision)', () => {
+  it('states coverage in words and explains the bar in a legend', () => {
+    render(SpecPanel, { items, related: null, selected: null, onselect: vi.fn() });
+    expect(screen.getByRole('button', { name: '004/US1 Bulk import' })).toHaveTextContent('3 files: 2 explicit, 1 inferred');
+    expect(screen.getByText(/bar length = files reached/)).toBeInTheDocument();
+  });
+
+  it('labels the requirement toggle with its count, and shows requirements when asked to expand all', () => {
+    const { unmount } = render(SpecPanel, { items, related: null, selected: null, onselect: vi.fn() });
+    expect(screen.getByRole('button', { name: 'Show requirements of 004/US1' })).toHaveTextContent('1 requirement');
+    unmount();
+    render(SpecPanel, { items, related: null, selected: null, expandAll: true, onselect: vi.fn() });
+    expect(screen.getByRole('button', { name: '004/FR-001 Accept a bulk import' })).toBeInTheDocument();
+  });
+});
