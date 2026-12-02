@@ -1,4 +1,5 @@
 import { isCodeFile } from './code/classify.ts';
+import { dependencyLinks } from './deps/index.ts';
 import { explicitLinks } from './links/explicit.ts';
 import { inferLinks } from './links/infer.ts';
 import { SCHEMA_VERSION, type TraceGraph, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
@@ -81,6 +82,11 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const explicit = explicitLinks(nodes, files);
   const contents = await mapLimit(codeFiles, READ_CONCURRENCY, async (f) => ({ path: f.path, content: await source.read(f.path) }));
   const inferred = inferLinks(nodes, contents);
+  const goMods = await mapLimit(files.filter((f) => f.path === 'go.mod' || f.path.endsWith('/go.mod')), READ_CONCURRENCY, async (f) => ({
+    path: f.path,
+    content: await source.read(f.path),
+  }));
+  const dependencies = dependencyLinks(contents, goMods);
   const lines = new Map(contents.map((c) => [`file:${c.path}`, countLines(c.content)]));
   for (const n of nodes) if (n.kind === 'file') n.attrs.lines = lines.get(n.id) ?? 0;
 
@@ -94,7 +100,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     },
     features,
     nodes,
-    links: [...explicit.links, ...inferred.links],
+    links: [...explicit.links, ...inferred.links, ...dependencies],
     gaps: [],
     unparsed,
     checks: evaluateChecks(features, nodes, codeFiles.length),
