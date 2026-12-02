@@ -8,6 +8,16 @@
 
 **Input**: User description: "As a developer using SDD, I open a Spec Kit repository, either a public GitHub URL or a local folder, with no installation or commands. I pick one of its features and see a matrix of specification × code files that shows which files realize each user story and requirement. Links come from what the artifacts state explicitly and from name matching, and each one shows where it comes from. Selecting a requirement, a file or a link opens the source at the exact line. The matrix makes the most common gap visible: requirements that nothing links to."
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: Target for inferred links (SC-003)? → A: At least 70% precision and 70% recall against `product-api/tests/feature_traceability.md`.
+- Q: Supported browsers? → A: Current Safari and Chrome (WebKit and Chromium).
+- Q: Where does the app live? → A: GitHub Pages, served from the Spectra repository.
+- Q: Tasks that name files but carry no story tag (Setup and Foundational phases)? → A: They show as a "Shared tasks" row group. Their files count as linked, not as gaps.
+- Q: Spec formats that deviate from the template (e.g. `(P1)` without `Priority:`, `FR-010 The API…` without bold, lowercase `when/then`)? → A: Accepted as equivalent. Content that matches no pattern is reported as unparsed (Constitution VI).
+
 ## Context from the fixtures
 
 Measured on 2026-12-02 on the two fixture repositories:

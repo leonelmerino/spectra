@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leonelmerino/spectra/specs/001-traceability-matrix/contracts/graph.schema.json",
+  "title": "Spectra TraceGraph",
+  "description": "Traceability graph produced by @spectra/core. Version 1.0.0. See data-model.md.",
+  "type": "object",
+  "required": ["schemaVersion", "source", "features", "nodes", "links", "gaps", "unparsed"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "source": {
+      "type": "object",
+      "required": ["kind", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["github", "local", "fs"] },
+        "label": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "dir", "title", "artifacts"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9]{3}$" },
+          "dir": { "type": "string" },
+          "title": { "type": "string" },
+          "artifacts": {
+            "type": "object",
+            "required": ["spec", "tasks"],
+            "additionalProperties": false,
+            "properties": {
+              "spec": { "type": ["string", "null"] },
+              "tasks": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "links": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+    "gaps": { "type": "array", "items": { "$ref": "#/$defs/gap" } },
+    "unparsed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "line", "text", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "text": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "loc": {
+      "type": "object",
+      "required": ["path", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["path", "line", "excerpt"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "excerpt": { "type": "string" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "kind", "label", "attrs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["story", "scenario", "requirement", "criterion", "task", "file"] },
+        "featureId": { "type": "string" },
+        "label": { "type": "string" },
+        "text": { "type": "string" },
+        "loc": { "$ref": "#/$defs/loc" },
+        "attrs": { "type": "object" }
+      },
+      "if": { "properties": { "kind": { "not": { "const": "file" } } } },
+      "then": { "required": ["featureId", "loc"] }
+    },
+    "link": {
+      "type": "object",
+      "required": ["id", "kind", "from", "to", "provenance", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["implements", "touches", "refines", "traces"] },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "provenance": { "enum": ["explicit", "derived", "inferred"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "matched": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+      },
+      "if": { "properties": { "provenance": { "const": "inferred" } } },
+      "then": {
+        "required": ["confidence", "matched"],
+        "properties": { "matched": { "minItems": 1 } }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "required": ["kind", "featureId", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["unlinked-requirement", "unlinked-file", "missing-file", "missing-artifact"] },
+        "featureId": { "type": "string" },
+        "nodeId": { "type": "string" },
+        "path": { "type": "string" },
+        "loc": { "$ref": "#/$defs/loc" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}
