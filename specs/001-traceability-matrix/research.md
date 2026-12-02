@@ -41,8 +41,14 @@ A line parser gives exact lines for free and needs no dependency (Constitution V
 3. **Routes.** Each HTTP route in the spec (`POST /categories/{id}`) yields its path segments as terms, plus a route term (`route:post:/categories/*`) with high weight. The same route term is produced from string literals in code that look like routes.
 4. **File terms.** File-path segments (weight 3), route literals (weight 3), and identifiers in the content (weight 1, capped at 3 counts each).
 5. **Score.** For a spec element *e* and a file *f*, add `w_e(t) · w_f(t) · idf(t)` over the terms they share. `idf(t) = ln(1 + N / df(t))` over the code files, so a term found in every file is barely distinctive.
-6. **Confidence.** The score divided by the element's maximum achievable score (its own term weights times idf), capped at 1. Links are kept when confidence ≥ θ, and each records the matched terms. θ starts at 0.35 and is tuned in tests against SC-003.
-7. **Requirement → story.** The same scoring, run between the requirement and each story's title and scenarios. The best story is assigned if it reaches θ and beats the second-best by a margin of 0.1. Otherwise the requirement is "unassigned".
+6. **Confidence.** The score divided by the element's maximum achievable score: for each of its terms, the term's weight times the highest weight that term reaches in any file, times idf. Links are kept when confidence ≥ θ = 0.35 and the score is at least 0.7 × the element's best file score. Each link records its matched terms.
+7. **Requirement → story.** Cosine similarity of tf-idf vectors, with idf over the feature's stories, between the requirement and each story's title plus scenarios. The best story is assigned if its similarity is ≥ 0.2 and beats the runner-up by 0.1. Otherwise the requirement is "unassigned".
+
+**Measured on 2026-12-02 (SC-003, product-api, 18 true requirement → test-file pairs over 36 requirements).** θ = 0.35 with a relative cut of 0.7 gives precision 0.63 and recall 0.67. No combination of θ ∈ {0.35…0.65} and relative ∈ {0.5…1} reaches 0.70/0.70: higher precision costs recall (θ = 0.65 gives 0.89/0.44). Two reasons:
+- The reference is coarse. 12 of the 18 pairs point to one file, `auth_integration_test.go`.
+- Some requirements are covered by non-test artifacts (a Makefile target, annotations). Our links to plausible test files for those count as false positives.
+
+The first measurement, normalizing by a weight of 3 for every term, gave 1.00/0.11. "api" was added as a stopword ("The API MUST…" is boilerplate).
 
 **Rationale**: It is deterministic, explainable (the matched terms are the evidence) and has no dependencies. IDF makes the score depend on how distinctive a name is, not merely on its presence. On `product-api`, `FR-001 Category create` should match `category_create_test.go` and `category_handler.go`, and should not match `product_*`.
 
