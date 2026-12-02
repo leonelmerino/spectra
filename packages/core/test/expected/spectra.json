@@ -812,6 +812,77 @@
         "SC-001",
         "SC-002"
       ]
+    },
+    {
+      "id": "004",
+      "dir": "specs/004-spec-evolution",
+      "title": "Specification Evolution",
+      "artifacts": {
+        "spec": "specs/004-spec-evolution/spec.md",
+        "tasks": "specs/004-spec-evolution/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 6,
+        "requirements": 6,
+        "criteria": 2,
+        "tasks": 6,
+        "taggedTasks": 6
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 33,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 54,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006"
+      ],
+      "explicitLinks": [
+        [
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "packages/core/test/view/evolution.test.ts"
+        ],
+        [
+          "T002",
+          "apps/web/src/lib/EvolutionView.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/e2e/evolution.spec.ts"
+        ],
+        [
+          "T004",
+          "packages/core/src/view/evolution.ts"
+        ],
+        [
+          "T005",
+          "apps/web/src/lib/EvolutionView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002"
+      ]
     }
   ],
   "checks": [
@@ -862,6 +933,21 @@
     {
       "id": "R4",
       "featureId": "003",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "004",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "004",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "004",
       "met": true
     },
     {
