@@ -16,3 +16,4 @@ fetch() {
 
 fetch paper-repo  https://github.com/emi-dm/SpecKit-Example.git     2d980740978f70761d4c21902e6157bf8be48ac4
 fetch product-api https://github.com/mfsimonbrz/spec-kit-example.git 8fffa9d32359d42ae52f3b65d0efab7b719a130f
+fetch relego      https://github.com/krusty93/relego.git              6adcca15b862404bf2ebae2b5986268230d6f6c4

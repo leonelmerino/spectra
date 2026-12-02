@@ -16,6 +16,7 @@
 - Q: Supported browsers? → A: Current Safari and Chrome (WebKit and Chromium).
 - Q: Where does the app live? → A: GitHub Pages, served from the Spectra repository.
 - Q: Tasks that name files but carry no story tag (Setup and Foundational phases)? → A: They show as a "Shared tasks" row group. Their files count as linked, not as gaps.
+- Q: Which repository drives development? → A: `krusty93/relego` (MIT, 914 files, 12 features, C#/.NET + JS) is the main development fixture. Spectra must still work on any repository that meets the Repository Requirements below.
 - Q: Spec formats that deviate from the template (e.g. `(P1)` without `Priority:`, `FR-010 The API…` without bold, lowercase `when/then`)? → A: Accepted as equivalent. Content that matches no pattern is reported as unparsed (Constitution VI).
 
 ## Context from the fixtures
@@ -27,6 +28,20 @@ Measured on 2026-12-02 on the two fixture repositories:
 
 So with explicit links alone, almost every requirement looks unrealized. That is why this feature also proposes links by name matching.
 
+## Repository Requirements
+
+A repository can be analyzed when it follows Spec Kit's conventions. Spectra checks the levels below, from must to may, shows them in the app, and when a level is not met it says which one and what that means for the result.
+
+| Level | Requirement | If missing |
+|---|---|---|
+| **R1 (must)** | One or more feature folders `specs/NNN-short-name/` (NNN = digits) | Nothing to analyze; Spectra explains the expected layout |
+| **R2 (must)** | Each feature has `spec.md` with user stories as `### User Story N - Title (P1)` headings (any dash, `(Priority: P1)` or `(P1)`) | The feature is listed, with "no stories" |
+| **R3 (should)** | Requirements as `FR-###` (bold or plain), success criteria as `SC-###`, scenarios as numbered Given/When/Then lines | Missing kinds are shown as zero; rows only show stories |
+| **R4 (should)** | `tasks.md` with checkbox tasks `- [ ] T###` (optional letter suffix, e.g. `T002b`), story tags `[US1]` and file paths in the text | No explicit links; the matrix relies on inferred links |
+| **R5 (may)** | Source code in the same repository | No columns; only the spec is shown |
+
+Spectra never requires a Spec Kit CLI version, agent folders or `.specify/`.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Open a repository and pick a feature (Priority: P1)
@@ -35,14 +50,15 @@ The developer opens Spectra in the browser, then either pastes the URL of a publ
 
 **Why this priority**: Nothing else works without loading a repository. On its own, it already tells the developer what Spectra understood of the specification.
 
-**Independent Test**: Open each fixture by URL and by local folder, and check that the features listed and the per-feature counts (stories, requirements, success criteria, tasks) match the hand-made inventory.
+**Independent Test**: Open each fixture by URL and by local folder, and check that the features listed, the per-feature counts (stories, requirements, success criteria, tasks) and the Repository Requirements status match the inventory.
 
 **Acceptance Scenarios**:
 
 1. **Given** the URL of a public GitHub repository that contains `specs/`, **When** the developer submits it, **Then** Spectra lists every feature with its title and element counts.
 2. **Given** a local folder picked from the browser, **When** it finishes loading, **Then** the same list appears as for the same repository opened by URL.
 3. **Given** a repository with several features, **When** the developer picks one, **Then** only that feature's specification is shown.
-4. **Given** spec content Spectra cannot interpret, **When** the feature loads, **Then** that content appears in an "unparsed" list with its file and line.
+4. **Given** a feature without `tasks.md` (e.g. relego `001-sunny-sunday`), **When** it is selected, **Then** R4 is shown as not met and the feature still loads.
+5. **Given** spec content Spectra cannot interpret, **When** the feature loads, **Then** that content appears in an "unparsed" list with its file and line.
 
 ---
 
@@ -137,6 +153,7 @@ Spectra summarizes, and highlights in the matrix:
 - **FR-014**: The system MUST summarize and highlight the gaps listed in User Story 4.
 - **FR-015**: The system MUST exclude binary, generated, dependency and agent-tooling files from code columns.
 - **FR-016**: The analysis MUST produce the traceability graph in the versioned schema (Constitution III), and the matrix MUST be rendered from that graph only.
+- **FR-017**: The system MUST evaluate the Repository Requirements (R1–R5) for the opened repository and selected feature, and show which are met and which are not.
 
 ### Key Entities
 

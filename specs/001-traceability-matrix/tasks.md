@@ -36,7 +36,7 @@ description: "Task list for 001 Traceability Matrix"
 - [ ] T006 [P] Contract test: sample graphs validate against contracts/graph.schema.json, and invalid ones (inferred link without confidence) fail, in packages/core/test/contract/graph-schema.test.ts
 - [ ] T007 Define TraceGraph types mirroring the schema in packages/core/src/model/graph.ts
 - [ ] T008 [P] Define RepoSource and SourceError in packages/core/src/sources/source.ts, and a Node test source over fixtures/repos in packages/core/test/helpers/fs-source.ts
-- [ ] T009 [P] Write hand-made inventories (features, ids, task tags, paths, explicit links, gaps) in packages/core/test/expected/paper-repo.json, packages/core/test/expected/product-api.json, packages/core/test/expected/spectra.json
+- [ ] T009 [P] Write hand-made inventories (features, ids, task tags, paths, explicit links, gaps) in packages/core/test/expected/relego.json, packages/core/test/expected/paper-repo.json, packages/core/test/expected/product-api.json, packages/core/test/expected/spectra.json
 - [ ] T010 [P] Test code-file classification (extensions, dot-folders, node_modules, specs/, lockfiles, binaries) in packages/core/test/code/classify.test.ts
 - [ ] T011 Implement code-file classification in packages/core/src/code/classify.ts
 - [ ] T012 Guard against DOM imports in core: a test that runs the core entry in plain Node, in packages/core/test/contract/isomorphic.test.ts
@@ -53,7 +53,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Tests for User Story 1 ⚠️ (write first, see them fail)
 
-- [ ] T013 [P] [US1] Test feature discovery and spec parsing (template and variant formats, line numbers, unparsed) against inventories in packages/core/test/speckit/spec-parser.test.ts
+- [ ] T013 [P] [US1] Test feature discovery and spec parsing (template and variant formats incl. em-dash titles and T002b ids, line numbers, unparsed, R1–R5 status) against inventories in packages/core/test/speckit/spec-parser.test.ts
 - [ ] T014 [P] [US1] Test task parsing (id, [P], [USn], done, paths including brace groups) in packages/core/test/speckit/tasks-parser.test.ts
 - [ ] T015 [P] [US1] Test GitHubSource with a fake fetch (ref → commit, tree, raw, not-found, private, rate-limited, too-large warning above 1,000 files) in packages/core/test/sources/github-source.test.ts and packages/core/test/helpers/fake-github.ts
 - [ ] T016 [P] [US1] Test LocalSource from a File list with webkitRelativePath (root prefix stripped, dot-folders dropped, too-large warning above 1,000 files, no write methods exposed per FR-004) in packages/core/test/sources/local-source.test.ts
@@ -62,7 +62,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Implement feature discovery in packages/core/src/speckit/discover.ts
+- [ ] T019 [US1] Implement feature discovery and the Repository Requirements check (R1–R5, FR-017) in packages/core/src/speckit/discover.ts and packages/core/src/speckit/requirements.ts
 - [ ] T020 [US1] Implement the spec parser in packages/core/src/speckit/spec-parser.ts
 - [ ] T021 [US1] Implement the tasks parser in packages/core/src/speckit/tasks-parser.ts
 - [ ] T022 [P] [US1] Implement GitHubSource in packages/core/src/sources/github.ts

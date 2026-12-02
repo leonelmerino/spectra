@@ -75,6 +75,8 @@ A line parser gives exact lines for free and needs no dependency (Constitution V
 
 **Decision**: Hand-written JSON under `packages/core/test/expected/<fixture>.json`. Each lists, per feature: story ids with priorities, requirement ids, success-criterion ids, task ids with story tags and named paths, the explicit story → file links, and the expected gaps. Spectra's own inventory is updated in the same commit that changes its `tasks.md`.
 
+For large fixtures (relego: 12 features, ~480 tasks), counts per feature come from an independent shell script (grep, not Spectra's parser) and are reviewed by hand. One feature (`004-rest-api-storage`) is inventoried in full.
+
 **Rationale**: Constitution V requires answers curated by hand. JSON keeps them diffable and easy to load in tests.
 
 ## R9. Deployment
