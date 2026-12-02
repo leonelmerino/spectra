@@ -989,18 +989,17 @@
         [
           "US2",
           "packages/core/src/links/infer.ts"
-        ]
-      ],
-      "missingFiles": [
+        ],
         [
-          "T001",
+          "shared",
           "packages/core/test/helpers/benchmark.ts"
         ],
         [
-          "T001",
+          "shared",
           "packages/core/test/links/benchmark.test.ts"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",

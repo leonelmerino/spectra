@@ -8,7 +8,7 @@ description: "Task list for 005 Better Inferred Links Without AI"
 
 ## Phase 1: Setup
 
-- [ ] T001 [P] Benchmark helper and tests for benchmarks A and B (SC-001, SC-002) in packages/core/test/helpers/benchmark.ts and packages/core/test/links/benchmark.test.ts
+- [X] T001 [P] Benchmark helper and tests for benchmarks A and B (SC-001, SC-002) in packages/core/test/helpers/benchmark.ts and packages/core/test/links/benchmark.test.ts
 
 ## Phase 2: User Story 1 - More accurate requirement links (Priority: P1)
 
