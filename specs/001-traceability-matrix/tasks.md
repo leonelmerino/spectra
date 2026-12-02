@@ -23,7 +23,7 @@ description: "Task list for 001 Traceability Matrix"
 
 - [X] T001 Create npm workspaces root with scripts (test, e2e, dev, build, typecheck) in package.json and strict settings in tsconfig.base.json
 - [X] T002 [P] Scaffold the core package with Vitest in packages/core/package.json, packages/core/tsconfig.json, packages/core/vitest.config.ts
-- [ ] T003 [P] Scaffold the web app (Vite + Svelte 5, base /spectra/, Vitest + Testing Library) in apps/web/package.json, apps/web/vite.config.ts, apps/web/index.html, apps/web/src/main.ts
+- [X] T003 [P] Scaffold the web app (Vite + Svelte 5, base /spectra/, Vitest + Testing Library) in apps/web/package.json, apps/web/vite.config.ts, apps/web/index.html, apps/web/src/main.ts
 - [ ] T004 [P] Configure Playwright for Chromium and WebKit in apps/web/playwright.config.ts
 - [ ] T005 [P] Add CI (fetch fixtures, typecheck, unit, e2e) in .github/workflows/ci.yml
 
