@@ -13,7 +13,7 @@ description: "Task list for 006 Source Viewer With Syntax Highlighting"
 ## Phase 2: User Story 2 - Colored code (Priority: P1)
 
 - [X] T002 [P] [US2] Test the language choice, the size limit and the line splitter in apps/web/src/lib/source/highlight.test.ts
-- [ ] T003 [US2] Implement highlighting in apps/web/src/lib/source/highlight.ts and token colors in apps/web/src/app.css
+- [X] T003 [US2] Implement highlighting in apps/web/src/lib/source/highlight.ts and token colors in apps/web/src/app.css
 
 ## Phase 3: User Story 1 - Read a file from any view (Priority: P1)
 

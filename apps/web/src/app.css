@@ -14,6 +14,17 @@
   --inferred: #d9480f;
   --inferred-soft: #fff0e6;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Syntax colors for the source viewer (feature 006) */
+  --tok-keyword: #a626a4;
+  --tok-string: #2b8a3e;
+  --tok-comment: #8a8a90;
+  --tok-number: #b35900;
+  --tok-title: #3b5bdb;
+  --tok-type: #0b7285;
+  --tok-attr: #9c4f00;
+  --tok-meta: #6741d9;
+  --tok-tag: #c92a2a;
+  --tok-section: #3b5bdb;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   line-height: 1.45;
 }
@@ -33,8 +44,33 @@
     --danger: #ff8787;
     --inferred: #ffa94d;
     --inferred-soft: #3a2616;
+    --tok-keyword: #e599f7;
+    --tok-string: #8ce99a;
+    --tok-comment: #8a8a94;
+    --tok-number: #ffc078;
+    --tok-title: #91a7ff;
+    --tok-type: #66d9e8;
+    --tok-attr: #ffd43b;
+    --tok-meta: #b197fc;
+    --tok-tag: #ff8787;
+    --tok-section: #91a7ff;
   }
 }
+
+/* highlight.js token classes (feature 006) */
+.hljs-keyword, .hljs-literal, .hljs-selector-tag, .hljs-doctag { color: var(--tok-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-string { color: var(--tok-string); }
+.hljs-comment, .hljs-quote { color: var(--tok-comment); font-style: italic; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--tok-number); }
+.hljs-title, .hljs-title.function_, .hljs-function .hljs-title { color: var(--tok-title); }
+.hljs-type, .hljs-built_in, .hljs-title.class_, .hljs-class .hljs-title { color: var(--tok-type); }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-params, .hljs-selector-class, .hljs-selector-id { color: var(--tok-attr); }
+.hljs-meta, .hljs-subst, .hljs-link { color: var(--tok-meta); }
+.hljs-tag, .hljs-name, .hljs-deletion { color: var(--tok-tag); }
+.hljs-section { color: var(--tok-section); font-weight: 600; }
+.hljs-strong { font-weight: 600; }
+.hljs-emphasis { font-style: italic; }
+.hljs-code { color: var(--tok-string); }
 
 * {
   box-sizing: border-box;
