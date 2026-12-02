@@ -237,7 +237,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T088 [P] [US5] Test the task tree (feature → story → tasks, Shared group, missing paths) in packages/core/test/view/task-tree.test.ts
 - [X] T089 [P] [US5] Component tests for readable task rows, the task card and story → task edges in apps/web/src/lib/TaskStrip.test.ts and apps/web/src/lib/Connectors.test.ts
 - [X] T090 [P] [US5] E2E: select a task, see its card and its files highlighted, and the edge from its story, in apps/web/e2e/tasks.spec.ts
-- [ ] T091 [US5] Implement the task tree in packages/core/src/view/tasks.ts
+- [X] T091 [US5] Implement the task tree in packages/core/src/view/tasks.ts
 - [ ] T092 [US5] Implement readable task rows with the detail card in apps/web/src/lib/TaskStrip.svelte
 - [ ] T093 [US5] Implement edges between axes (principles → features, stories → tasks) in apps/web/src/lib/Connectors.svelte and apps/web/src/lib/Dashboard.svelte
 
