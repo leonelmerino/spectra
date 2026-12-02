@@ -316,6 +316,10 @@
         ],
         [
           "US6",
+          "packages/core/src/view/dependencies.ts"
+        ],
+        [
+          "US6",
           "packages/core/test/deps/csharp.test.ts"
         ],
         [
