@@ -38,7 +38,7 @@ description: "Task list for 002 AI-Inferred Links"
 - [X] T008 [P] [US1] Test the prompt (schema, ids, nothing beyond candidates) and the cost estimate per model in packages/core/test/ai/prompt.test.ts
 - [X] T009 [P] [US1] Test the SDK client wrapper (request parameters, refusal, truncation, auth, rate limit, network) with a stubbed SDK in apps/web/src/lib/ai/client.test.ts
 - [X] T010 [P] [US1] Component test for AiPanel (key entry, remember, forget, model choice, estimate before run, progress, cancel, per-request errors) in apps/web/src/lib/ai/AiPanel.test.ts
-- [ ] T011 [P] [US1] E2E: run on product-api with api.anthropic.com intercepted by recorded responses in apps/web/e2e/ai-run.spec.ts
+- [X] T011 [P] [US1] E2E: run on product-api with api.anthropic.com intercepted by recorded responses in apps/web/e2e/ai-run.spec.ts
 
 ### Implementation for User Story 1
 
