@@ -91,9 +91,9 @@ For large fixtures (relego: 12 features, ~480 tasks), counts per feature come fr
 
 ## R10. Treemap layout
 
-**Decision**: Squarified treemap from `d3-hierarchy` (runtime dependency of `apps/web`), rendered as absolutely positioned DOM boxes. The treemap shows two levels below the current focus: folders with their children as nested boxes. Zooming into a folder re-lays out its subtree. Area is lines of code, counted in the core as newline-separated lines of each code file.
+**Decision**: Squarified treemap from `d3-hierarchy` (runtime dependency of `apps/web`), rendered as absolutely positioned DOM boxes. The treemap shows three levels below the current focus as nested boxes, so the files inside a subfolder are visible without zooming. Clicking any folder box zooms into it. Zooming into a folder re-lays out its subtree. Area is lines of code, counted in the core as newline-separated lines of each code file.
 
-When a folder has a single subfolder and no files of its own (e.g. relego's root holds only `src/`), zooming continues into that subfolder, so no click is spent on a level that shows nothing new (supports SC-008).
+When a folder has a single subfolder and no files of its own, zooming continues into that subfolder, so no click is spent on a level that shows nothing new. With three visible levels, a file six levels deep in relego is reached in two interactions (SC-008).
 
 **Rationale**: Squarify is the standard algorithm for readable aspect ratios. `d3-hierarchy` is small (about 10 KB minified), pure and well tested; writing it again buys nothing (Constitution VII). DOM boxes keep selection accessible and testable, like the matrix.
 
