@@ -20,3 +20,4 @@ export { nameScores, type NameScore } from './links/infer.ts';
 export { featureOverlap, type FeatureOverlap } from './view/overlap.ts';
 export { specEvolution, type SpecEvolution } from './view/evolution.ts';
 export { featureScorecards, orderScorecards, type FeatureScorecard, type ScorecardOrder } from './view/scorecards.ts';
+export { verificationView, type Reach, type VerificationRow, type VerificationState, type VerificationView } from './view/verification.ts';
