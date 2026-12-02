@@ -22,7 +22,7 @@ description: "Task list for 005 Better Inferred Links Without AI"
 
 ## Phase 3: User Story 2 - Stories reach their code (Priority: P2)
 
-- [ ] T009 [US2] Calibrate β and the thresholds on both benchmarks and record them in specs/005-better-inference/plan.md and packages/core/src/links/infer.ts
+- [X] T009 [US2] Calibrate β and the thresholds on both benchmarks and record them in specs/005-better-inference/plan.md and packages/core/src/links/infer.ts
 
 ## Phase 4: Polish
 
