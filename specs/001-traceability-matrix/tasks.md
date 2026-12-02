@@ -144,7 +144,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T051 [P] [US6] Write hand-made dependency inventories (paper-repo JS, product-api Go, 20 relego C# files) and test them against SC-007 in packages/core/test/expected/deps.json and packages/core/test/deps/inventory.test.ts
 - [X] T052 [P] [US6] Test the dependency view (focus children, outside aggregation, cycles, levels, ordering, 60-node cap) in packages/core/test/view/dependencies.test.ts
 - [X] T053 [P] [US6] Component test for DependencyGraph in apps/web/src/lib/DependencyGraph.test.ts
-- [ ] T054 [P] [US6] E2E: graph on relego, open folder nodes, hover and select, and reach a file at depth 6 in at most 4 interactions (SC-008), in apps/web/e2e/dependencies.spec.ts
+- [X] T054 [P] [US6] E2E: graph on relego, open folder nodes, hover and select, and reach a file at depth 6 in at most 4 interactions (SC-008), in apps/web/e2e/dependencies.spec.ts
 
 ### Implementation for User Story 6
 
