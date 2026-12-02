@@ -1162,6 +1162,14 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/ScorecardsView.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ScorecardsView.test.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/view/scorecards.ts"
         ],
         [
@@ -1170,23 +1178,14 @@
         ],
         [
           "US2",
-          "apps/web/src/lib/Dashboard.svelte"
-        ]
-      ],
-      "missingFiles": [
-        [
-          "T002",
-          "apps/web/src/lib/ScorecardsView.test.ts"
-        ],
-        [
-          "T003",
           "apps/web/e2e/scorecards.spec.ts"
         ],
         [
-          "T005",
-          "apps/web/src/lib/ScorecardsView.svelte"
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",
