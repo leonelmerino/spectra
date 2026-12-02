@@ -85,7 +85,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T026 [P] [US2] Test explicit links (implements, touches, path resolution) against inventories with 100% precision and recall in packages/core/test/links/explicit.test.ts
 - [X] T027 [P] [US2] Test term extraction (camel and snake case, singular, stopwords, synonyms, route terms) in packages/core/test/links/terms.test.ts
 - [X] T028 [P] [US2] Test inference (traces, refines, confidence, matched terms) and print the SC-003 precision/recall report against product-api tests/feature_traceability.md, in packages/core/test/links/infer.test.ts
-- [ ] T029 [P] [US2] Test MatrixView (row order, groups, chain provenance = weakest link, folder aggregation, filter) in packages/core/test/view/matrix.test.ts
+- [X] T029 [P] [US2] Test MatrixView (row order, groups, chain provenance = weakest link, folder aggregation, filter) in packages/core/test/view/matrix.test.ts
 - [ ] T030 [P] [US2] Component test for Matrix and ProvenanceFilter in apps/web/src/lib/Matrix.test.ts
 - [ ] T031 [P] [US2] E2E: matrix for each fixture, expand a folder, filter by provenance, in apps/web/e2e/matrix.spec.ts
 
