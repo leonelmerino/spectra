@@ -2,13 +2,20 @@
 import type { TraceLink, TraceNode } from '../model/graph.ts';
 import { codeRouteTerms, fileTerms, specTerms, words } from './terms.ts';
 
-/** Minimum confidence for an inferred link. */
-export const THETA = 0.35;
-/** A file must score at least this fraction of the element's best file. */
-export const RELATIVE = 0.7;
+/** Minimum confidence for an inferred link from a requirement or criterion (calibrated in 005, plan.md). */
+export const THETA = 0.3;
+/** A file must score at least this fraction of the element's best file (calibrated in 005, plan.md). */
+export const RELATIVE = 0.8;
 /** Minimum cosine similarity for assigning a requirement to a story, and the lead it needs over the runner-up. */
 export const ASSIGN_MIN = 0.2;
 export const MARGIN = 0.1;
+/** θ and relative cut for stories (005 T009). */
+export const STORY_THETA = 0.35;
+export const STORY_RELATIVE = 0.7;
+/** Weight of a story's terms in the terms of a requirement or criterion that refines it (005 FR-001). */
+export const STORY_WEIGHT = 0.25;
+/** Prefix of matched terms that came from the story (005 FR-002). */
+export const STORY_TERM = 'story:';
 const MAX_LINKS_PER_ELEMENT = 12;
 const MAX_MATCHED = 6;
 
@@ -38,6 +45,11 @@ function codeEvidenceLine(file: CodeText, matched: string[]): { line: number; ex
 export interface InferOptions {
   theta?: number;
   relative?: number;
+  /** θ and relative cut for stories, which reach more files than a requirement (005 T009) */
+  storyTheta?: number;
+  storyRelative?: number;
+  storyWeight?: number;
+  maxLinks?: number;
 }
 
 export interface NameScore {
@@ -73,8 +85,7 @@ function prepare(nodes: TraceNode[], code: CodeText[]): Scoring {
   return { files, df, maxWeight, n: files.length, elements, termsOf };
 }
 
-function scoreElement(sc: Scoring, e: TraceNode): (NameScore & { file: CodeText })[] {
-  const et = sc.termsOf.get(e.id)!;
+function scoreElement(sc: Scoring, e: TraceNode, et: Map<string, number> = sc.termsOf.get(e.id)!, fromStory: ReadonlySet<string> = new Set()): (NameScore & { file: CodeText })[] {
   let max = 0;
   for (const [t, w] of et) if (sc.df.get(t)) max += w * sc.maxWeight.get(t)! * idfOf(sc.n, sc.df.get(t)!);
   if (max === 0) return [];
@@ -87,7 +98,8 @@ function scoreElement(sc: Scoring, e: TraceNode): (NameScore & { file: CodeText 
       }
       const score = contrib.reduce((s, [, c]) => s + c, 0);
       contrib.sort((a, b) => b[1] - a[1]);
-      return { file, path: file.path, score, confidence: Math.min(1, score / max), matched: contrib.slice(0, MAX_MATCHED).map(([t]) => t) };
+      const matched = contrib.slice(0, MAX_MATCHED).map(([t]) => (fromStory.has(t) ? `${STORY_TERM}${t}` : t));
+      return { file, path: file.path, score, confidence: Math.min(1, score / max), matched };
     })
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
@@ -102,32 +114,15 @@ export function nameScores(nodes: TraceNode[], code: CodeText[]): Map<string, Na
 export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOptions = {}): { links: TraceLink[] } {
   const theta = opts.theta ?? THETA;
   const relative = opts.relative ?? RELATIVE;
+  const storyTheta = opts.storyTheta ?? STORY_THETA;
+  const storyRelative = opts.storyRelative ?? STORY_RELATIVE;
+  const storyWeight = opts.storyWeight ?? STORY_WEIGHT;
+  const maxLinks = opts.maxLinks ?? MAX_LINKS_PER_ELEMENT;
   const links: TraceLink[] = [];
   const sc = prepare(nodes, code);
   const { elements, termsOf } = sc;
 
-  for (const e of elements) {
-    const scored = scoreElement(sc, e);
-    const best = scored[0]?.score ?? 0;
-    for (const s of scored.slice(0, MAX_LINKS_PER_ELEMENT)) {
-      if (s.confidence < theta || s.score < relative * best) continue;
-      const to = `file:${s.path}`;
-      links.push({
-        id: `traces:${e.id}->${to}`,
-        kind: 'traces',
-        from: e.id,
-        to,
-        provenance: 'inferred',
-        confidence: Math.round(s.confidence * 100) / 100,
-        matched: s.matched,
-        evidence: [
-          { ...e.loc!, excerpt: e.text ?? e.label },
-          { path: s.path, ...codeEvidenceLine(s.file, s.matched) },
-        ],
-      });
-    }
-  }
-
+  const storyOf = new Map<string, string>();
   // refines: cosine similarity of tf-idf vectors between a requirement or criterion and each story of its feature.
   const byFeature = new Map<string, TraceNode[]>();
   for (const s of elements) if (s.kind === 'story') byFeature.set(s.featureId!, [...(byFeature.get(s.featureId!) ?? []), s]);
@@ -160,6 +155,7 @@ export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOpti
       .sort((a, b) => b.sim - a.sim);
     const [first, second] = sims;
     if (!first || first.sim < ASSIGN_MIN || (second && first.sim - second.sim < MARGIN)) continue;
+    storyOf.set(e.id, first.story.id);
     links.push({
       id: `refines:${e.id}->${first.story.id}`,
       kind: 'refines',
@@ -174,5 +170,39 @@ export function inferLinks(nodes: TraceNode[], code: CodeText[], opts: InferOpti
       ],
     });
   }
+  for (const e of elements) {
+    const story = storyOf.get(e.id);
+    let terms = termsOf.get(e.id)!;
+    const fromStory = new Set<string>();
+    if (story) {
+      terms = new Map(terms);
+      for (const [t, w] of termsOf.get(story)!) {
+        if (terms.has(t)) continue;
+        terms.set(t, storyWeight * w);
+        fromStory.add(t);
+      }
+    }
+    const scored = scoreElement(sc, e, terms, fromStory);
+    const best = scored[0]?.score ?? 0;
+    const [th, rel] = e.kind === 'story' ? [storyTheta, storyRelative] : [theta, relative];
+    for (const s of scored.slice(0, maxLinks)) {
+      if (s.confidence < th || s.score < rel * best) continue;
+      const to = `file:${s.path}`;
+      links.push({
+        id: `traces:${e.id}->${to}`,
+        kind: 'traces',
+        from: e.id,
+        to,
+        provenance: 'inferred',
+        confidence: Math.round(s.confidence * 100) / 100,
+        matched: s.matched,
+        evidence: [
+          { ...e.loc!, excerpt: e.text ?? e.label },
+          { path: s.path, ...codeEvidenceLine(s.file, s.matched) },
+        ],
+      });
+    }
+  }
+
   return { links };
 }
