@@ -61,6 +61,13 @@ Rules:
 | `refines` | requirement → story | inferred (R4.7) |
 | `traces` | requirement → file, story → file | inferred (R4) |
 
+- **Resolving a path named in a task (`touches`)**, in order:
+  1. The path, minus a leading `./`, equals a repository file.
+  2. The path is a folder (it ends with `/`, or files exist below it). It resolves, but produces no link: folders are not code files.
+  3. Exactly one repository file ends with `/<path>`, e.g. `Program.cs` or `Relego.Server/Program.cs`. More than one match is *ambiguous*: no link, and it is not reported as missing.
+  4. Otherwise the path is *missing* (a `missing-file` gap, US4).
+
+  Only files that are code files (FR-015) get a `touches` link. A task naming `README.md` resolves, but links to nothing.
 - `provenance` is one of `explicit`, `derived`, `inferred`. `inferred` requires `confidence` in [0, 1] and a non-empty `matched` (Constitution I).
 - `Evidence` is `{ path, line, excerpt }`. Every link has at least one; inferred links have one on each side (spec and code).
 
