@@ -12,4 +12,4 @@ description: "Task list for 011 Specification Flow"
 - [X] T004 [US1] Implement the flow in packages/core/src/view/flow.ts
 - [X] T005 [US1] Implement FlowView with its Sankey layout in apps/web/src/lib/FlowView.svelte
 - [X] T006 [US2] Add the Flow tab and its navigation in apps/web/src/lib/Dashboard.svelte
-- [ ] T007 Measure SC-002 and document the Flow tab in README.md
+- [X] T007 Measure SC-002 and document the Flow tab in README.md

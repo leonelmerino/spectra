@@ -72,7 +72,7 @@ Example repositories to try:
 
 ## A tour of the views
 
-The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and eight tabs: **Dashboard**, **Scorecards**, **Verification**, **Impact**, **Confidence**, **Matrix**, **Overlap** and **Evolution**.
+The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and nine tabs: **Dashboard**, **Scorecards**, **Verification**, **Impact**, **Confidence**, **Flow**, **Matrix**, **Overlap** and **Evolution**.
 
 ### Dashboard
 
@@ -155,6 +155,18 @@ The minimum applies to every view (the toolbar shows "Inferred ≥ 0.50" with a 
 
 ![Confidence of relego's inferred links, minimum 0.50](docs/screenshots/confidence-relego.png)
 
+### Flow
+
+From intent to code, as a Sankey diagram in four columns:
+1. **Principles**, flowing into the features whose plans cite them.
+2. **Features**, flowing into their stories.
+3. **Stories**, each with the requirements and criteria under it, plus an "Other items" group per feature.
+4. **Code folders**, at a depth you choose (1–3).
+
+Band width is the number of distinct files. Click a node to light up everything that flows through it, upstream and downstream; the side panel lists its flows and opens it in the dashboard (a feature filters it, a story is selected, a folder zooms the treemap). The flow follows the Feature and Show links filters.
+
+![Flow of relego with explicit links, feature 004 selected](docs/screenshots/flow-relego.png)
+
 ### Source viewer
 
 Every view that shows files can open them in one viewer, docked on the right, without leaving the view:
@@ -216,6 +228,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **What is implemented but not verified?** | **Verification** tab, filtered to *Code only*. | product-api 002: 7 of 20 requirements are verified, 9 have code but no test (FR-020, failure logging, for example), and 4 reach only tests. |
 | **If I change this file, what part of the specification do I touch?** | **Impact** tab, or **Show impact** on a selected file. | relego, explicit links: `SchemaBootstrap.cs` serves 5 features (and their 5 principles), 3 stories and 7 tasks, and 32 files depend on it. |
 | **How much can I trust the orange links?** | **Confidence** tab. | relego: 84% of its 1,026 inferred links score below 0.50. Demanding 0.50 leaves 241 spec items without code and 42 files unreached. |
+| **Where does the work guided by a principle or a story land in the code?** | **Flow** tab; click the principle or story. | relego, explicit links: feature 004's stories send their files mostly into `src/Relego.Server` and `src/Relego.Core`. |
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
@@ -324,6 +337,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [008 Requirement Verification](specs/008-requirement-verification/spec.md): which requirements reach tests, and which only code.
 - [009 File Impact](specs/009-file-impact/spec.md): the specification and code around one file.
 - [010 Confidence Explorer](specs/010-confidence-explorer/spec.md): the confidence of inferred links, and a minimum that applies everywhere.
+- [011 Specification Flow](specs/011-spec-flow/spec.md): principles → features → stories → code folders, as a Sankey diagram.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

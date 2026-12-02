@@ -51,3 +51,8 @@ apps/web/src/lib/FlowView.svelte (+ .test.ts)
 apps/web/src/lib/Dashboard.svelte      # Flow tab
 apps/web/e2e/flow.spec.ts
 ```
+
+## Measurements (T007, 2026-12-02)
+
+- **SC-001:** on every fixture, with explicit links only, each story's flows into folders match the inventory (core test).
+- **SC-002:** relego with explicit links, depth 2: the Flow tab renders in 29 ms in Chromium. The target is ≤ 200 ms.

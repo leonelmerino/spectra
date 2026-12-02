@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: option 1 of the proposed visualizations. "A flow from the constitution to features, stories, tasks and folders (Sankey). Clicking a band filters the other views. Where does the work guided by each principle or story end up in the code?"
 
