@@ -1311,6 +1311,14 @@
       ],
       "explicitLinks": [
         [
+          "US1",
+          "packages/core/src/view/impact.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/view/impact.test.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/Dashboard.svelte"
         ],
@@ -1321,20 +1329,12 @@
       ],
       "missingFiles": [
         [
-          "T001",
-          "packages/core/test/view/impact.test.ts"
-        ],
-        [
           "T002",
           "apps/web/src/lib/ImpactView.test.ts"
         ],
         [
           "T003",
           "apps/web/e2e/impact.spec.ts"
-        ],
-        [
-          "T004",
-          "packages/core/src/view/impact.ts"
         ],
         [
           "T005",
