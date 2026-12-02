@@ -12,6 +12,7 @@
   --warn: #c2410c;
   --danger: #c92a2a;
   --inferred: #d9480f;
+  --inferred-soft: #fff0e6;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   line-height: 1.45;
@@ -31,6 +32,7 @@
     --warn: #ffa94d;
     --danger: #ff8787;
     --inferred: #ffa94d;
+    --inferred-soft: #3a2616;
   }
 }
 

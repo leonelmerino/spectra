@@ -211,6 +211,10 @@
           "packages/core/test/view/matrix.test.ts"
         ],
         [
+          "US4",
+          "apps/web/src/lib/SpecPanel.svelte"
+        ],
+        [
           "US5",
           "apps/web/e2e/dashboard.spec.ts"
         ],
@@ -220,11 +224,23 @@
         ],
         [
           "US5",
+          "apps/web/src/lib/SpecPanel.svelte"
+        ],
+        [
+          "US5",
           "apps/web/src/lib/SpecPanel.test.ts"
         ],
         [
           "US5",
+          "apps/web/src/lib/TaskStrip.svelte"
+        ],
+        [
+          "US5",
           "apps/web/src/lib/TaskStrip.test.ts"
+        ],
+        [
+          "US5",
+          "apps/web/src/lib/Treemap.svelte"
         ],
         [
           "US5",
