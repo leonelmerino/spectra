@@ -64,7 +64,7 @@ description: "Task list for 002 AI-Inferred Links"
 ### Implementation for User Story 2
 
 - [X] T021 [US2] Implement applying results in packages/core/src/ai/apply.ts
-- [ ] T022 [US2] Skip discarded links and split the provenance filter by method in packages/core/src/view/trace-index.ts and apps/web/src/lib/ProvenanceFilter.svelte
+- [X] T022 [US2] Skip discarded links and split the provenance filter by method in packages/core/src/view/trace-index.ts and apps/web/src/lib/ProvenanceFilter.svelte
 - [ ] T023 [US2] Show rationale and discarded links in packages/core/src/view/evidence.ts and apps/web/src/lib/DetailPanel.svelte
 - [ ] T024 [US2] Record the product-api run with the owner's key (≈ US$1–2, needs the owner's approval) in scripts/eval-ai.ts and packages/core/test/expected/ai-product-api.json
 
