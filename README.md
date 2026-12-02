@@ -72,7 +72,7 @@ Example repositories to try:
 
 ## A tour of the views
 
-The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and five tabs: **Dashboard**, **Scorecards**, **Matrix**, **Overlap** and **Evolution**.
+The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and six tabs: **Dashboard**, **Scorecards**, **Verification**, **Matrix**, **Overlap** and **Evolution**.
 
 ### Dashboard
 
@@ -121,6 +121,18 @@ One card per feature, side by side, with the same metrics on the same 0–100% s
 Order the cards by build order, least covered first, or most issues first. Clicking a card or an issue opens the dashboard filtered to that feature.
 
 ![Scorecards of relego, most issues first](docs/screenshots/scorecards-relego.png)
+
+### Verification
+
+Which requirements are verified by a test, and which only have code. Each story, requirement and success criterion gets a state:
+- **verified:** it reaches code and a test file;
+- **code only:** implemented, not verified;
+- **tests only:** a test, but no other code;
+- **nothing.**
+
+Tests are recognized by path: `tests/`, `__tests__/`, `e2e/`, C# `*.Tests` projects, `*_test.go`, `*.test.ts`, `*.spec.ts`, `test_*.py`, `*Test.java`. The summary bar counts the states, and each state is a filter. A test opens in the source viewer, and a spec item opens selected in the dashboard. The tab also lists the tests no specification reaches. It follows the Feature and Show links filters.
+
+![Verification of product-api's feature 002](docs/screenshots/verification-product-api.png)
 
 ### Source viewer
 
@@ -180,6 +192,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **Which principles guide which features?** | *Constitution axis*: click a principle or a feature. | relego: each of the 5 principles is cited by 11 features. Feature 001 has no Constitution Check. |
 | **Is the constitution still honored after an amendment?** | *Stale references* under the constitution axis. | relego: 9 Constitution Check rows still cite "II. CLI-First, No GUI", a principle the constitution no longer has. |
 | **Which feature needs attention first?** | **Scorecards** tab, ordered by most issues or least covered. | relego: 007 leads with 29 absent paths; 012 has 0 of 69 tasks checked as done; 016 has the lowest share of requirements with code (61%). |
+| **What is implemented but not verified?** | **Verification** tab, filtered to *Code only*. | product-api 002: 7 of 20 requirements are verified, 9 have code but no test (FR-020, failure logging, for example), and 4 reach only tests. |
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
@@ -285,6 +298,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [005 Better Inferred Links Without AI](specs/005-better-inference/spec.md): HTTP methods in calls and story context, measured on two benchmarks.
 - [006 Source Viewer](specs/006-source-viewer/spec.md): read any file from any view, with syntax highlighting.
 - [007 Feature Scorecards](specs/007-feature-scorecards/spec.md): one card per feature, to compare their health.
+- [008 Requirement Verification](specs/008-requirement-verification/spec.md): which requirements reach tests, and which only code.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

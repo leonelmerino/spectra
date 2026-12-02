@@ -55,3 +55,9 @@ apps/web/src/lib/VerificationView.svelte (+ .test.ts)
 apps/web/src/lib/Dashboard.svelte        # Verification tab
 apps/web/e2e/verification.spec.ts
 ```
+
+## Measurements (T009, 2026-12-02)
+
+- **SC-001:** test classification was reviewed by hand on every fixture: relego 134, paper-repo 3, product-api 13. Spectra is checked by path rules, because its count grows with each feature.
+- **SC-002:** on product-api the view shows exactly the 22 requirement → test pairs of benchmark A.
+- **SC-003:** relego, all features: the Verification tab renders in 40 ms (Chromium, from the click to the second frame). The target is ≤ 200 ms.

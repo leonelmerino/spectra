@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: option 3 of the proposed visualizations. "Requirements × tests: which requirements have a test that verifies them, as opposed to only having code. What is implemented but not verified?"
 
