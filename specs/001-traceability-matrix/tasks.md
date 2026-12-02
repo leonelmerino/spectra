@@ -119,7 +119,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Implementation for User Story 5
 
-- [ ] T042 [US5] Count lines of code per file in the pipeline in packages/core/src/analyze.ts
+- [X] T042 [US5] Count lines of code per file in the pipeline in packages/core/src/analyze.ts
 - [ ] T043 [US5] Implement the code tree in packages/core/src/view/code-tree.ts
 - [ ] T044 [US5] Implement the spec tree in packages/core/src/view/spec-tree.ts
 - [ ] T045 [US5] Implement the task strip and linked selection in packages/core/src/view/tasks.ts and packages/core/src/view/selection.ts

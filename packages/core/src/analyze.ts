@@ -26,6 +26,12 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   return out;
 }
 
+/** Lines of a text file; a trailing newline does not start a new line. */
+export function countLines(text: string): number {
+  if (text === '') return 0;
+  return text.split(/\r?\n/).length - (text.endsWith('\n') ? 1 : 0);
+}
+
 /** Reads a repository and builds its TraceGraph (data-model.md). */
 export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const files = (await source.list()).filter((f) => !isIgnoredPath(f.path)).sort(byPath);
@@ -75,6 +81,8 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const explicit = explicitLinks(nodes, files);
   const contents = await mapLimit(codeFiles, READ_CONCURRENCY, async (f) => ({ path: f.path, content: await source.read(f.path) }));
   const inferred = inferLinks(nodes, contents);
+  const lines = new Map(contents.map((c) => [`file:${c.path}`, countLines(c.content)]));
+  for (const n of nodes) if (n.kind === 'file') n.attrs.lines = lines.get(n.id) ?? 0;
 
   return {
     schemaVersion: SCHEMA_VERSION,

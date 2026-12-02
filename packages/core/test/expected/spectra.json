@@ -236,6 +236,22 @@
         ],
         [
           "US5",
+          "packages/core/src/view/code-tree.ts"
+        ],
+        [
+          "US5",
+          "packages/core/src/view/selection.ts"
+        ],
+        [
+          "US5",
+          "packages/core/src/view/spec-tree.ts"
+        ],
+        [
+          "US5",
+          "packages/core/src/view/tasks.ts"
+        ],
+        [
+          "US5",
           "packages/core/test/view/code-tree.test.ts"
         ],
         [
