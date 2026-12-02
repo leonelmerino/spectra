@@ -59,7 +59,7 @@ description: "Task list for 002 AI-Inferred Links"
 - [X] T017 [P] [US2] Test that views ignore discarded links and that the provenance filter splits names and AI in packages/core/test/view/ai-filter.test.ts
 - [ ] T018 [P] [US2] Test SC-001 and SC-002 on the recorded product-api run in packages/core/test/ai/eval.test.ts
 - [X] T019 [P] [US2] Component tests for AI rationale and discarded links in the detail panel in apps/web/src/lib/DetailPanel.test.ts
-- [ ] T020 [P] [US2] E2E: inspect an AI link and a discarded link in apps/web/e2e/ai-inspect.spec.ts
+- [X] T020 [P] [US2] E2E: inspect an AI link and a discarded link in apps/web/e2e/ai-inspect.spec.ts
 
 ### Implementation for User Story 2
 

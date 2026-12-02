@@ -1,25 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { interceptAnthropic } from './anthropic.ts';
 import { interceptGitHub } from './github.ts';
-
-/** Answers api.anthropic.com like the Messages API, with a synthetic verdict per request: E1 → F1. */
-async function interceptAnthropic(page: Page, calls: string[]) {
-  await page.route('https://api.anthropic.com/**', async (route) => {
-    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' };
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
-    const body = route.request().postDataJSON() as { model: string; messages: { content: string }[] };
-    calls.push(body.messages[0]!.content);
-    const verdict = { links: [{ element: 'E1', file: 'F1', confidence: 0.8, line: 1, reason: 'Synthetic test verdict.' }], discarded: [] };
-    return route.fulfill({
-      status: 200,
-      headers: { ...cors, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        id: `msg_${calls.length}`, type: 'message', role: 'assistant', model: body.model, stop_reason: 'end_turn', stop_sequence: null,
-        content: [{ type: 'text', text: JSON.stringify(verdict) }],
-        usage: { input_tokens: 4000, output_tokens: 500 },
-      }),
-    });
-  });
-}
 
 test.describe('002 US1: run the AI analysis', () => {
   test('product-api 002: estimate first, then run with progress and a summary', async ({ page }) => {
