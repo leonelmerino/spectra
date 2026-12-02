@@ -1386,11 +1386,23 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/ConfidenceView.svelte"
+        ],
+        [
+          "US1",
           "packages/core/src/view/confidence.ts"
         ],
         [
           "US1",
           "packages/core/test/view/confidence.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/e2e/confidence.spec.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/ConfidenceView.test.ts"
         ],
         [
           "US2",
@@ -1409,20 +1421,7 @@
           "packages/core/test/view/confidence.test.ts"
         ]
       ],
-      "missingFiles": [
-        [
-          "T003",
-          "apps/web/src/lib/ConfidenceView.test.ts"
-        ],
-        [
-          "T004",
-          "apps/web/e2e/confidence.spec.ts"
-        ],
-        [
-          "T007",
-          "apps/web/src/lib/ConfidenceView.svelte"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",
