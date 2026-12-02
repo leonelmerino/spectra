@@ -26,3 +26,4 @@ export { confidenceView, type ConfidenceView } from './view/confidence.ts';
 export { specFlow, type FlowNode, type SpecFlow } from './view/flow.ts';
 export { CODE_ONLY_LIMIT, unpackVocabulary } from './links/vocabulary.ts';
 export { displayTerm, vocabularyView, type VocabularyEntry, type VocabularyView } from './view/vocabulary.ts';
+export { taskProgress, type ProgressPhase, type ProgressTask, type TaskProgress } from './view/progress.ts';
