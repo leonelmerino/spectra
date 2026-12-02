@@ -7,4 +7,4 @@
 - [X] T003 [P] [US2] E2E: relego overlap, cell 004 × 005, open a shared file in the dashboard in apps/web/e2e/overlap.spec.ts
 - [X] T004 [US1] Implement the overlap view in packages/core/src/view/overlap.ts
 - [X] T005 [US1] Implement OverlapView in apps/web/src/lib/OverlapView.svelte
-- [ ] T006 [US2] Add the Overlap tab and its navigation to the dashboard in apps/web/src/lib/Dashboard.svelte
+- [X] T006 [US2] Add the Overlap tab and its navigation to the dashboard in apps/web/src/lib/Dashboard.svelte

@@ -4,6 +4,7 @@
     constitutionView,
     dependencyView,
     detailFor,
+    featureOverlap,
     gapSummary,
     findCodeNode,
     indexTrace,
@@ -24,6 +25,7 @@
   import DetailPanel from './DetailPanel.svelte';
   import GapSummary from './GapSummary.svelte';
   import Matrix from './Matrix.svelte';
+  import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
   import TaskStrip from './TaskStrip.svelte';
@@ -66,7 +68,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'matrix'>('dashboard');
+  let tab = $state<'dashboard' | 'matrix' | 'overlap'>('dashboard');
   let expanded = $state<string[]>([]);
 
   const ix = $derived(indexTrace(graph, { feature, provenance }));
@@ -144,6 +146,7 @@
     <div class="tabs" role="tablist" aria-label="Views">
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
+      <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
     </div>
   </div>
 
@@ -228,6 +231,20 @@
         <GapSummary summary={gaps} {titleOf} onselect={select} />
       </section>
     </div>
+  {:else if tab === 'overlap'}
+    <section class="panel" aria-label="Overlap">
+      <OverlapView
+        view={featureOverlap(ix)}
+        onselectfile={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'file', id });
+        }}
+        onselectfeature={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'feature', id });
+        }}
+      />
+    </section>
   {:else if matrix}
     <section class="panel" aria-label="Matrix">
       <p class="muted">Feature {matrixFeature}. Choose another in the Feature filter.</p>
