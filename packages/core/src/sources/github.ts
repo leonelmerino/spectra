@@ -1,0 +1,109 @@
+import { isIgnoredPath, SourceError, type FileEntry, type RepoSource } from './source.ts';
+
+export interface GitHubRef {
+  owner: string;
+  repo: string;
+  ref: string | null;
+}
+
+/** Parses `https://github.com/owner/repo[.git][/tree|commit/<ref>]` (scheme optional). */
+export function parseGitHubUrl(input: string): GitHubRef {
+  const invalid = () => new SourceError('invalid-url', `Not a GitHub repository URL: "${input}"`);
+  const s = input.trim();
+  if (!s) throw invalid();
+  let url: URL;
+  try {
+    url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s) ? s : `https://${s}`);
+  } catch {
+    throw invalid();
+  }
+  if (!/^(www\.)?github\.com$/i.test(url.hostname)) throw invalid();
+  const parts = url.pathname.split('/').filter(Boolean);
+  if (parts.length < 2) throw invalid();
+  const owner = parts[0]!;
+  const repo = parts[1]!.replace(/\.git$/, '');
+  const ref = (parts[2] === 'tree' || parts[2] === 'commit') && parts.length > 3 ? parts.slice(3).join('/') : null;
+  return { owner, repo, ref };
+}
+
+const API = 'https://api.github.com';
+const RAW = 'https://raw.githubusercontent.com';
+const encodePath = (p: string) => p.split('/').map(encodeURIComponent).join('/');
+
+/** Public GitHub repository read through the REST API (2 calls) and raw.githubusercontent.com (research.md R1). */
+export class GitHubSource implements RepoSource {
+  readonly kind = 'github' as const;
+  readonly label: string;
+  readonly commit: string;
+  readonly #owner: string;
+  readonly #repo: string;
+  readonly #fetch: typeof fetch;
+  #files: Promise<FileEntry[]> | null = null;
+
+  private constructor(owner: string, repo: string, label: string, commit: string, fetchImpl: typeof fetch) {
+    this.#owner = owner;
+    this.#repo = repo;
+    this.label = label;
+    this.commit = commit;
+    this.#fetch = fetchImpl;
+  }
+
+  static async open(url: string, fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)): Promise<GitHubSource> {
+    const { owner, repo, ref } = parseGitHubUrl(url);
+    const base = `${API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+    const res = await request(fetchImpl, `${base}/commits/${encodePath(ref ?? 'HEAD')}`);
+    if (res.status === 404 || res.status === 422) {
+      const repoRes = await request(fetchImpl, base);
+      throw repoRes.ok
+        ? new SourceError('not-found', `No branch, tag or commit "${ref}" in ${owner}/${repo}`)
+        : new SourceError('private-or-missing', `${owner}/${repo} does not exist or is private`);
+    }
+    if (!res.ok) throw new SourceError('network', `GitHub answered ${res.status}`);
+    const { sha } = (await res.json()) as { sha: string };
+    return new GitHubSource(owner, repo, `${owner}/${repo}@${ref ?? 'HEAD'}`, sha, fetchImpl);
+  }
+
+  list(): Promise<FileEntry[]> {
+    this.#files ??= (async () => {
+      const url = `${API}/repos/${encodeURIComponent(this.#owner)}/${encodeURIComponent(this.#repo)}/git/trees/${this.commit}?recursive=1`;
+      const res = await request(this.#fetch, url);
+      if (!res.ok) throw new SourceError('network', `GitHub answered ${res.status} listing files`);
+      const body = (await res.json()) as { tree: { path: string; type: string; size?: number }[] };
+      return body.tree
+        .filter((e) => e.type === 'blob' && !isIgnoredPath(e.path))
+        .map((e) => ({ path: e.path, size: e.size ?? 0 }))
+        .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+    })();
+    return this.#files;
+  }
+
+  async read(path: string): Promise<string> {
+    const url = `${RAW}/${encodeURIComponent(this.#owner)}/${encodeURIComponent(this.#repo)}/${this.commit}/${encodePath(path)}`;
+    let res: Response;
+    try {
+      res = await this.#fetch(url);
+    } catch {
+      throw new SourceError('network', `Could not read ${path}`);
+    }
+    if (!res.ok) throw new SourceError('not-found', `Could not read ${path} (${res.status})`);
+    return res.text();
+  }
+}
+
+async function request(fetchImpl: typeof fetch, url: string): Promise<Response> {
+  let res: Response;
+  try {
+    res = await fetchImpl(url, { headers: { Accept: 'application/vnd.github+json' } });
+  } catch {
+    throw new SourceError('network', 'Could not reach GitHub. Check the connection.');
+  }
+  if ((res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0') {
+    const reset = Number(res.headers.get('x-ratelimit-reset'));
+    throw new SourceError(
+      'rate-limited',
+      'GitHub limits anonymous requests to 60 per hour. Try again later or choose a local folder.',
+      Number.isFinite(reset) && reset > 0 ? new Date(reset * 1000) : undefined,
+    );
+  }
+  return res;
+}

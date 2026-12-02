@@ -65,7 +65,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T019 [US1] Implement feature discovery and the Repository Requirements check (R1–R5, FR-017) in packages/core/src/speckit/discover.ts and packages/core/src/speckit/requirements.ts
 - [X] T020 [US1] Implement the spec parser in packages/core/src/speckit/spec-parser.ts
 - [X] T021 [US1] Implement the tasks parser in packages/core/src/speckit/tasks-parser.ts
-- [ ] T022 [P] [US1] Implement GitHubSource in packages/core/src/sources/github.ts
+- [X] T022 [P] [US1] Implement GitHubSource in packages/core/src/sources/github.ts
 - [ ] T023 [P] [US1] Implement LocalSource in packages/core/src/sources/local.ts
 - [ ] T024 [US1] Implement the analysis pipeline (source → nodes, features, unparsed) and public API in packages/core/src/analyze.ts and packages/core/src/index.ts
 - [ ] T025 [US1] Implement OpenRepo, FeaturePicker, UnparsedList and the app state machine in apps/web/src/lib/OpenRepo.svelte, apps/web/src/lib/FeaturePicker.svelte, apps/web/src/lib/UnparsedList.svelte, apps/web/src/App.svelte
