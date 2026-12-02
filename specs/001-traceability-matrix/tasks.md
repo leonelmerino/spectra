@@ -203,7 +203,7 @@ description: "Task list for 001 Traceability Matrix"
 
 **Goal**: Dashboard columns in SDD order (constitution, specification, tasks, code) with the detail at the bottom; requirements visible; coverage stated in words with a legend (Clarifications 2026-12-02).
 
-- [ ] T074 [P] [US5] E2E: the dashboard columns follow the SDD order and a filtered feature shows its requirements, in apps/web/e2e/hierarchy.spec.ts
+- [X] T074 [P] [US5] E2E: the dashboard columns follow the SDD order and a filtered feature shows its requirements, in apps/web/e2e/hierarchy.spec.ts
 - [ ] T075 [P] [US5] Component tests for requirement visibility, coverage in words and the legend in apps/web/src/lib/SpecPanel.test.ts
 - [ ] T076 [US5] Reorder the dashboard into SDD columns with a vertical task list and the detail at the bottom in apps/web/src/lib/Dashboard.svelte and apps/web/src/lib/TaskStrip.svelte
 - [ ] T077 [US5] Show requirements under a filtered feature, explicit "N requirements" controls, coverage in words and a legend in apps/web/src/lib/SpecPanel.svelte
