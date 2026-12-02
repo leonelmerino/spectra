@@ -83,3 +83,28 @@ describe('SC-003 on product-api', () => {
     expect(m.recall).toBeGreaterThanOrEqual(0.65);
   });
 });
+
+describe('nameScores (feature 002, candidates for the AI)', () => {
+  it('scores every file sharing names with an element, best first, including those below θ', async () => {
+    const { nameScores } = await import('../../src/links/infer.ts');
+    const { isCodeFile } = await import('../../src/code/classify.ts');
+    const src = fixtureSource('product-api');
+    const g = await analyze(src);
+    const files = (await src.list()).filter((f) => isCodeFile(f.path, f.size));
+    const code = await Promise.all(files.map(async (f) => ({ path: f.path, content: await src.read(f.path) })));
+    const scores = nameScores(g.nodes, code).get('002/FR-010')!;
+    expect(scores[0]!.path).toBe('internal/server/router.go');
+    expect(scores.every((s, i) => i === 0 || s.score <= scores[i - 1]!.score)).toBe(true);
+    const linked = g.links.filter((l) => l.kind === 'traces' && l.from === '002/FR-010').length;
+    expect(scores.length).toBeGreaterThan(linked);
+    expect(scores.some((s) => s.confidence < THETA)).toBe(true);
+    expect(scores[0]!.matched).toContain('route:post:/auth/login');
+  });
+
+  it('marks name-matching links with method "names"', async () => {
+    const g = await analyze(fixtureSource('product-api'));
+    const traces = g.links.filter((l) => l.kind === 'traces');
+    expect(traces.length).toBeGreaterThan(0);
+    expect(traces.every((l) => l.method === 'names')).toBe(true);
+  });
+});
