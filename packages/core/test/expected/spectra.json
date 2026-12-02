@@ -158,6 +158,10 @@
         ],
         [
           "US2",
+          "packages/core/src/view/matrix.ts"
+        ],
+        [
+          "US2",
           "packages/core/test/links/explicit.test.ts"
         ],
         [
