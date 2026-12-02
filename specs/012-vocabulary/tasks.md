@@ -14,4 +14,4 @@ description: "Task list for 012 Specification Vocabulary"
 - [X] T006 [US1] Implement the vocabulary view in packages/core/src/view/vocabulary.ts
 - [X] T007 [US1] Implement VocabularyView in apps/web/src/lib/VocabularyView.svelte
 - [X] T008 [US2] Add the Vocabulary tab and its navigation in apps/web/src/lib/Dashboard.svelte
-- [ ] T009 Measure SC-002 and SC-003 and document the Vocabulary tab in README.md
+- [X] T009 Measure SC-002 and SC-003 and document the Vocabulary tab in README.md
