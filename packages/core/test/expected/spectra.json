@@ -443,6 +443,10 @@
         ],
         [
           "US7",
+          "packages/core/src/view/constitution.ts"
+        ],
+        [
+          "US7",
           "packages/core/src/view/selection.ts"
         ],
         [
@@ -515,10 +519,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T086",
-          "packages/core/src/view/constitution.ts"
-        ],
         [
           "T087",
           "apps/web/src/lib/ConstitutionAxis.svelte"

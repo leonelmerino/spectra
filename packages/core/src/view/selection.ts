@@ -5,13 +5,17 @@ export type Selection =
   | { kind: 'element'; id: string }
   | { kind: 'task'; id: string }
   | { kind: 'file'; id: string }
-  | { kind: 'folder'; id: string };
+  | { kind: 'folder'; id: string }
+  | { kind: 'principle'; id: string }
+  | { kind: 'feature'; id: string };
 
 export interface Related {
   elements: Set<string>;
   files: Set<string>;
   tasks: Set<string>;
   features: Set<string>;
+  /** Principles cited by the related features, or the selected principle (US7) */
+  principles?: Set<string>;
 }
 
 export function related(ix: TraceIndex, sel: Selection): Related {
@@ -33,7 +37,36 @@ export function related(ix: TraceIndex, sel: Selection): Related {
     }
   };
 
+  const complies = ix.graph.links.filter((l) => l.kind === 'complies');
+  const featureIds = new Set(ix.features.map((f) => f.id));
+  /** A feature's elements, tasks and the code they reach. */
+  const addFeatureContents = (fid: string) => {
+    r.features.add(fid);
+    for (const e of ix.elements) {
+      if (e.featureId !== fid) continue;
+      r.elements.add(e.id);
+      for (const c of ix.chainsFrom.get(e.id) ?? []) r.files.add(c.file);
+    }
+    for (const t of ix.tasks) {
+      if (t.featureId !== fid) continue;
+      r.tasks.add(t.id);
+      for (const c of ix.chainsFrom.get(t.id) ?? []) r.files.add(c.file);
+    }
+  };
+
   switch (sel.kind) {
+    case 'principle': {
+      r.principles = new Set([sel.id]);
+      for (const l of complies) {
+        const fid = l.from.slice('feature:'.length);
+        if (l.to === sel.id && featureIds.has(fid)) addFeatureContents(fid);
+      }
+      return r;
+    }
+    case 'feature': {
+      if (featureIds.has(sel.id)) addFeatureContents(sel.id);
+      break;
+    }
     case 'element': {
       if (!elementIds.has(sel.id)) break;
       r.elements.add(sel.id);
@@ -67,5 +100,6 @@ export function related(ix: TraceIndex, sel: Selection): Related {
       break;
     }
   }
+  r.principles = new Set(complies.filter((l) => r.features.has(l.from.slice('feature:'.length))).map((l) => l.to));
   return r;
 }
