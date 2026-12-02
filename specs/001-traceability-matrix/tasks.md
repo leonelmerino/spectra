@@ -39,7 +39,7 @@ description: "Task list for 001 Traceability Matrix"
 - [ ] T009 [P] Write hand-made inventories (features, ids, task tags, paths, explicit links, gaps) in packages/core/test/expected/relego.json, packages/core/test/expected/paper-repo.json, packages/core/test/expected/product-api.json, packages/core/test/expected/spectra.json
 - [X] T010 [P] Test code-file classification (extensions, dot-folders, node_modules, specs/, lockfiles, binaries) in packages/core/test/code/classify.test.ts
 - [X] T011 Implement code-file classification in packages/core/src/code/classify.ts
-- [ ] T012 Guard against DOM imports in core: a test that runs the core entry in plain Node, in packages/core/test/contract/isomorphic.test.ts
+- [X] T012 Guard against DOM imports in core: a test that runs the core entry in plain Node, in packages/core/test/contract/isomorphic.test.ts
 
 **Checkpoint**: Foundation ready
 
