@@ -106,6 +106,20 @@
   .edge.fail {
     stroke: var(--danger);
   }
+  .edge.explicit {
+    stroke: var(--accent);
+  }
+  .edge.inferred {
+    stroke: var(--inferred);
+    stroke-dasharray: 4 3;
+  }
+  .edge.dep {
+    stroke: var(--muted);
+    stroke-dasharray: 1 3;
+  }
+  .edge.strong {
+    opacity: 0.65;
+  }
   .edge.hl {
     opacity: 0.95;
     stroke-width: 2;
