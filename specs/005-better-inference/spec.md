@@ -17,7 +17,7 @@ These decisions were taken by the assistant while the owner was away. They are r
 - Q: Which signals, given that everything runs in the browser with no AI? → A: Three, all read from the repository:
   - the terms of the story a requirement refines (story context);
   - the HTTP method of route calls in code and tests;
-  - the names of test functions.
+  - the names of test functions (withdrawn after measurement, FR-004).
 
   Each signal is kept only if it improves the measures below. Import propagation was considered and left out: in product-api the shared test server imports the router, so it would link every requirement to it.
 - Q: How is the improvement measured without tuning to a single repository? → A: Two benchmarks:
@@ -46,7 +46,6 @@ The developer selects a requirement and sees the code and tests that really rela
 
 1. **Given** a requirement that refines a story, **When** Spectra infers its links, **Then** the story's terms count with a lower weight than the requirement's own, and the evidence lists which terms came from the story.
 2. **Given** a test that calls `POST /auth/login` through an HTTP helper, **When** a requirement names `POST /auth/login`, **Then** the method-qualified route matches.
-3. **Given** test functions named after behaviors, **When** a requirement uses those words, **Then** the test file scores as if the words were in its path.
 
 ---
 
@@ -78,7 +77,7 @@ In repositories whose tasks name no files, a story still reaches most of the cod
 - **FR-001**: When a requirement or success criterion refines a story, inference MUST add the story's terms to the requirement's, with a weight below the requirement's own terms.
 - **FR-002**: Evidence of an inferred link MUST list the shared terms. Terms that came from the story MUST be distinguishable, and the detail panel MUST show them as shared with the story.
 - **FR-003**: Route terms in code MUST include the HTTP method when a call names the method and the path together. This covers Go `http.MethodPost`, `"POST"` arguments, `.post("/x")` clients and `fetch("/x", { method: "POST" })`.
-- **FR-004**: Words from test names MUST weigh like path words. This covers Go `func TestXxx`, JavaScript/TypeScript `it(…)`, `test(…)` and `describe(…)` titles, Python `def test_xxx` and C# methods marked `[Fact]` or `[Test]`.
+- **FR-004**: ~~Words from test names MUST weigh like path words.~~ *Withdrawn after measurement (plan, Calibration): at every weight tried (1, 1.5, 2, 3) it raised recall on benchmark A but lowered its precision, and it lowered both measures on relego.*
 - **FR-005**: Explicit and derived links MUST NOT change. Inference MUST keep running in the browser with no new runtime dependency (Constitution 1.1.0, VII).
 - **FR-006**: The thresholds MUST be recalibrated on both benchmarks, and the chosen values recorded in the plan.
 
@@ -86,8 +85,8 @@ In repositories whose tasks name no files, a story still reaches most of the cod
 
 ### Measurable Outcomes
 
-- **SC-001**: Benchmark A reaches at least 0.75 precision and 0.75 recall. The baseline is 0.63 and 0.67.
-- **SC-002**: On benchmark B, recall rises by at least 10 points on both paper-repo and relego, and precision drops by at most 5 points. The baselines are 0.86 / 0.40 on paper-repo and 0.50 / 0.19 on relego.
+- **SC-001**: Benchmark A reaches at least 0.75 precision and 0.75 recall. The baseline is 0.63 and 0.67. **Not met: measured 0.64 precision and 0.78 recall (2026-12-02). Pending the owner's decision.**
+- **SC-002**: On benchmark B, recall rises by at least 10 points on both paper-repo and relego, and precision drops by at most 5 points. The baselines are 0.86 / 0.40 on paper-repo and 0.50 / 0.19 on relego. **Not met: no threshold or signal tried moves both repositories; the baseline is kept (2026-12-02). Pending the owner's decision.**
 - **SC-003**: Every fixture's explicit inventory still matches exactly, and analysis of 1,000 files still takes at most 2 seconds.
 
 ## Assumptions
