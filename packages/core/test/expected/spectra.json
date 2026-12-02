@@ -1625,6 +1625,10 @@
       "explicitLinks": [
         [
           "US1",
+          "apps/web/src/lib/ProgressView.svelte"
+        ],
+        [
+          "US1",
           "packages/core/src/view/progress.ts"
         ],
         [
@@ -1633,23 +1637,18 @@
         ],
         [
           "US2",
-          "apps/web/src/lib/Dashboard.svelte"
-        ]
-      ],
-      "missingFiles": [
-        [
-          "T002",
-          "apps/web/src/lib/ProgressView.test.ts"
-        ],
-        [
-          "T003",
           "apps/web/e2e/progress.spec.ts"
         ],
         [
-          "T005",
-          "apps/web/src/lib/ProgressView.svelte"
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/ProgressView.test.ts"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002"
