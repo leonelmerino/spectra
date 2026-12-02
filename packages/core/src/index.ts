@@ -24,3 +24,5 @@ export { verificationView, type Reach, type VerificationRow, type VerificationSt
 export { fileImpact, type FileImpact, type ImpactEdge } from './view/impact.ts';
 export { confidenceView, type ConfidenceView } from './view/confidence.ts';
 export { specFlow, type FlowNode, type SpecFlow } from './view/flow.ts';
+export { CODE_ONLY_LIMIT, unpackVocabulary } from './links/vocabulary.ts';
+export { displayTerm, vocabularyView, type VocabularyEntry, type VocabularyView } from './view/vocabulary.ts';

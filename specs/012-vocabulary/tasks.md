@@ -11,7 +11,7 @@ description: "Task list for 012 Specification Vocabulary"
 - [ ] T003 [P] [US2] Component test for VocabularyView (three lists, counts, search, term panel, clicks) in apps/web/src/lib/VocabularyView.test.ts
 - [ ] T004 [P] [US2] E2E: product-api POST /auth/login, FR-010 and router.go in apps/web/e2e/vocabulary.spec.ts
 - [X] T005 [US1] Record the vocabulary in the analysis and the schema in packages/core/src/links/vocabulary.ts, packages/core/src/analyze.ts, packages/core/src/model/graph.ts and specs/001-traceability-matrix/contracts/graph.schema.json
-- [ ] T006 [US1] Implement the vocabulary view in packages/core/src/view/vocabulary.ts
+- [X] T006 [US1] Implement the vocabulary view in packages/core/src/view/vocabulary.ts
 - [ ] T007 [US1] Implement VocabularyView in apps/web/src/lib/VocabularyView.svelte
 - [ ] T008 [US2] Add the Vocabulary tab and its navigation in apps/web/src/lib/Dashboard.svelte
 - [ ] T009 Measure SC-002 and SC-003 and document the Vocabulary tab in README.md
