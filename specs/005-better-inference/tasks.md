@@ -26,4 +26,4 @@ description: "Task list for 005 Better Inferred Links Without AI"
 
 ## Phase 4: Polish
 
-- [ ] T010 Update the inference numbers in README.md and specs/001-traceability-matrix/quickstart.md
+- [X] T010 Update the inference numbers in README.md and specs/001-traceability-matrix/quickstart.md

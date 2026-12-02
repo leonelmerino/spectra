@@ -107,7 +107,7 @@ The main tab shows coordinated views. A selection in one updates all of them.
 
 ![Evidence for FR-010 of product-api, opened at the code line](docs/screenshots/evidence-product-api.png)
 
-*Requirement FR-010 of feature 002 in product-api names `POST /auth/login`. Spectra links it to `internal/server/router.go` because both mention the route. The Selection panel highlights the matching words and opens the file at line 36, where the route is registered.*
+*Requirement FR-010 of feature 002 in product-api names `POST /auth/login`. Spectra links it to the login test, which calls that route, and to `internal/server/router.go`, which registers it. The Selection panel highlights the matching words and opens the router at line 36.*
 
 ### Matrix
 
@@ -148,9 +148,9 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | Question | Where to look | Example |
 |---|---|---|
 | **Which code implements this story or requirement?** | Click it in *Specification*. The treemap highlights its files and *Selection* lists them with evidence. | relego 004/US1 *Bulk Import Highlights* reaches 7 files. Tasks T007–T012 name 6 of them, such as `SyncRequest.cs` and `SyncEndpoints.cs`. The 7th is inferred. |
-| **Why is this file linked to that requirement?** | *Selection*: each link shows the task line or the matching names, and opens the code at the line. | product-api FR-010 → `router.go:36`, `r.Post("/auth/login", authHandler.Login)`. |
-| **Which requirements have no code?** | *Gaps → Requirements with no code*, or "no code" in *Specification*. | relego: 52 of 262 requirements. Feature 004 has two: FR-001 (accept a bulk import of highlights, books and authors) and FR-021 (single-user operation for the MVP). |
-| **Which code does no specification reach?** | *Gaps → Code no specification reaches*, or gray boxes in the treemap. | relego: 97 of 338 code files, such as `install.sh` and several `Relego.Core/Contracts/*.cs`. With **Inferred** turned off, 191. |
+| **Why is this file linked to that requirement?** | *Selection*: each link shows the task line or the matching names, and opens the code at the line. | product-api FR-010 → `router.go:36`, `r.Post("/auth/login", authHandler.Login)`, and → the login test that calls `POST /auth/login`. |
+| **Which requirements have no code?** | *Gaps → Requirements with no code*, or "no code" in *Specification*. | relego: 35 of 262 requirements. In feature 004 it is FR-021 (single-user operation for the MVP). |
+| **Which code does no specification reach?** | *Gaps → Code no specification reaches*, or gray boxes in the treemap. | relego: 125 of 338 code files, such as `install.sh` and `install.ps1`. With **Inferred** turned off, 191. |
 | **Do the tasks describe the code that exists?** | *Gaps → Files tasks name that do not exist*, and the gray dots in *Evolution*. | relego: tasks name 102 paths that are not in the repository. Feature 007 alone names 29, a sign the code was reorganized after its tasks were written. |
 | **How solid is this traceability?** | The **Show links** filter, and the bar under each story. | product-api's tasks name no files, so all its links are inferred (orange). paper-repo's are mostly explicit (blue). |
 | **Which principles guide which features?** | *Constitution axis*: click a principle or a feature. | relego: each of the 5 principles is cited by 11 features. Feature 001 has no Constitution Check. |
@@ -178,11 +178,11 @@ Every link has a **provenance**, shown by color and in the *Selection* panel:
 |---|---|---|
 | **Explicit** (blue) | Written in an artifact. A task tagged with a story (`[US1]`) implements it. A file path in a task's text links the task to the file. A plan's Constitution Check cites a principle. | `T018 [US1] Implement search in backend/src/services/storage.js` |
 | **Derived** | Computed from code: imports between files. | `api/papers.js` imports `services/storage.js` |
-| **Inferred** (orange) | Proposed by a heuristic, with a confidence from 0 to 1. Requirements and stories are matched to files by shared names: words, identifiers and HTTP routes, weighted so rare names count more. | FR-010 *POST /auth/login* ↔ `router.go` (0.84) |
+| **Inferred** (orange) | Proposed by a heuristic, with a confidence from 0 to 1. Requirements and stories are matched to files by shared names: words, identifiers and HTTP routes (with their method, also when a test calls them), weighted so rare names count more. A requirement also borrows, at a quarter of the weight, the names of the story it belongs to; the evidence says which names came from the story. | FR-010 *POST /auth/login* ↔ `router.go` (0.80) |
 
 A story reaches the files its tasks name. A requirement reaches code through its own inferred links. Through explicit links, a chain is only as strong as its weakest link.
 
-Inference by names is useful but imperfect. On product-api, compared with the project's hand-written `tests/feature_traceability.md`, it reaches **63% precision and 67% recall**. Turn **Inferred** off to see only what is written down.
+Inference by names is useful but imperfect. On product-api, compared with the project's hand-written `tests/feature_traceability.md`, requirement → test links reach **64% precision and 78% recall**. The measures and what was tried are in [feature 005's plan](specs/005-better-inference/plan.md). Turn **Inferred** off to see only what is written down.
 
 ## What your repository needs
 
@@ -257,6 +257,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [002 AI-Inferred Links](specs/002-ai-inferred-links/spec.md): **withdrawn**. It was built, then removed so that the analysis runs entirely in the browser.
 - [003 Feature Overlap](specs/003-feature-overlap/spec.md).
 - [004 Specification Evolution](specs/004-spec-evolution/spec.md).
+- [005 Better Inferred Links Without AI](specs/005-better-inference/spec.md): HTTP methods in calls and story context, measured on two benchmarks.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 
