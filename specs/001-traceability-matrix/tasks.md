@@ -62,7 +62,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Implement feature discovery and the Repository Requirements check (R1–R5, FR-017) in packages/core/src/speckit/discover.ts and packages/core/src/speckit/requirements.ts
+- [X] T019 [US1] Implement feature discovery and the Repository Requirements check (R1–R5, FR-017) in packages/core/src/speckit/discover.ts and packages/core/src/speckit/requirements.ts
 - [ ] T020 [US1] Implement the spec parser in packages/core/src/speckit/spec-parser.ts
 - [ ] T021 [US1] Implement the tasks parser in packages/core/src/speckit/tasks-parser.ts
 - [ ] T022 [P] [US1] Implement GitHubSource in packages/core/src/sources/github.ts
