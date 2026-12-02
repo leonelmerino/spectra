@@ -111,7 +111,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T037 [P] [US5] Test lines of code per file and the code tree (folder sums, link state per feature and provenance filter) in packages/core/test/view/code-tree.test.ts
+- [X] T037 [P] [US5] Test lines of code per file and the code tree (folder sums, link state per feature and provenance filter) in packages/core/test/view/code-tree.test.ts
 - [ ] T038 [P] [US5] Test the spec tree with coverage by provenance and gap marks in packages/core/test/view/spec-tree.test.ts
 - [ ] T039 [P] [US5] Test the task strip and linked selection (story, requirement, file, folder, task) under filters in packages/core/test/view/selection.test.ts
 - [ ] T040 [P] [US5] Component tests for SpecPanel, Treemap and TaskStrip in apps/web/src/lib/SpecPanel.test.ts, apps/web/src/lib/Treemap.test.ts and apps/web/src/lib/TaskStrip.test.ts

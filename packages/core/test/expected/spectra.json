@@ -219,6 +219,18 @@
           "packages/core/src/analyze.ts"
         ],
         [
+          "US5",
+          "packages/core/test/view/code-tree.test.ts"
+        ],
+        [
+          "US5",
+          "packages/core/test/view/selection.test.ts"
+        ],
+        [
+          "US5",
+          "packages/core/test/view/spec-tree.test.ts"
+        ],
+        [
           "US6",
           "packages/core/src/analyze.ts"
         ],
