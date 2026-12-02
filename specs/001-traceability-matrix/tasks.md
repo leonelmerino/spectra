@@ -148,7 +148,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Implementation for User Story 6
 
-- [ ] T055 [P] [US6] Implement JS/TS dependencies in packages/core/src/deps/js.ts
+- [X] T055 [P] [US6] Implement JS/TS dependencies in packages/core/src/deps/js.ts
 - [ ] T056 [P] [US6] Implement Go dependencies in packages/core/src/deps/go.ts
 - [ ] T057 [P] [US6] Implement C# dependencies in packages/core/src/deps/csharp.ts
 - [ ] T058 [US6] Add dependency links to the pipeline in packages/core/src/deps/index.ts and packages/core/src/analyze.ts

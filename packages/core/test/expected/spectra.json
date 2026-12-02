@@ -300,6 +300,22 @@
         ],
         [
           "US6",
+          "packages/core/src/deps/csharp.ts"
+        ],
+        [
+          "US6",
+          "packages/core/src/deps/go.ts"
+        ],
+        [
+          "US6",
+          "packages/core/src/deps/index.ts"
+        ],
+        [
+          "US6",
+          "packages/core/src/deps/js.ts"
+        ],
+        [
+          "US6",
           "packages/core/test/deps/csharp.test.ts"
         ],
         [
