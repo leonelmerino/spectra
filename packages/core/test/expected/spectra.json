@@ -601,6 +601,14 @@
           "apps/web/src/lib/Dashboard.svelte"
         ],
         [
+          "US1",
+          "packages/core/test/ai/prompt.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/ai/requests.test.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/DetailPanel.svelte"
         ],
@@ -642,14 +650,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T007",
-          "packages/core/test/ai/requests.test.ts"
-        ],
-        [
-          "T008",
-          "packages/core/test/ai/prompt.test.ts"
-        ],
         [
           "T009",
           "apps/web/src/lib/ai/client.test.ts"
