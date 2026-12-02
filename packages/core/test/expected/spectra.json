@@ -523,15 +523,14 @@
         ],
         [
           "shared",
+          "packages/core/test/perf.test.ts"
+        ],
+        [
+          "shared",
           "packages/core/vitest.config.ts"
         ]
       ],
-      "missingFiles": [
-        [
-          "T071",
-          "packages/core/test/perf.test.ts"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",
