@@ -53,6 +53,7 @@
       class:gap={i.gap}
       aria-pressed={selected === i.id}
       aria-label={`${i.id} ${i.title}`}
+      data-node-id={i.id}
       onclick={() => onselect({ kind: 'element', id: i.id })}
     >
       <span class="id">{i.label}</span>
@@ -78,6 +79,7 @@
         class:dim={isDim(f)}
         aria-expanded={!closed.has(f.id)}
         aria-label={`${f.id} ${f.title}`}
+        data-node-id={f.id}
         onclick={() => (closed = toggle(closed, f.id))}
       >
         <span class="caret" aria-hidden="true">{closed.has(f.id) ? '▸' : '▾'}</span>
@@ -113,6 +115,7 @@
                     class:gap={s.gap}
                     aria-pressed={selected === s.id}
                     aria-label={`${s.id} ${s.title}`}
+                    data-node-id={s.id}
                     onclick={() => onselect({ kind: 'element', id: s.id })}
                   >
                     <span class="id">{s.label}</span>
@@ -209,6 +212,9 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
   }
   .row:hover {
     background: var(--surface-2);
