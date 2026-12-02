@@ -35,7 +35,7 @@ description: "Task list for 001 Traceability Matrix"
 
 - [X] T006 [P] Contract test: sample graphs validate against contracts/graph.schema.json, and invalid ones (inferred link without confidence) fail, in packages/core/test/contract/graph-schema.test.ts
 - [X] T007 Define TraceGraph types mirroring the schema in packages/core/src/model/graph.ts
-- [ ] T008 [P] Define RepoSource and SourceError in packages/core/src/sources/source.ts, and a Node test source over fixtures/repos in packages/core/test/helpers/fs-source.ts
+- [X] T008 [P] Define RepoSource and SourceError in packages/core/src/sources/source.ts, and a Node test source over fixtures/repos in packages/core/test/helpers/fs-source.ts
 - [ ] T009 [P] Write hand-made inventories (features, ids, task tags, paths, explicit links, gaps) in packages/core/test/expected/relego.json, packages/core/test/expected/paper-repo.json, packages/core/test/expected/product-api.json, packages/core/test/expected/spectra.json
 - [ ] T010 [P] Test code-file classification (extensions, dot-folders, node_modules, specs/, lockfiles, binaries) in packages/core/test/code/classify.test.ts
 - [ ] T011 Implement code-file classification in packages/core/src/code/classify.ts
