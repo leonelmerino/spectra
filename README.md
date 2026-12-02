@@ -72,7 +72,7 @@ Example repositories to try:
 
 ## A tour of the views
 
-The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and six tabs: **Dashboard**, **Scorecards**, **Verification**, **Matrix**, **Overlap** and **Evolution**.
+The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and seven tabs: **Dashboard**, **Scorecards**, **Verification**, **Impact**, **Matrix**, **Overlap** and **Evolution**.
 
 ### Dashboard
 
@@ -134,6 +134,16 @@ Tests are recognized by path: `tests/`, `__tests__/`, `e2e/`, C# `*.Tests` proje
 
 ![Verification of product-api's feature 002](docs/screenshots/verification-product-api.png)
 
+### Impact
+
+One file in the middle, and everything around it:
+- **on the left, the specification it serves, layer by layer:** principles, features, stories / requirements / criteria, and tasks, connected by edges;
+- **on the right, the code around it:** the files that use it, the files it uses, and how many files depend on it transitively.
+
+Pick a file in the search field, or press **Show impact** on a file selected in the dashboard. Click a file around it to recenter, a spec item or task to open it in the dashboard, or the file itself to read it. The specification side follows the Show links filter; imports always show.
+
+![Impact of relego's SchemaBootstrap.cs, explicit links only](docs/screenshots/impact-relego.png)
+
 ### Source viewer
 
 Every view that shows files can open them in one viewer, docked on the right, without leaving the view:
@@ -193,6 +203,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **Is the constitution still honored after an amendment?** | *Stale references* under the constitution axis. | relego: 9 Constitution Check rows still cite "II. CLI-First, No GUI", a principle the constitution no longer has. |
 | **Which feature needs attention first?** | **Scorecards** tab, ordered by most issues or least covered. | relego: 007 leads with 29 absent paths; 012 has 0 of 69 tasks checked as done; 016 has the lowest share of requirements with code (61%). |
 | **What is implemented but not verified?** | **Verification** tab, filtered to *Code only*. | product-api 002: 7 of 20 requirements are verified, 9 have code but no test (FR-020, failure logging, for example), and 4 reach only tests. |
+| **If I change this file, what part of the specification do I touch?** | **Impact** tab, or **Show impact** on a selected file. | relego, explicit links: `SchemaBootstrap.cs` serves 5 features (and their 5 principles), 3 stories and 7 tasks, and 32 files depend on it. |
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
@@ -299,6 +310,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [006 Source Viewer](specs/006-source-viewer/spec.md): read any file from any view, with syntax highlighting.
 - [007 Feature Scorecards](specs/007-feature-scorecards/spec.md): one card per feature, to compare their health.
 - [008 Requirement Verification](specs/008-requirement-verification/spec.md): which requirements reach tests, and which only code.
+- [009 File Impact](specs/009-file-impact/spec.md): the specification and code around one file.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

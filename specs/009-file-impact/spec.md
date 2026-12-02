@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: option 5 of the proposed visualizations. "A view centered on one file: everything that points to it (tasks, stories, requirements, principles) and its imports. If I change this file, which part of the specification do I touch?"
 

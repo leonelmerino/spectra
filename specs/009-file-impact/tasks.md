@@ -12,4 +12,4 @@ description: "Task list for 009 File Impact"
 - [X] T004 [US1] Implement the impact view in packages/core/src/view/impact.ts
 - [X] T005 [US1] Implement ImpactView in apps/web/src/lib/ImpactView.svelte
 - [X] T006 [US2] Add the Impact tab, the file search and "Show impact" in apps/web/src/lib/Dashboard.svelte
-- [ ] T007 Measure SC-003 and document the Impact tab in README.md
+- [X] T007 Measure SC-003 and document the Impact tab in README.md

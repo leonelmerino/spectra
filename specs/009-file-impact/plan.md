@@ -55,3 +55,13 @@ apps/web/src/lib/ImpactView.svelte (+ .test.ts)
 apps/web/src/lib/Dashboard.svelte      # Impact tab, "Show impact"
 apps/web/e2e/impact.spec.ts
 ```
+
+## Layout note
+
+The first layout put *Uses* and *Used by* in two columns, and the used-by edges crossed the uses column. They now share one column, *Used by* on top and *Uses* below. Empty columns (no principles, no tasks) are hidden.
+
+## Measurements (T007, 2026-12-02)
+
+- **SC-001:** on every file of every fixture, with explicit links only, the features of the impact match Overlap (core test).
+- **SC-002:** "Show impact" in the Selection panel opens the tab on the selected file (E2E).
+- **SC-003:** relego's `src/Relego.Cli/Program.cs` (68 nodes) renders in 16 ms in Chromium. The target is ≤ 200 ms.
