@@ -16,3 +16,9 @@ export { detailFor, highlightRanges, type Detail, type EvidenceItem, type Source
 export { gapSummary, type GapSummary } from './gaps.ts';
 export { constitutionView, type ConstitutionView } from './view/constitution.ts';
 export { CONSTITUTION_PATH } from './speckit/constitution.ts';
+export { buildAiRequests, type AiCandidate, type AiElement, type AiRequest, type BuildOptions } from './ai/requests.ts';
+export { AI_OUTPUT_SCHEMA, SYSTEM_PROMPT, renderUser } from './ai/prompt.ts';
+export { costOf, DEFAULT_MODEL, estimateRequest, MODELS, priceOf, type Estimate, type ModelInfo } from './ai/pricing.ts';
+export { hashInput } from './ai/hash.ts';
+export type { AiErrorKind, AiOutput, AiResult, AiResultStatus } from './ai/result.ts';
+export { nameScores, type NameScore } from './links/infer.ts';
