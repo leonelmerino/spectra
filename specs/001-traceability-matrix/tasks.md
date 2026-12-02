@@ -247,7 +247,7 @@ description: "Task list for 001 Traceability Matrix"
 
 - [X] T071 [P] Performance tests: 1,000 synthetic files analyzed in ≤ 2 s, and selection on relego in ≤ 200 ms, in packages/core/test/perf.test.ts
 - [X] T072 [P] Deploy to GitHub Pages in .github/workflows/pages.yml
-- [ ] T073 Run the quickstart.md validation, including the manual live check, and update README.md
+- [X] T073 Run the quickstart.md validation, including the manual live check, and update README.md
 
 ---
 

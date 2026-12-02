@@ -23,9 +23,9 @@ npm run dev           # http://localhost:5173/spectra/
 
 ## Validate the feature (Definition of Done)
 
-- [ ] `npm test` and `npm run e2e` pass. They cover all fixtures, including Spectra itself.
-- [ ] Inventories match: explicit links reach 100% precision and recall (SC-002).
-- [ ] The SC-003 report, printed by `npm test -w @spectra/core -- infer`, shows ≥ 0.60 precision and ≥ 0.65 recall on `product-api`.
-- [ ] Performance tests: 1,000 synthetic files analyzed in ≤ 2 s; selection updates all views in ≤ 200 ms on relego (SC-006).
-- [ ] Dependency inventories match (SC-007).
-- [ ] Manual live check, once: open `https://github.com/mfsimonbrz/spec-kit-example` on the deployed site in Safari, pick feature 002, and reach a code line in two selections (SC-001, SC-004).
+- [x] `npm test` and `npm run e2e` pass. They cover all fixtures, including Spectra itself.
+- [x] Inventories match: explicit links reach 100% precision and recall (SC-002).
+- [x] The SC-003 report, printed by `npm test -w @spectra/core -- infer`, shows ≥ 0.60 precision and ≥ 0.65 recall on `product-api`.
+- [x] Performance tests: 1,000 synthetic files analyzed in ≤ 2 s; selection updates all views in ≤ 200 ms on relego (SC-006).
+- [x] Dependency inventories match (SC-007).
+- [x] Manual live check, once (2026-12-02: FR-010 → `internal/server/router.go:36` in two selections): open `https://github.com/mfsimonbrz/spec-kit-example` on the deployed site in Safari, pick feature 002, and reach a code line in two selections (SC-001, SC-004).
