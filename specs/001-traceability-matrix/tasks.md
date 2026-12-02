@@ -193,7 +193,7 @@ description: "Task list for 001 Traceability Matrix"
 ### Implementation for User Story 4
 
 - [X] T069 [US4] Implement gap detection in packages/core/src/gaps.ts
-- [ ] T070 [US4] Implement GapSummary and gap marks in apps/web/src/lib/GapSummary.svelte and apps/web/src/lib/SpecPanel.svelte
+- [X] T070 [US4] Implement GapSummary and gap marks in apps/web/src/lib/GapSummary.svelte and apps/web/src/lib/SpecPanel.svelte
 
 **Checkpoint**: All stories work
 
