@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/leonelmerino/spectra/specs/001-traceability-matrix/contracts/graph.schema.json",
   "title": "Spectra TraceGraph",
-  "description": "Traceability graph produced by @spectra/core. Version 2.0.0 (removes method, rationale and discarded from links: feature 002 was withdrawn). See data-model.md of feature 001.",
+  "description": "Traceability graph produced by @spectra/core. Version 2.1.0 (adds the optional vocabulary, feature 012). See data-model.md of feature 001.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -18,7 +18,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "const": "2.0.0"
+      "const": "2.1.0"
     },
     "source": {
       "type": "object",
@@ -191,6 +191,53 @@
           },
           "message": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "vocabulary": {
+      "type": "object",
+      "description": "Name-matching terms of the specification and the code, with the spec items and code files that use them (feature 012). File ids are stored once in `files`; terms reference them by index.",
+      "additionalProperties": false,
+      "required": [
+        "files",
+        "terms"
+      ],
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "term",
+              "items",
+              "files"
+            ],
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
           }
         }
       }

@@ -27,7 +27,10 @@ TypeScript strict; Svelte 5; no new dependency. Graph contract 2.1.0 (additive: 
 ## Data model
 
 ```
-TraceGraph.vocabulary?: { term: string; items: string[]; files: string[] }[]    // sorted by term
+TraceGraph.vocabulary?: {
+  files: string[]                                          // code file ids, stored once
+  terms: { term: string; items: string[]; files: number[] }[]   // sorted by term; files are indexes into `files`
+}
 
 VocabularyView {
   specOnly: Term[]   // items > 0, files = 0;   by items desc, then term
@@ -36,6 +39,10 @@ VocabularyView {
 }
 Term { term, display, items: string[], files: string[] }   // display: "POST /auth/login" for routes
 ```
+
+## Storage note
+
+The first layout repeated each file id in every term that uses it: 1.5 MB on relego, over SC-002. The file ids are now stored once and referenced by index (`packVocabulary` / `unpackVocabulary`).
 
 ## Structure
 

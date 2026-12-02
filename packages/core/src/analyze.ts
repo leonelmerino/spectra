@@ -3,6 +3,7 @@ import { dependencyLinks } from './deps/index.ts';
 import { computeGaps } from './gaps.ts';
 import { explicitLinks } from './links/explicit.ts';
 import { inferLinks } from './links/infer.ts';
+import { packVocabulary, vocabularyOf } from './links/vocabulary.ts';
 import { SCHEMA_VERSION, type Gap, type TraceGraph, type TraceLink, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
 import { isIgnoredPath, type FileEntry, type RepoSource } from './sources/source.ts';
 import { parseConstitutionCheck } from './speckit/constitution-check.ts';
@@ -135,5 +136,6 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     unparsed,
     checks: evaluateChecks(features, nodes, codeFiles.length, { principles: principles.nodes.length, checks: checked }),
     warnings,
+    vocabulary: packVocabulary(vocabularyOf(nodes, contents)),
   };
 }

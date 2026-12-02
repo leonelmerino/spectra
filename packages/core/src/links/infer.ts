@@ -26,7 +26,7 @@ export interface CodeText {
 
 const idfOf = (n: number, df: number) => Math.log(1 + n / df);
 
-function elementText(node: TraceNode, nodes: TraceNode[]): string {
+export function elementText(node: TraceNode, nodes: TraceNode[]): string {
   if (node.kind !== 'story') return node.text ?? node.label;
   const scenarios = nodes.filter((n) => n.kind === 'scenario' && n.id.startsWith(`${node.id}/`)).map((n) => n.text ?? '');
   return [node.text ?? node.label, ...scenarios].join('. ');

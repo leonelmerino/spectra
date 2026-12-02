@@ -1,6 +1,6 @@
 // TraceGraph types. Mirror of specs/001-traceability-matrix/contracts/graph.schema.json.
 
-export const SCHEMA_VERSION = '2.0.0';
+export const SCHEMA_VERSION = '2.1.0';
 
 export type Provenance = 'explicit' | 'derived' | 'inferred';
 export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle';
@@ -94,4 +94,20 @@ export interface TraceGraph {
   unparsed: Unparsed[];
   checks: Check[];
   warnings: Warning[];
+  /** Terms of the specification and the code (feature 012); optional since 2.1.0 */
+  vocabulary?: Vocabulary;
+}
+
+/** Name-matching terms with the spec items and code files that use them (feature 012). Files are stored once and referenced by index. */
+export interface Vocabulary {
+  /** Code file ids */
+  files: string[];
+  terms: { term: string; items: string[]; files: number[] }[];
+}
+
+/** A vocabulary term with its files expanded */
+export interface VocabularyTerm {
+  term: string;
+  items: string[];
+  files: string[];
 }
