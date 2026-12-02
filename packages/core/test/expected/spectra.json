@@ -598,55 +598,7 @@
       "explicitLinks": [
         [
           "US1",
-          "apps/web/e2e/ai-run.spec.ts"
-        ],
-        [
-          "US1",
           "apps/web/src/lib/Dashboard.svelte"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/ai/AiPanel.svelte"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/ai/AiPanel.test.ts"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/ai/client.test.ts"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/ai/client.ts"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/ai/store.ts"
-        ],
-        [
-          "US1",
-          "packages/core/src/ai/pricing.ts"
-        ],
-        [
-          "US1",
-          "packages/core/src/ai/prompt.ts"
-        ],
-        [
-          "US1",
-          "packages/core/src/ai/requests.ts"
-        ],
-        [
-          "US1",
-          "packages/core/test/ai/prompt.test.ts"
-        ],
-        [
-          "US1",
-          "packages/core/test/ai/requests.test.ts"
-        ],
-        [
-          "US2",
-          "apps/web/e2e/ai-inspect.spec.ts"
         ],
         [
           "US2",
@@ -662,10 +614,6 @@
         ],
         [
           "US2",
-          "packages/core/src/ai/apply.ts"
-        ],
-        [
-          "US2",
           "packages/core/src/view/evidence.ts"
         ],
         [
@@ -673,20 +621,8 @@
           "packages/core/src/view/trace-index.ts"
         ],
         [
-          "US2",
-          "packages/core/test/ai/apply.test.ts"
-        ],
-        [
-          "US2",
-          "packages/core/test/view/ai-filter.test.ts"
-        ],
-        [
-          "US3",
-          "apps/web/src/lib/ai/AiPanel.svelte"
-        ],
-        [
-          "US3",
-          "apps/web/src/lib/ai/store.ts"
+          "shared",
+          "apps/web/e2e/no-external.spec.ts"
         ],
         [
           "shared",
@@ -703,14 +639,6 @@
         [
           "shared",
           "apps/web/src/lib/summary.ts"
-        ],
-        [
-          "shared",
-          "packages/core/src/ai/hash.ts"
-        ],
-        [
-          "shared",
-          "packages/core/src/ai/pricing.ts"
         ],
         [
           "shared",
@@ -738,10 +666,6 @@
         ],
         [
           "shared",
-          "packages/core/test/ai/hash.test.ts"
-        ],
-        [
-          "shared",
           "packages/core/test/contract/graph-schema.test.ts"
         ],
         [
@@ -751,8 +675,76 @@
       ],
       "missingFiles": [
         [
+          "T005",
+          "packages/core/test/ai/hash.test.ts"
+        ],
+        [
+          "T006",
+          "packages/core/src/ai/hash.ts"
+        ],
+        [
+          "T007",
+          "packages/core/test/ai/requests.test.ts"
+        ],
+        [
+          "T008",
+          "packages/core/test/ai/prompt.test.ts"
+        ],
+        [
+          "T009",
+          "apps/web/src/lib/ai/client.test.ts"
+        ],
+        [
+          "T010",
+          "apps/web/src/lib/ai/AiPanel.test.ts"
+        ],
+        [
+          "T011",
+          "apps/web/e2e/ai-run.spec.ts"
+        ],
+        [
+          "T012",
+          "packages/core/src/ai/requests.ts"
+        ],
+        [
+          "T013",
+          "packages/core/src/ai/prompt.ts"
+        ],
+        [
+          "T013",
+          "packages/core/src/ai/pricing.ts"
+        ],
+        [
+          "T014",
+          "apps/web/src/lib/ai/client.ts"
+        ],
+        [
+          "T015",
+          "apps/web/src/lib/ai/store.ts"
+        ],
+        [
+          "T015",
+          "apps/web/src/lib/ai/AiPanel.svelte"
+        ],
+        [
+          "T016",
+          "packages/core/test/ai/apply.test.ts"
+        ],
+        [
+          "T017",
+          "packages/core/test/view/ai-filter.test.ts"
+        ],
+        [
           "T018",
           "packages/core/test/ai/eval.test.ts"
+        ],
+        [
+          "T020",
+          "apps/web/e2e/ai-inspect.spec.ts"
+        ],
+        [
+          "T021",
+          "packages/core/src/ai/apply.ts"
         ],
         [
           "T024",
@@ -771,8 +763,16 @@
           "apps/web/e2e/ai-cache.spec.ts"
         ],
         [
-          "T034",
-          "apps/web/e2e/no-external.spec.ts"
+          "T027",
+          "apps/web/src/lib/ai/store.ts"
+        ],
+        [
+          "T027",
+          "apps/web/src/lib/ai/AiPanel.svelte"
+        ],
+        [
+          "T028",
+          "packages/core/src/ai/pricing.ts"
         ]
       ],
       "criterionIds": [

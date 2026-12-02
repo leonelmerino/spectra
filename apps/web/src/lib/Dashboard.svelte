@@ -1,6 +1,5 @@
 <script lang="ts">
   import {
-    applyAiResults,
     codeTree,
     constitutionView,
     dependencyView,
@@ -14,13 +13,10 @@
     specTree,
     taskTree,
     toMatrix,
-    type AiRequest,
-    type AiResult,
-    type LinkClass,
+    type Provenance,
     type Selection,
     type TraceGraph,
   } from '@spectra/core';
-  import AiPanel from './ai/AiPanel.svelte';
   import Connectors, { type Edge } from './Connectors.svelte';
   import ConstitutionAxis from './ConstitutionAxis.svelte';
   import DependencyGraph from './DependencyGraph.svelte';
@@ -45,23 +41,7 @@
   }
   let { graph, feature, onfeature, readFile }: Props = $props();
 
-  /** File reads are cached: the AI panel and the source view read the same files repeatedly. */
-  const readCache = new Map<string, Promise<string>>();
-  function cachedRead(path: string): Promise<string> {
-    let p = readCache.get(path);
-    if (!p) {
-      p = readFile(path);
-      p.catch(() => readCache.delete(path));
-      readCache.set(path, p);
-    }
-    return p;
-  }
-  let aiRequests = $state<AiRequest[]>([]);
-  let aiResults = $state<Map<string, AiResult>>(new Map());
-
-  let provenance = $state<Set<LinkClass>>(new Set(['explicit', 'derived', 'inferred', 'ai']));
-  /** The graph the views show: AI results applied (AI links added, unconfirmed name links discarded). */
-  const traced = $derived(aiRequests.length ? applyAiResults(graph, aiRequests, aiResults).graph : graph);
+  let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
   /** Follows single-folder levels down (a folder with one subfolder and no files), so no click is spent on them. */
   function descend(path: string): string {
     let node = findCodeNode(codeTree(indexTrace(graph, { feature: null, provenance: new Set() })), path);
@@ -76,7 +56,7 @@
   let tab = $state<'dashboard' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let expanded = $state<string[]>([]);
 
-  const ix = $derived(indexTrace(traced, { feature, provenance }));
+  const ix = $derived(indexTrace(graph, { feature, provenance }));
   const tree = $derived(codeTree(ix));
   const spec = $derived(specTree(ix));
   const tasks = $derived(taskTree(ix));
@@ -105,9 +85,9 @@
     return out;
   });
   const deps = $derived(dependencyView(graph, focus));
-  const counts = $derived(linkCounts(traced, feature));
+  const counts = $derived(linkCounts(graph, feature));
   const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
-  const matrix = $derived(matrixFeature ? toMatrix(traced, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
+  const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
 
   const selectedId = $derived(selection?.id ?? null);
   const detail = $derived(selection ? detailFor(ix, selection, context) : null);
@@ -155,19 +135,6 @@
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
     </div>
   </div>
-
-  <details class="ai-box">
-    <summary>AI links (Claude)</summary>
-    <AiPanel
-      {graph}
-      readFile={cachedRead}
-      {feature}
-      onresults={(reqs, res) => {
-        aiRequests = reqs;
-        aiResults = res;
-      }}
-    />
-  </details>
 
   {#if tab === 'dashboard'}
     <div class="grid">
@@ -229,7 +196,7 @@
             {plural(rel.elements.size, 'spec element')} · {plural(rel.files.size, 'file')} · {plural(rel.tasks.size, 'task')} related
           </p>
         {/if}
-        <DetailPanel {detail} readFile={cachedRead} onselect={select} />
+        <DetailPanel {detail} {readFile} onselect={select} />
       </section>
 
       <section class="panel gaps" aria-label="Gaps">
@@ -346,20 +313,6 @@
     border-radius: 10px;
     background: var(--surface);
     padding: 0.6rem 0.75rem;
-  }
-  .ai-box {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    padding: 0.5rem 0.75rem;
-  }
-  .ai-box summary {
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.85rem;
-  }
-  .ai-box[open] summary {
-    margin-bottom: 0.5rem;
   }
   .trace {
     grid-area: trace;
