@@ -858,6 +858,10 @@
         ],
         [
           "US1",
+          "packages/core/src/view/evolution.ts"
+        ],
+        [
+          "US1",
           "packages/core/test/view/evolution.test.ts"
         ],
         [
@@ -870,10 +874,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T004",
-          "packages/core/src/view/evolution.ts"
-        ],
         [
           "T005",
           "apps/web/src/lib/EvolutionView.svelte"

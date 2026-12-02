@@ -23,3 +23,4 @@ export { hashInput } from './ai/hash.ts';
 export type { AiErrorKind, AiOutput, AiResult, AiResultStatus } from './ai/result.ts';
 export { nameScores, type NameScore } from './links/infer.ts';
 export { featureOverlap, type FeatureOverlap } from './view/overlap.ts';
+export { specEvolution, type SpecEvolution } from './view/evolution.ts';
