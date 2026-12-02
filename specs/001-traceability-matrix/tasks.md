@@ -188,7 +188,7 @@ description: "Task list for 001 Traceability Matrix"
 
 - [X] T066 [P] [US4] Test gap detection against inventories in packages/core/test/gaps.test.ts
 - [X] T067 [P] [US4] Component test for GapSummary in apps/web/src/lib/GapSummary.test.ts
-- [ ] T068 [P] [US4] E2E: gap summary and gap marks per fixture in apps/web/e2e/gaps.spec.ts
+- [X] T068 [P] [US4] E2E: gap summary and gap marks per fixture in apps/web/e2e/gaps.spec.ts
 
 ### Implementation for User Story 4
 
