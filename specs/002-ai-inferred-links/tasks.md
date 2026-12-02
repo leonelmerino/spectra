@@ -45,7 +45,7 @@ description: "Task list for 002 AI-Inferred Links"
 - [X] T012 [US1] Implement request building in packages/core/src/ai/requests.ts
 - [X] T013 [US1] Implement the prompt and pricing in packages/core/src/ai/prompt.ts and packages/core/src/ai/pricing.ts
 - [X] T014 [US1] Implement the SDK client wrapper in apps/web/src/lib/ai/client.ts
-- [ ] T015 [US1] Implement key storage and AiPanel, and add it to the dashboard, in apps/web/src/lib/ai/store.ts, apps/web/src/lib/ai/AiPanel.svelte and apps/web/src/lib/Dashboard.svelte
+- [X] T015 [US1] Implement key storage and AiPanel, and add it to the dashboard, in apps/web/src/lib/ai/store.ts, apps/web/src/lib/ai/AiPanel.svelte and apps/web/src/lib/Dashboard.svelte
 
 ---
 

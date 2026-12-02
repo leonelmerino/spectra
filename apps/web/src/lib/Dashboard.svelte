@@ -11,10 +11,13 @@
     specTree,
     taskTree,
     toMatrix,
+    type AiRequest,
+    type AiResult,
     type Provenance,
     type Selection,
     type TraceGraph,
   } from '@spectra/core';
+  import AiPanel from './ai/AiPanel.svelte';
   import Connectors, { type Edge } from './Connectors.svelte';
   import ConstitutionAxis from './ConstitutionAxis.svelte';
   import DependencyGraph from './DependencyGraph.svelte';
@@ -36,6 +39,20 @@
     readFile: (path: string) => Promise<string>;
   }
   let { graph, feature, onfeature, readFile }: Props = $props();
+
+  /** File reads are cached: the AI panel and the source view read the same files repeatedly. */
+  const readCache = new Map<string, Promise<string>>();
+  function cachedRead(path: string): Promise<string> {
+    let p = readCache.get(path);
+    if (!p) {
+      p = readFile(path);
+      p.catch(() => readCache.delete(path));
+      readCache.set(path, p);
+    }
+    return p;
+  }
+  let aiRequests = $state<AiRequest[]>([]);
+  let aiResults = $state<Map<string, AiResult>>(new Map());
 
   let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
   /** Follows single-folder levels down (a folder with one subfolder and no files), so no click is spent on them. */
@@ -130,6 +147,19 @@
     </div>
   </div>
 
+  <details class="ai-box">
+    <summary>AI links (Claude)</summary>
+    <AiPanel
+      {graph}
+      readFile={cachedRead}
+      {feature}
+      onresults={(reqs, res) => {
+        aiRequests = reqs;
+        aiResults = res;
+      }}
+    />
+  </details>
+
   {#if tab === 'dashboard'}
     <div class="grid">
       <div class="trace" bind:this={traceEl}>
@@ -190,7 +220,7 @@
             {plural(rel.elements.size, 'spec element')} · {plural(rel.files.size, 'file')} · {plural(rel.tasks.size, 'task')} related
           </p>
         {/if}
-        <DetailPanel {detail} {readFile} onselect={select} />
+        <DetailPanel {detail} readFile={cachedRead} onselect={select} />
       </section>
 
       <section class="panel gaps" aria-label="Gaps">
@@ -279,6 +309,20 @@
     border-radius: 10px;
     background: var(--surface);
     padding: 0.6rem 0.75rem;
+  }
+  .ai-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 0.5rem 0.75rem;
+  }
+  .ai-box summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .ai-box[open] summary {
+    margin-bottom: 0.5rem;
   }
   .trace {
     grid-area: trace;
