@@ -9,7 +9,7 @@
 5. Select `storage.js`. The detail panel shows task T018 in `tasks.md` and opens `storage.js`.
 6. Zoom the treemap into `backend/src/`. The graph shows `api/` above `services/` and `models/`.
 7. Check the gap summary: `backend/test-performance.js` and the two `backend/tests/performance/*.js` files are unlinked.
-8. The **Matrix** tab shows the specification × code matrix for the filtered feature.
+8. The **Matrix** tab shows the specification × code matrix for the filtered feature. The **Overlap** and **Evolution** tabs come from features 003 and 004; the README explains every view.
 
 ## Develop
 

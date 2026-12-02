@@ -27,11 +27,18 @@ Después visualiza ese grafo para navegar la trazabilidad en ambas direcciones y
 - La especificación ya existe y el sistema ya está construido. No capturamos la especificación ni vemos la construcción en vivo; eso viene después.
 - El formato de referencia es GitHub Spec Kit.
 - El usuario es un desarrollador que usa SDD (por ahora, Leonel).
-- Es una app web local con una arquitectura que permita llevarla a otros modos, como XR o un IDE.
+- Es una app web que corre entera en el navegador, sin servidor ni servicios externos aparte del host del repositorio (GitHub o una carpeta local). La arquitectura permite llevarla a otros modos, como XR o un IDE.
 
 ## Principios
 
-- **Toda relación dice de dónde viene.** Cada enlace lleva su procedencia: *explícita* (está escrita, como `T018 [US1] … storage.js`), *derivada* (se calcula, por ejemplo desde un commit que menciona una tarea y modifica archivos) o *inferida* (propuesta por heurística o IA, con confianza y evidencia). La visualización nunca mezcla certeza con suposición sin mostrarlo.
+- **Toda relación dice de dónde viene.** Cada enlace lleva su procedencia: *explícita* (está escrita, como `T018 [US1] … storage.js`), *derivada* (se calcula, por ejemplo desde un commit que menciona una tarea y modifica archivos) o *inferida* (propuesta por una heurística, con confianza y evidencia). La visualización nunca mezcla certeza con suposición sin mostrarlo.
 - **Solo lectura sobre el repo analizado.** Spectra no modifica el proyecto que analiza.
 - **El modelo es el contrato.** El núcleo produce un grafo con esquema versionado (`graph.json`). La web es solo uno de sus consumidores.
 - **Primero lo explícito.** Agotamos los enlaces que ya están escritos antes de inferir.
+
+## Estado (2026-12-02)
+
+- Construido: features 001 (dashboard de trazabilidad), 003 (solapamiento entre features) y 004 (evolución de la especificación). Publicado en https://leonelmerino.github.io/spectra/.
+- Retirado: la feature 002 (enlaces inferidos con IA). Se construyó y se quitó para que todo el análisis ocurra en el navegador (constitución 1.1.0).
+- Pendiente de la visión: la capa **Sistema** (compilar y ejecutar el sistema analizado) y los commits como fuente de enlaces derivados.
+- El README explica el propósito, el uso, los casos de uso y las preguntas que responde cada vista.

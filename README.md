@@ -1,59 +1,267 @@
 # Spectra
 
-Spectra shows how a [Spec Kit](https://github.com/github/spec-kit) specification connects to the code an AI agent built from it. You open a repository, and it draws the constitution, the specification, the tasks and the code as linked views, so you can see what is implemented, what only appears to be, and what nobody specified.
+**Spectra shows how a specification connects to the code that was built from it.**
 
-**Use it:** https://leonelmerino.github.io/spectra/. Paste a public GitHub URL or choose a local folder. Nothing is installed, and the analysis runs in your browser.
+In Spec-Driven Development (SDD), with [GitHub Spec Kit](https://github.com/github/spec-kit) for example, an AI agent builds a system from Markdown documents:
+- a constitution of principles;
+- one folder per feature, with user stories, requirements, success criteria, a plan and a task list.
 
-## What you see
+Once the code exists, the thread from each requirement to the lines that implement it is implicit. Recovering it means reading many documents and files by hand. Spectra recovers it for you. Open a repository, and Spectra draws the constitution, the specification, the tasks and the code as linked views. You can see:
+- what is implemented;
+- what only appears to be implemented;
+- what nobody specified.
 
-- **Constitution, specification and tasks as three linked axes.** Principles connect to the features whose plans cite them, styled by the status each plan declares. Stories connect to their tasks.
-- **Code treemap.** Area is lines of code. Color shows whether a file is reached by an explicit link (written in a task), only by an inferred one (matching names), or by nothing.
-- **Dependency graph.** Shows the folder you are in, laid out by levels: what uses others on top, foundations below. Reads JS/TS, Go and C#.
-- **Evidence.** Every link shows why it exists, at the exact line of the spec, task or code.
-- **Gaps:**
-  - requirements with no code;
-  - code no specification reaches;
-  - files tasks name that do not exist;
-  - principles no feature cites;
-  - stale references to amended principles.
-- **Matrix.** A secondary tab that crosses specification × code.
+**Use it now:** https://leonelmerino.github.io/spectra/. Nothing to install, no account needed.
 
-Selecting anything highlights what is related in every view.
+![The dashboard on relego, with story 004/US1 selected](docs/screenshots/dashboard-relego.png)
 
-## Repository requirements
+*The dashboard on [krusty93/relego](https://github.com/krusty93/relego), filtered to feature 004 with story US1 selected. The views show:*
+- *the principles the feature's plan cites;*
+- *the story's requirements;*
+- *its tasks;*
+- *the files those tasks create, in the treemap;*
+- *the gaps of the feature.*
+
+---
+
+## Contents
+
+- [Purpose](#purpose)
+- [Quick start](#quick-start)
+- [A tour of the views](#a-tour-of-the-views)
+- [Questions Spectra answers](#questions-spectra-answers)
+- [Use cases](#use-cases)
+- [How links are found](#how-links-are-found)
+- [What your repository needs](#what-your-repository-needs)
+- [Privacy and limits](#privacy-and-limits)
+- [Install and develop](#install-and-develop)
+- [How Spectra is built](#how-spectra-is-built)
+
+---
+
+## Purpose
+
+Spectra is a research prototype for **traceability in Spec-Driven Development**. It is meant for the developer who wrote a specification, let an agent build from it, and now has to answer questions like these:
+- Did the agent build what I asked for?
+- Where is it?
+- What did it build that I never asked for?
+
+It works from what the repository already says. It reads the Spec Kit artifacts and the code, builds a **traceability graph**, and shows that graph as coordinated views. Every link in the graph says where it came from: written in a task, computed from the code, or guessed from matching names. Every link also carries its evidence, down to the line.
+
+Spectra only reads. It never changes the repository it analyzes.
+
+## Quick start
+
+1. Open **https://leonelmerino.github.io/spectra/** in Chrome, Edge, Firefox or Safari.
+2. Choose a repository:
+   - Paste the URL of a public GitHub repository and press **Open**. Try `https://github.com/krusty93/relego`.
+   - Or press **Choose folder…** and pick a local clone. The files are read in the browser and never uploaded.
+3. Read the checks at the top. They say which [repository requirements](#what-your-repository-needs) are met and what Spectra could not understand.
+4. Pick a feature in the **Feature** filter, or leave **All features**.
+5. Click anything (a principle, a story, a requirement, a task, a file or a folder). The related items light up in every view, and the **Selection** panel explains each link.
+
+Example repositories to try:
+
+| Repository | What it shows |
+|---|---|
+| [krusty93/relego](https://github.com/krusty93/relego) | 12 features, 479 tasks, 338 code files, a constitution that was amended along the way. Shows feature overlap, evolution and stale principle references. |
+| [emi-dm/SpecKit-Example](https://github.com/emi-dm/SpecKit-Example) | One feature with every Spec Kit artifact. Its tasks name their files, so most links are explicit. |
+| [mfsimonbrz/spec-kit-example](https://github.com/mfsimonbrz/spec-kit-example) | Three features whose tasks name no files. Every link is inferred from names. Shows what Spectra can do with less structure. |
+| [leonelmerino/spectra](https://github.com/leonelmerino/spectra) | Spectra itself, built with Spec Kit. |
+
+## A tour of the views
+
+The toolbar has the **Feature** filter, the **Show links** filter (explicit, derived, inferred) and four tabs: **Dashboard**, **Matrix**, **Overlap** and **Evolution**.
+
+### Dashboard
+
+The main tab shows coordinated views. A selection in one updates all of them.
+
+- **Constitution axis.**
+  - Each principle in the constitution is a box. Lines go from each principle to each feature whose `plan.md` cites it in its *Constitution Check*.
+  - Line styles follow the status the plan declares: pass, pass with a note, deferred or simplified, or deviation.
+  - The bar under a principle is how many features cite it.
+  - Below the axis, Spectra lists features with no Constitution Check and **stale references**: plans that cite a principle the constitution no longer has.
+- **Specification.**
+  - Features, their user stories, and the requirements and success criteria of each story, in priority order.
+  - The bar under each item is how many code files it reaches. The text says how many of those links are explicit and how many are inferred.
+  - "no code" marks a requirement with no link at all.
+- **Tasks.**
+  - The task list of each feature, grouped by story. Lines connect each story to its tasks. Done tasks are checked.
+  - Tasks without a story tag (setup, foundation, polish) are grouped as *shared*.
+- **Code treemap.**
+  - Every code file, nested by folder. Area is lines of code.
+  - Color is the strongest link that reaches the file: **explicit** (blue), **inferred only** (orange) or **no link** (gray).
+  - Click a folder to zoom in. The breadcrumb takes you back up.
+- **Dependencies.**
+  - The files and folders inside the current treemap folder, laid out by levels: what uses others on top, foundations at the bottom.
+  - Reads imports of JavaScript/TypeScript, Go and C#. Double-click a node to open it.
+- **Selection.**
+  - Explains every link of the selected item: what it is, why Spectra believes it, and where.
+  - Each evidence line opens the spec, task or code file at that exact line.
+- **Gaps.**
+  - Requirements with no code.
+  - Code no specification reaches.
+  - Files that tasks name but that do not exist.
+  - Missing artifacts.
+
+![Evidence for FR-010 of product-api, opened at the code line](docs/screenshots/evidence-product-api.png)
+
+*Requirement FR-010 of feature 002 in product-api names `POST /auth/login`. Spectra links it to `internal/server/router.go` because both mention the route. The Selection panel highlights the matching words and opens the file at line 36, where the route is registered.*
+
+### Matrix
+
+The classic traceability matrix: specification rows × code columns, for one feature.
+- **Rows:** stories, with their requirements and criteria nested under them.
+- **Columns:** folders. Click a folder header to expand it into its subfolders and files.
+- **Cells:** a filled square is an explicit link; a circle is an inferred link, and its opacity is the confidence.
+
+![The matrix of paper-repo](docs/screenshots/matrix-paper-repo.png)
+
+### Overlap
+
+How much code features share, from the files their tasks name.
+- **Matrix:** a feature × feature matrix of shared files.
+- **Hotspots:** the files the most features touch.
+
+Click a cell to list the shared files.
+
+![Feature overlap in relego](docs/screenshots/overlap-relego.png)
+
+### Evolution
+
+How the features, in the order they were built, laid down and reworked the code. Like Overlap, it uses only the files tasks name.
+- **Columns:** one per feature.
+  - Above the axis, the files the feature introduced.
+  - Below the axis, the files of earlier features it modified.
+  - A gray dot marks paths its tasks name that are absent today.
+- **Arcs:** each arc goes from the feature that introduced some files to a later feature that changed them.
+
+Click a column or an arc to list its files.
+
+![Specification evolution in relego](docs/screenshots/evolution-relego.png)
+
+## Questions Spectra answers
+
+The examples are real results on the repositories listed in [Quick start](#quick-start).
+
+| Question | Where to look | Example |
+|---|---|---|
+| **Which code implements this story or requirement?** | Click it in *Specification*. The treemap highlights its files and *Selection* lists them with evidence. | relego 004/US1 *Bulk Import Highlights* reaches 7 files. Tasks T007–T012 name 6 of them, such as `SyncRequest.cs` and `SyncEndpoints.cs`. The 7th is inferred. |
+| **Why is this file linked to that requirement?** | *Selection*: each link shows the task line or the matching names, and opens the code at the line. | product-api FR-010 → `router.go:36`, `r.Post("/auth/login", authHandler.Login)`. |
+| **Which requirements have no code?** | *Gaps → Requirements with no code*, or "no code" in *Specification*. | relego: 52 of 262 requirements. Feature 004 has two: FR-001 (accept a bulk import of highlights, books and authors) and FR-021 (single-user operation for the MVP). |
+| **Which code does no specification reach?** | *Gaps → Code no specification reaches*, or gray boxes in the treemap. | relego: 97 of 338 code files, such as `install.sh` and several `Relego.Core/Contracts/*.cs`. With **Inferred** turned off, 191. |
+| **Do the tasks describe the code that exists?** | *Gaps → Files tasks name that do not exist*, and the gray dots in *Evolution*. | relego: tasks name 102 paths that are not in the repository. Feature 007 alone names 29, a sign the code was reorganized after its tasks were written. |
+| **How solid is this traceability?** | The **Show links** filter, and the bar under each story. | product-api's tasks name no files, so all its links are inferred (orange). paper-repo's are mostly explicit (blue). |
+| **Which principles guide which features?** | *Constitution axis*: click a principle or a feature. | relego: each of the 5 principles is cited by 11 features. Feature 001 has no Constitution Check. |
+| **Is the constitution still honored after an amendment?** | *Stale references* under the constitution axis. | relego: 9 Constitution Check rows still cite "II. CLI-First, No GUI", a principle the constitution no longer has. |
+| **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
+| **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
+| **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
+| **Is the specification well-formed?** | The checks (R1–R6) and *Not understood* under each feature. | relego 004's `spec.md` still contains the template's placeholder stories, reported as duplicate ids at their lines. |
+
+## Use cases
+
+- **Review what an agent built.** After an implementation run, go story by story. Check that each requirement reaches code, that the code is the code you expected, and that nothing large appeared without a requirement.
+- **Review a pull request against its feature.** Open the branch's folder, filter by the feature and look at its gaps.
+- **Keep tasks and code in sync.** Paths tasks name that no longer exist show where `tasks.md` drifted from the code.
+- **Audit the constitution.** See which principles each feature claims to follow, which ones nobody cites, and which plans cite principles that were amended away.
+- **Plan the next feature.** Overlap and Evolution show which files are hotspots and which features depend on each other's code, which is where a change is risky.
+- **Onboard to a codebase built with SDD.** Start from the stories, follow the links into the code, and read the dependency layers.
+- **Teach and research SDD.** Compare how explicit different projects are, and how far name matching gets when tasks do not name files.
+
+## How links are found
+
+Every link has a **provenance**, shown by color and in the *Selection* panel:
+
+| Provenance | Source | Example |
+|---|---|---|
+| **Explicit** (blue) | Written in an artifact. A task tagged with a story (`[US1]`) implements it. A file path in a task's text links the task to the file. A plan's Constitution Check cites a principle. | `T018 [US1] Implement search in backend/src/services/storage.js` |
+| **Derived** | Computed from code: imports between files. | `api/papers.js` imports `services/storage.js` |
+| **Inferred** (orange) | Proposed by a heuristic, with a confidence from 0 to 1. Requirements and stories are matched to files by shared names: words, identifiers and HTTP routes, weighted so rare names count more. | FR-010 *POST /auth/login* ↔ `router.go` (0.84) |
+
+A story reaches the files its tasks name. A requirement reaches code through its own inferred links. Through explicit links, a chain is only as strong as its weakest link.
+
+Inference by names is useful but imperfect. On product-api, compared with the project's hand-written `tests/feature_traceability.md`, it reaches **63% precision and 67% recall**. Turn **Inferred** off to see only what is written down.
+
+## What your repository needs
+
+Spectra follows Spec Kit's conventions and never fails on deviations: what it cannot read is listed as *not understood*, with its location.
 
 | Level | Needs | Without it |
 |---|---|---|
 | R1 must | `specs/NNN-name/` feature folders | nothing to analyze |
-| R2 must | `spec.md` with `### User Story N - Title (P1)` | feature listed with no stories |
-| R3 should | `FR-###`, `SC-###`, Given/When/Then scenarios | fewer rows |
+| R2 must | `spec.md` with `### User Story N - Title (Priority: P1)` | the feature is listed with no stories |
+| R3 should | `FR-###`, `SC-###` and Given/When/Then scenarios | fewer rows |
 | R4 should | `tasks.md` with `- [ ] T### [US1] … path/to/file` | only inferred links |
 | R5 may | source code in the repository | specification only |
-| R6 may | `.specify/memory/constitution.md` and a Constitution Check in each `plan.md` | no constitution axis |
+| R6 may | `.specify/memory/constitution.md` and a *Constitution Check* table in each `plan.md` | no constitution axis |
 
-## How it is built
+**Tips for better traceability:**
+- tag every task with its story;
+- write the file path in each task;
+- give each plan a Constitution Check table.
+
+## Privacy and limits
+
+- **Everything runs in your browser.**
+  - Spectra talks only to GitHub (`api.github.com` and `raw.githubusercontent.com`), to read the repository you asked for.
+  - A local folder is read from disk and never leaves your machine.
+  - There is no server, no account, no analytics and no AI service. An end-to-end test fails if the app ever requests any other host.
+- **GitHub limits anonymous use to 60 API requests per hour.** Opening a repository uses a few. If you hit the limit, Spectra says so; use a local folder instead.
+- **Up to 1,000 files** per repository. Code is recognized by extension. Folders such as `node_modules`, `dist`, `bin` and `obj` are skipped.
+- **Dependencies** are read for JavaScript/TypeScript, Go and C#. Other languages still appear in the treemap and matrix.
+- **Public repositories only** by URL. For a private one, clone it and choose the folder.
+
+## Install and develop
+
+You only need to install Spectra to work on it, or to host your own copy.
+
+Requirements: Node.js 24 or later (26 recommended) and npm.
+
+```bash
+git clone https://github.com/leonelmerino/spectra.git
+cd spectra
+npm install
+./fixtures/fetch.sh      # example repositories at pinned commits, for the tests
+npm run dev              # http://localhost:5173/spectra/
+```
+
+Other commands:
+
+```bash
+npm test                 # core and component tests (Vitest)
+npm run e2e              # end-to-end tests (Playwright, Chromium and WebKit)
+npm run typecheck        # TypeScript and Svelte checks
+npm run build            # static site in apps/web/dist
+```
+
+The build is a static site. The GitHub Actions workflow `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to `main`. Any static host works.
+
+Project layout:
+
+| Path | What it holds |
+|---|---|
+| `packages/core` | The analysis, as plain TypeScript with no DOM: Spec Kit parsers, link inference, dependencies, the traceability graph (schema in [`graph.schema.json`](specs/001-traceability-matrix/contracts/graph.schema.json)) and the data of every view. It runs in the browser and in Node. |
+| `apps/web` | The Svelte 5 app that draws the views. |
+| `specs/` | Spectra's own specification, feature by feature. |
+| `fixtures/` | The script that fetches the example repositories used as test fixtures. |
+| `docs/` | Vision, plan, metamodel and screenshots. |
+
+## How Spectra is built
 
 Spectra is built with Spec-Driven Development, following Spec Kit's templates by hand:
 
-- [Constitution](.specify/memory/constitution.md)
-- [Feature 001: specification](specs/001-traceability-matrix/spec.md), [plan](specs/001-traceability-matrix/plan.md), [research](specs/001-traceability-matrix/research.md), [data model](specs/001-traceability-matrix/data-model.md), [graph contract](specs/001-traceability-matrix/contracts/graph.schema.json), [tasks](specs/001-traceability-matrix/tasks.md)
+- [Constitution](.specify/memory/constitution.md): the principles every feature is checked against, such as "every link declares its provenance", "read-only analysis" and "test-first".
+- [001 Traceability Dashboard](specs/001-traceability-matrix/spec.md): the dashboard, matrix, evidence, gaps and constitution axis.
+- [002 AI-Inferred Links](specs/002-ai-inferred-links/spec.md): **withdrawn**. It was built, then removed so that the analysis runs entirely in the browser.
+- [003 Feature Overlap](specs/003-feature-overlap/spec.md).
+- [004 Specification Evolution](specs/004-spec-evolution/spec.md).
 
-Every commit starts with the task it realizes (`T042 [US5] …`), so Spectra can trace its own history. Spectra's own repository is one of its test fixtures.
+Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 
-## Develop
-
-```bash
-npm install
-./fixtures/fetch.sh   # example repositories at pinned commits
-npm test              # core and component tests
-npm run e2e           # Playwright, Chromium and WebKit
-npm run dev -w @spectra/web
-```
-
-The workspace has two packages:
-- `packages/core`: the isomorphic analysis that produces the versioned traceability graph.
-- `apps/web`: the Svelte app.
+More background in [docs/VISION.md](docs/VISION.md) (why), [docs/PLAN.md](docs/PLAN.md) (roadmap) and [docs/METAMODEL.md](docs/METAMODEL.md) (the graph's vocabulary). These three are in Spanish.
 
 ## License
 
-MIT
+[MIT](LICENSE). A research prototype, not a product.

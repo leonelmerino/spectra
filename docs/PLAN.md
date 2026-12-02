@@ -1,5 +1,19 @@
 # Plan
 
+> **Estado al 2026-12-02.** Lo construido vive en `specs/` y manda sobre este documento:
+> - **001 Traceability Dashboard:** terminada. Ejes de constitución, especificación y tareas; treemap; dependencias; evidencia; brechas; matriz; deploy en Pages.
+> - **002 AI-Inferred Links:** retirada. Todo el análisis corre en el navegador, sin IA (constitución 1.1.0).
+> - **003 Feature Overlap:** terminada.
+> - **004 Specification Evolution:** terminada.
+>
+> La arquitectura real difiere de la de abajo:
+> - no hay CLI;
+> - la web es Svelte 5 (no React);
+> - el grafo se calcula en el navegador con `packages/core`, que también corre en Node para los tests;
+> - el contrato es `specs/001-traceability-matrix/contracts/graph.schema.json` (2.0.0).
+>
+> Las fases de abajo quedan como contexto histórico.
+
 > **2026-12-02:** Spectra se construye con SDD, siguiendo las plantillas de Spec Kit v1.4.6 en `.specify/`, escritas a mano. Los artifacts van en inglés y la constitución está en `.specify/memory/constitution.md`. El trabajo se corta en features verticales en `specs/NNN-*/`, en este orden: 001 trazabilidad explícita de punta a punta (escaneo + visor mínimo), 002 enlaces al código por nombres, 003 sistema en ejecución, 004 enlaces inferidos con IA. Las fases de abajo quedan como contexto.
 
 Cada fase termina en algo que se puede usar o medir. Se marca terminada cuando cumple su criterio con **ambos fixtures**.
