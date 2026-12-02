@@ -11,5 +11,5 @@ description: "Task list for 007 Feature Scorecards"
 - [X] T003 [P] [US2] E2E: relego scorecards, order by issues, open 007 in the dashboard in apps/web/e2e/scorecards.spec.ts
 - [X] T004 [US1] Implement the scorecards view in packages/core/src/view/scorecards.ts
 - [X] T005 [US1] Implement ScorecardsView in apps/web/src/lib/ScorecardsView.svelte
-- [ ] T006 [US2] Add the Scorecards tab and its navigation in apps/web/src/lib/Dashboard.svelte
+- [X] T006 [US2] Add the Scorecards tab and its navigation in apps/web/src/lib/Dashboard.svelte
 - [ ] T007 Document the Scorecards tab in README.md

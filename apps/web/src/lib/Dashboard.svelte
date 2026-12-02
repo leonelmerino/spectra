@@ -5,6 +5,7 @@
     dependencyView,
     detailFor,
     featureOverlap,
+    featureScorecards,
     gapSummary,
     findCodeNode,
     specEvolution,
@@ -25,6 +26,7 @@
   import GapSummary from './GapSummary.svelte';
   import Matrix from './Matrix.svelte';
   import EvolutionView from './EvolutionView.svelte';
+  import ScorecardsView from './ScorecardsView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -57,7 +59,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let expanded = $state<string[]>([]);
 
   const ix = $derived(indexTrace(graph, { feature, provenance }));
@@ -113,10 +115,14 @@
 
   function setFeature(e: Event) {
     const v = (e.currentTarget as HTMLSelectElement).value;
+    openFeature(v === '' ? null : v);
+  }
+
+  function openFeature(id: string | null) {
     selection = null;
     context = null;
     expanded = [];
-    onfeature(v === '' ? null : v);
+    onfeature(id);
   }
 </script>
 
@@ -134,6 +140,7 @@
     <ProvenanceFilter selected={provenance} {counts} onchange={(next) => (provenance = next)} />
     <div class="tabs" role="tablist" aria-label="Views">
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
+      <button type="button" role="tab" aria-selected={tab === 'scorecards'} onclick={() => (tab = 'scorecards')}>Scorecards</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
@@ -210,6 +217,16 @@
         <GapSummary summary={gaps} {titleOf} onselect={select} onview={view} />
       </section>
     </div>
+  {:else if tab === 'scorecards'}
+    <section class="panel" aria-label="Scorecards">
+      <ScorecardsView
+        cards={featureScorecards(ix)}
+        onopen={(id) => {
+          tab = 'dashboard';
+          openFeature(id);
+        }}
+      />
+    </section>
   {:else if tab === 'evolution'}
     <section class="panel" aria-label="Evolution">
       <EvolutionView
