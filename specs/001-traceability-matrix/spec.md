@@ -13,6 +13,7 @@
 ### Session 2026-12-02
 
 - Q: Target for inferred links (SC-003)? → A: At least 70% precision and 70% recall against `product-api/tests/feature_traceability.md`.
+- Q: No threshold reaches 70%/70% (measured 0.63/0.67, research.md R4). What now? → A: Lower SC-003 to what is measured: 60% precision, 65% recall. Name matching is a first approximation; AI-inferred links come later.
 - Q: Supported browsers? → A: Current Safari and Chrome (WebKit and Chromium).
 - Q: Where does the app live? → A: GitHub Pages, served from the Spectra repository.
 - Q: Tasks that name files but carry no story tag (Setup and Foundational phases)? → A: They show as a "Shared tasks" row group. Their files count as linked, not as gaps.
@@ -171,7 +172,7 @@ Spectra summarizes, and highlights in the matrix:
 
 - **SC-001**: Any fixture opens and shows its matrix in at most 10 seconds, whether loaded by URL or by local folder.
 - **SC-002**: Explicit links match the hand-made inventory of each fixture with 100% precision and recall.
-- **SC-003**: On `product-api`, inferred requirement → test-file links reach at least 70% recall and 70% precision against `tests/feature_traceability.md`.
+- **SC-003**: On `product-api`, inferred requirement → test-file links reach at least 60% precision and 65% recall against `tests/feature_traceability.md`.
 - **SC-004**: From the matrix, the developer reaches the code line behind any link in at most two selections.
 - **SC-005**: Every requirement with no link appears in the gap summary. No requirement is shown as linked without evidence.
 
