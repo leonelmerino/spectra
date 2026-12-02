@@ -1,0 +1,14 @@
+{
+  "name": "spectra",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/core", "apps/web"],
+  "scripts": {
+    "test": "npm test -w @spectra/core && npm test -w @spectra/web",
+    "e2e": "npm run e2e -w @spectra/web",
+    "dev": "npm run dev -w @spectra/web",
+    "build": "npm run build -w @spectra/web",
+    "typecheck": "npm run typecheck -w @spectra/core && npm run typecheck -w @spectra/web"
+  },
+  "engines": { "node": ">=24" }
+}
