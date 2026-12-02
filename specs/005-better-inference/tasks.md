@@ -12,11 +12,11 @@ description: "Task list for 005 Better Inferred Links Without AI"
 
 ## Phase 2: User Story 1 - More accurate requirement links (Priority: P1)
 
-- [ ] T002 [P] [US1] Test HTTP calls with methods as route terms in packages/core/test/links/terms.test.ts
-- [ ] T003 [P] [US1] Test test-name words weighing like path words in packages/core/test/links/terms.test.ts
+- [X] T002 [P] [US1] Test HTTP calls with methods as route terms in packages/core/test/links/terms.test.ts
+- [ ] T003 [P] [US1] Measure test-name words on both benchmarks (rejected: FR-004) in packages/core/test/links/benchmark.test.ts
 - [ ] T004 [P] [US1] Test story context (weight, marked terms, unassigned requirements) in packages/core/test/links/infer.test.ts
 - [ ] T005 [US1] Implement HTTP calls with methods in packages/core/src/links/terms.ts
-- [ ] T006 [US1] Implement test-name terms in packages/core/src/links/terms.ts
+- [ ] T006 [US1] Record the rejected test-name signal in specs/005-better-inference/spec.md and specs/005-better-inference/plan.md
 - [ ] T007 [US1] Implement story context in packages/core/src/links/infer.ts
 - [ ] T008 [US1] Show terms shared with the story in the evidence label in packages/core/src/view/evidence.ts, tested in packages/core/test/view/evidence.test.ts
 

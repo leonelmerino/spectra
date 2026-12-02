@@ -51,3 +51,26 @@ describe('term weights', () => {
     expect(t.get('token')).toBe(1);
   });
 });
+
+describe('HTTP calls with methods (005 FR-003)', () => {
+  it('qualifies a path with the method named in the same call', () => {
+    const code = [
+      'res := requestJSON(t, http.MethodPost, server.URL+"/auth/login", body)',
+      'req, _ := http.NewRequest("DELETE", base+"/products/"+id, nil)',
+      'await request(app).post("/api/papers").send(p)',
+      'await fetch(`/api/papers/${id}`, { method: "PUT" })',
+      'axios.get("/api/search?q=x")',
+    ].join('\n');
+    expect(codeRouteTerms(code)).toEqual(
+      expect.arrayContaining([
+        'route:post:/auth/login', 'route:delete:/products', 'route:post:/api/papers', 'route:put:/api/papers/*', 'route:get:/api/search',
+      ]),
+    );
+  });
+
+  it('does not take a method from another line', () => {
+    const code = 'method := http.MethodPost\n\nurl := "/auth/login"';
+    expect(codeRouteTerms(code)).not.toContain('route:post:/auth/login');
+  });
+});
+

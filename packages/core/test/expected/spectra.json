@@ -933,7 +933,7 @@
       },
       "counts": {
         "stories": 2,
-        "scenarios": 4,
+        "scenarios": 3,
         "requirements": 6,
         "criteria": 3,
         "tasks": 10,
@@ -944,12 +944,12 @@
           "id": "US1",
           "priority": "P1",
           "line": 37,
-          "scenarios": 3
+          "scenarios": 2
         },
         {
           "id": "US2",
           "priority": "P2",
-          "line": 53,
+          "line": 52,
           "scenarios": 1
         }
       ],
@@ -973,6 +973,10 @@
         [
           "US1",
           "packages/core/src/view/evidence.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/links/benchmark.test.ts"
         ],
         [
           "US1",
