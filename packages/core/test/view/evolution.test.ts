@@ -59,6 +59,6 @@ describe.each(FIXTURE_NAMES)('SC-001: evolution of %s matches the inventory', (n
 
     const v = specEvolution(await analyze(fixtureSource(name)));
     expect(v.features.map((f) => ({ id: f.id, introduced: f.introduced.map((x) => x.file), modified: f.modified, absent: f.absent }))).toEqual(expected);
-    expect(v.arcs).toEqual([...arcs].map(([k, files]) => ({ from: k.split('>')[0], to: k.split('>')[1], files })).sort((a, b) => (a.from + a.to < b.from + b.to ? -1 : 1)));
+    expect(v.arcs).toEqual([...arcs].map(([k, files]) => ({ from: k.split('>')[0]!, to: k.split('>')[1]!, files })).sort((a, b) => (a.from + a.to < b.from + b.to ? -1 : 1)));
   });
 });
