@@ -2,7 +2,7 @@
 import type { MissingPath } from './links/explicit.ts';
 import type { Feature, Gap, TraceLink, TraceNode } from './model/graph.ts';
 import type { FileEntry } from './sources/source.ts';
-import type { TraceIndex } from './view/trace-index.ts';
+import { indexTrace, type TraceIndex } from './view/trace-index.ts';
 
 const local = (id: string) => id.slice(id.indexOf('/') + 1);
 
@@ -45,7 +45,7 @@ export function computeGaps(features: Feature[], nodes: TraceNode[], links: Trac
 export interface GapSummary {
   /** Requirements of the filtered features that reach no code with the filtered provenances */
   requirements: string[];
-  /** Code files no filtered chain reaches */
+  /** Code files no chain of any feature reaches (with the filtered provenances): gaps are repository-wide */
   files: string[];
   missingFiles: Gap[];
   missingArtifacts: Gap[];
@@ -53,9 +53,10 @@ export interface GapSummary {
 
 export function gapSummary(ix: TraceIndex): GapSummary {
   const features = new Set(ix.features.map((f) => f.id));
+  const all = ix.filter.feature === null ? ix : indexTrace(ix.graph, { feature: null, provenance: ix.filter.provenance });
   return {
     requirements: ix.elements.filter((e) => e.kind === 'requirement' && !(ix.chainsFrom.get(e.id) ?? []).length).map((e) => e.id),
-    files: ix.files.filter((f) => !(ix.chainsTo.get(f.id) ?? []).length).map((f) => f.id),
+    files: all.files.filter((f) => !(all.chainsTo.get(f.id) ?? []).length).map((f) => f.id),
     missingFiles: ix.graph.gaps.filter((g) => g.kind === 'missing-file' && features.has(g.featureId!)),
     missingArtifacts: ix.graph.gaps.filter((g) => g.kind === 'missing-artifact' && features.has(g.featureId!)),
   };

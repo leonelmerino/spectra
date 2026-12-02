@@ -58,5 +58,7 @@ describe('gapSummary', () => {
     expect(s.missingFiles.every((x) => x.featureId === '002')).toBe(true);
     expect(s.missingFiles.map((x) => x.path)).toContain('src/Relego.Core/Models/Highlight.cs');
     expect(s.requirements.every((id) => id.startsWith('002/'))).toBe(true);
+    const unfiltered = gapSummary(indexTrace(g, { feature: null, provenance: ALL }));
+    expect(s.files).toEqual(unfiltered.files);
   });
 });
