@@ -25,3 +25,22 @@ export function isCodeFile(path: string, size: number): boolean {
   const dot = name.lastIndexOf('.');
   return dot > 0 && CODE_EXTENSIONS.has(name.slice(dot + 1));
 }
+
+const TEST_DIRS = new Set(['test', 'tests', '__tests__', 'e2e', 'testing']);
+const TEST_NAME = [
+  /_test\.go$/i, // Go
+  /\.(test|spec|e2e)\.[a-z0-9]+$/i, // JS/TS and others
+  /^test[_-].+\.[a-z0-9]+$/i, // test_x.py, test-x.js
+  /_test\.py$/i,
+  /(Test|Tests|Spec)\.(java|kt|kts|cs|scala|swift)$/, // Java, Kotlin, C#, Scala, Swift
+];
+
+/** Whether a code file is a test, by path conventions (feature 008, Clarifications). */
+export function isTestPath(path: string): boolean {
+  const segments = path.split('/');
+  if (segments[0] === 'specs') return false;
+  const dirs = segments.slice(0, -1);
+  if (dirs.some((d) => TEST_DIRS.has(d.toLowerCase()) || /\.Tests?$/i.test(d))) return true;
+  const name = segments.at(-1)!;
+  return TEST_NAME.some((re) => re.test(name));
+}
