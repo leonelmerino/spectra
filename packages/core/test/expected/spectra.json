@@ -287,6 +287,10 @@
         ],
         [
           "US5",
+          "apps/web/src/lib/Connectors.svelte"
+        ],
+        [
+          "US5",
           "apps/web/src/lib/Connectors.test.ts"
         ],
         [
@@ -419,6 +423,10 @@
         ],
         [
           "US7",
+          "apps/web/src/lib/ConstitutionAxis.svelte"
+        ],
+        [
+          "US7",
           "apps/web/src/lib/ConstitutionAxis.test.ts"
         ],
         [
@@ -519,14 +527,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T087",
-          "apps/web/src/lib/ConstitutionAxis.svelte"
-        ],
-        [
-          "T093",
-          "apps/web/src/lib/Connectors.svelte"
-        ],
         [
           "T071",
           "packages/core/test/perf.test.ts"
