@@ -1191,6 +1191,88 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "008",
+      "dir": "specs/008-requirement-verification",
+      "title": "Requirement Verification",
+      "artifacts": {
+        "spec": "specs/008-requirement-verification/spec.md",
+        "tasks": "specs/008-requirement-verification/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 6,
+        "requirements": 8,
+        "criteria": 3,
+        "tasks": 9,
+        "taggedTasks": 8
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 33,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 52,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-010",
+        "FR-020"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "packages/core/src/code/classify.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/code/classify.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T002",
+          "packages/core/test/view/verification.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/src/lib/VerificationView.test.ts"
+        ],
+        [
+          "T004",
+          "apps/web/e2e/verification.spec.ts"
+        ],
+        [
+          "T006",
+          "packages/core/src/view/verification.ts"
+        ],
+        [
+          "T007",
+          "apps/web/src/lib/VerificationView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -1301,6 +1383,21 @@
     {
       "id": "R4",
       "featureId": "007",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "008",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "008",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "008",
       "met": true
     },
     {
