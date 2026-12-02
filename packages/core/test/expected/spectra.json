@@ -853,23 +853,23 @@
       ],
       "explicitLinks": [
         [
+          "US1",
+          "apps/web/src/lib/EvolutionView.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/view/evolution.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/e2e/evolution.spec.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/Dashboard.svelte"
         ]
       ],
       "missingFiles": [
-        [
-          "T001",
-          "packages/core/test/view/evolution.test.ts"
-        ],
-        [
-          "T002",
-          "apps/web/src/lib/EvolutionView.test.ts"
-        ],
-        [
-          "T003",
-          "apps/web/e2e/evolution.spec.ts"
-        ],
         [
           "T004",
           "packages/core/src/view/evolution.ts"
