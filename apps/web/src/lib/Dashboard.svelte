@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
     codeTree,
+    constitutionView,
     dependencyView,
     detailFor,
     gapSummary,
@@ -8,12 +9,14 @@
     indexTrace,
     related,
     specTree,
-    taskStrip,
+    taskTree,
     toMatrix,
     type Provenance,
     type Selection,
     type TraceGraph,
   } from '@spectra/core';
+  import Connectors, { type Edge } from './Connectors.svelte';
+  import ConstitutionAxis from './ConstitutionAxis.svelte';
   import DependencyGraph from './DependencyGraph.svelte';
   import DetailPanel from './DetailPanel.svelte';
   import GapSummary from './GapSummary.svelte';
@@ -52,8 +55,31 @@
   const ix = $derived(indexTrace(graph, { feature, provenance }));
   const tree = $derived(codeTree(ix));
   const spec = $derived(specTree(ix));
-  const strip = $derived(taskStrip(ix));
+  const tasks = $derived(taskTree(ix));
+  const cview = $derived(constitutionView(ix));
   const rel = $derived(selection ? related(ix, selection) : null);
+  /** What the specification axes highlight: the spec element or task behind a selected file, else the selection. */
+  const relSpec = $derived(context ? related(ix, context) : rel);
+  let traceEl = $state<HTMLElement>();
+
+  /** Parallel-coordinates edges: principle → feature (by declared status) and story → task. */
+  const edges = $derived.by(() => {
+    const mark = (on: boolean) => (relSpec ? (on ? ' hl' : ' dim') : '');
+    const out: Edge[] = cview.edges.map((e) => ({
+      from: e.principle,
+      to: e.feature,
+      cls: e.status + mark(Boolean(relSpec?.principles?.has(e.principle) && relSpec.features.has(e.feature))),
+    }));
+    for (const f of tasks) {
+      for (const g of f.groups) {
+        if (!g.storyId) continue;
+        for (const t of g.tasks) {
+          out.push({ from: g.storyId, to: t.id, cls: 'story' + mark(Boolean(relSpec?.tasks.has(t.id) && relSpec.elements.has(g.storyId))) });
+        }
+      }
+    }
+    return out;
+  });
   const deps = $derived(dependencyView(graph, focus));
   const counts = $derived(linkCounts(graph, feature));
   const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
@@ -106,10 +132,21 @@
 
   {#if tab === 'dashboard'}
     <div class="grid">
-      <section class="panel spec" aria-label="Specification">
-        <h3>Specification</h3>
-        <SpecPanel items={spec} related={context ? related(ix, context) : rel} selected={context?.id ?? selectedId} expandAll={feature !== null} onselect={select} />
-      </section>
+      <div class="trace" bind:this={traceEl}>
+        <Connectors container={traceEl} {edges} />
+        <section class="axis constitution" aria-label="Constitution">
+          <h3>Constitution</h3>
+          <ConstitutionAxis view={cview} related={relSpec} selected={selectedId} onselect={select} />
+        </section>
+        <section class="axis spec" aria-label="Specification">
+          <h3>Specification</h3>
+          <SpecPanel items={spec} related={relSpec} selected={context?.id ?? selectedId} expandAll={feature !== null} onselect={select} />
+        </section>
+        <section class="axis tasks" aria-label="Tasks">
+          <h3>Tasks</h3>
+          <TaskStrip tree={tasks} related={rel} selected={selectedId} onselect={select} />
+        </section>
+      </div>
 
       <section class="panel code" aria-label="Code">
         <h3>Code <span class="hint">area = lines of code · color = link</span></h3>
@@ -139,11 +176,6 @@
           }}
           onselect={selectFromCode}
         />
-      </section>
-
-      <section class="panel tasks" aria-label="Tasks">
-        <h3>Tasks</h3>
-        <TaskStrip groups={strip} related={rel} selected={selectedId} onselect={select} />
       </section>
 
       <section class="panel detail" aria-label="Selection">
@@ -227,18 +259,18 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: minmax(16rem, 24rem) minmax(11rem, 15rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 50rem) minmax(0, 1fr);
     grid-template-areas:
-      'spec tasks code'
-      'spec tasks deps'
-      'detail detail gaps';
+      'trace code'
+      'trace deps'
+      'detail gaps';
     gap: 0.75rem;
     align-items: start;
   }
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'spec' 'tasks' 'code' 'deps' 'detail' 'gaps';
+      grid-template-areas: 'trace' 'code' 'deps' 'detail' 'gaps';
     }
   }
   .panel {
@@ -248,10 +280,23 @@
     background: var(--surface);
     padding: 0.6rem 0.75rem;
   }
-  .spec {
-    grid-area: spec;
-    max-height: 940px;
+  .trace {
+    grid-area: trace;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr) minmax(11rem, 14rem);
+    column-gap: 2.5rem;
+    align-items: start;
+    max-height: 980px;
     overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 0.6rem 0.75rem;
+  }
+  .axis {
+    min-width: 0;
+    position: relative;
   }
   .code {
     grid-area: code;
@@ -262,12 +307,6 @@
   .detail {
     grid-area: detail;
     font-size: 0.85rem;
-  }
-  .tasks {
-    grid-area: tasks;
-    align-self: stretch;
-    max-height: 940px;
-    overflow: auto;
   }
   .gaps {
     grid-area: gaps;
