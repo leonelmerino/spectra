@@ -788,6 +788,10 @@
         ],
         [
           "US1",
+          "packages/core/src/view/overlap.ts"
+        ],
+        [
+          "US1",
           "packages/core/test/view/overlap.test.ts"
         ],
         [
@@ -800,10 +804,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T004",
-          "packages/core/src/view/overlap.ts"
-        ],
         [
           "T005",
           "apps/web/src/lib/OverlapView.svelte"

@@ -22,3 +22,4 @@ export { costOf, DEFAULT_MODEL, estimateRequest, MODELS, priceOf, type Estimate,
 export { hashInput } from './ai/hash.ts';
 export type { AiErrorKind, AiOutput, AiResult, AiResultStatus } from './ai/result.ts';
 export { nameScores, type NameScore } from './links/infer.ts';
+export { featureOverlap, type FeatureOverlap } from './view/overlap.ts';
