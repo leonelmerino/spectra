@@ -222,7 +222,7 @@ description: "Task list for 001 Traceability Matrix"
 - [X] T079 [P] [US7] Test Constitution Check parsing, name matching, statuses and stale rows in packages/core/test/speckit/constitution-check.test.ts
 - [X] T080 [P] [US7] Write compliance inventories with an independent script and test them (SC-009, R6) in scripts/constitution_inventory.py, packages/core/test/expected/constitution.json and packages/core/test/speckit/constitution-inventory.test.ts
 - [X] T081 [P] [US7] Test the constitution view and selection (weights, edges, gaps) in packages/core/test/view/constitution.test.ts
-- [ ] T082 [P] [US7] Component test for ConstitutionAxis in apps/web/src/lib/ConstitutionAxis.test.ts
+- [X] T082 [P] [US7] Component test for ConstitutionAxis in apps/web/src/lib/ConstitutionAxis.test.ts
 - [ ] T083 [P] [US7] E2E: relego constitution axis, principle selection and stale references in apps/web/e2e/constitution.spec.ts
 
 ### Implementation for User Story 7
