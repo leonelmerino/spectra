@@ -3,8 +3,10 @@ import { dependencyLinks } from './deps/index.ts';
 import { computeGaps } from './gaps.ts';
 import { explicitLinks } from './links/explicit.ts';
 import { inferLinks } from './links/infer.ts';
-import { SCHEMA_VERSION, type TraceGraph, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
+import { SCHEMA_VERSION, type Gap, type TraceGraph, type TraceLink, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
 import { isIgnoredPath, type FileEntry, type RepoSource } from './sources/source.ts';
+import { parseConstitutionCheck } from './speckit/constitution-check.ts';
+import { CONSTITUTION_PATH, parseConstitution } from './speckit/constitution.ts';
 import { discoverFeatures } from './speckit/discover.ts';
 import { evaluateChecks } from './speckit/requirements.ts';
 import { parseSpec } from './speckit/spec-parser.ts';
@@ -69,6 +71,33 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     }
   });
 
+  // Constitution and each plan's Constitution Check (US7).
+  const paths = new Set(files.map((f) => f.path));
+  const principles = paths.has(CONSTITUTION_PATH) ? parseConstitution(CONSTITUTION_PATH, await source.read(CONSTITUTION_PATH)) : { nodes: [], unparsed: [] };
+  nodes.push(...principles.nodes);
+  unparsed.push(...principles.unparsed);
+  const complies: TraceLink[] = [];
+  const constitutionGaps: Gap[] = [];
+  const plans = await mapLimit(features, READ_CONCURRENCY, async (f) => (paths.has(`${f.dir}/plan.md`) ? source.read(`${f.dir}/plan.md`) : null));
+  let checked = 0;
+  features.forEach((f, i) => {
+    const plan = plans[i];
+    const result = plan === null ? null : parseConstitutionCheck(`${f.dir}/plan.md`, plan!, f.id, principles.nodes);
+    if (!result) {
+      constitutionGaps.push({ kind: 'feature-without-check', featureId: f.id, message: plan === null ? `${f.dir} has no plan.md` : `${f.dir}/plan.md has no Constitution Check` });
+      return;
+    }
+    checked += 1;
+    complies.push(...result.links);
+    for (const st of result.stale) {
+      constitutionGaps.push({ kind: 'stale-principle', featureId: f.id, loc: st.loc, message: `${st.text} is not in the constitution (it may have been amended)` });
+    }
+  });
+  const cited = new Set(complies.map((l) => l.to));
+  for (const p of principles.nodes) {
+    if (!cited.has(p.id)) constitutionGaps.push({ kind: 'unused-principle', nodeId: p.id, ...(p.loc ? { loc: p.loc } : {}), message: `${p.label} is cited by no feature` });
+  }
+
   const codeFiles = files.filter((f) => isCodeFile(f.path, f.size));
   for (const f of codeFiles) {
     const slash = f.path.lastIndexOf('/');
@@ -101,10 +130,10 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     },
     features,
     nodes,
-    links: [...explicit.links, ...inferred.links, ...dependencies],
-    gaps: computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files),
+    links: [...explicit.links, ...inferred.links, ...dependencies, ...complies],
+    gaps: [...computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files), ...constitutionGaps],
     unparsed,
-    checks: evaluateChecks(features, nodes, codeFiles.length),
+    checks: evaluateChecks(features, nodes, codeFiles.length, { principles: principles.nodes.length, checks: checked }),
     warnings,
   };
 }

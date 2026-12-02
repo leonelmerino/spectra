@@ -228,7 +228,7 @@ description: "Task list for 001 Traceability Matrix"
 ### Implementation for User Story 7
 
 - [X] T084 [US7] Implement constitution parsing and the R6 check in packages/core/src/speckit/constitution.ts and packages/core/src/speckit/requirements.ts
-- [ ] T085 [US7] Implement Constitution Check parsing and complies links in packages/core/src/speckit/constitution-check.ts and packages/core/src/analyze.ts
+- [X] T085 [US7] Implement Constitution Check parsing and complies links in packages/core/src/speckit/constitution-check.ts and packages/core/src/analyze.ts
 - [ ] T086 [US7] Implement the constitution view and its selection in packages/core/src/view/constitution.ts and packages/core/src/view/selection.ts
 - [ ] T087 [US7] Implement ConstitutionAxis with edges into the specification panel in apps/web/src/lib/ConstitutionAxis.svelte and apps/web/src/lib/Dashboard.svelte
 
