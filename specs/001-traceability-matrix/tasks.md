@@ -234,7 +234,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Task list revision (User Story 5, scenarios 8 and 9; built with User Story 7)
 
-- [ ] T088 [P] [US5] Test the task tree (feature → story → tasks, Shared group, missing paths) in packages/core/test/view/task-tree.test.ts
+- [X] T088 [P] [US5] Test the task tree (feature → story → tasks, Shared group, missing paths) in packages/core/test/view/task-tree.test.ts
 - [ ] T089 [P] [US5] Component tests for readable task rows, the task card and story → task edges in apps/web/src/lib/TaskStrip.test.ts and apps/web/src/lib/Connectors.test.ts
 - [ ] T090 [P] [US5] E2E: select a task, see its card and its files highlighted, and the edge from its story, in apps/web/e2e/tasks.spec.ts
 - [ ] T091 [US5] Implement the task tree in packages/core/src/view/tasks.ts
