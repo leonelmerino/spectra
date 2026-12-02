@@ -167,7 +167,7 @@ description: "Task list for 001 Traceability Matrix"
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T061 [P] [US3] Test evidence lookup (elements, tasks, links, dependencies; lines and highlight ranges) in packages/core/test/view/evidence.test.ts
+- [X] T061 [P] [US3] Test evidence lookup (elements, tasks, links, dependencies; lines and highlight ranges) in packages/core/test/view/evidence.test.ts
 - [ ] T062 [P] [US3] Component tests for DetailPanel and SourceView in apps/web/src/lib/DetailPanel.test.ts
 - [ ] T063 [P] [US3] E2E: reach the code line behind a link in at most two selections in apps/web/e2e/inspect.spec.ts
 

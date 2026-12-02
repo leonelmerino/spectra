@@ -221,12 +221,40 @@
           "packages/core/test/view/matrix.test.ts"
         ],
         [
+          "US3",
+          "apps/web/e2e/inspect.spec.ts"
+        ],
+        [
+          "US3",
+          "apps/web/src/lib/DetailPanel.test.ts"
+        ],
+        [
+          "US3",
+          "packages/core/test/view/evidence.test.ts"
+        ],
+        [
+          "US4",
+          "apps/web/e2e/gaps.spec.ts"
+        ],
+        [
+          "US4",
+          "apps/web/src/lib/GapSummary.test.ts"
+        ],
+        [
           "US4",
           "apps/web/src/lib/SpecPanel.svelte"
         ],
         [
+          "US4",
+          "packages/core/test/gaps.test.ts"
+        ],
+        [
           "US5",
           "apps/web/e2e/dashboard.spec.ts"
+        ],
+        [
+          "US5",
+          "apps/web/e2e/hierarchy.spec.ts"
         ],
         [
           "US5",
@@ -415,6 +443,80 @@
         [
           "shared",
           "packages/core/vitest.config.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T064",
+          "packages/core/src/view/evidence.ts"
+        ],
+        [
+          "T065",
+          "apps/web/src/lib/DetailPanel.svelte"
+        ],
+        [
+          "T065",
+          "apps/web/src/lib/SourceView.svelte"
+        ],
+        [
+          "T069",
+          "packages/core/src/gaps.ts"
+        ],
+        [
+          "T070",
+          "apps/web/src/lib/GapSummary.svelte"
+        ],
+        [
+          "T078",
+          "packages/core/test/speckit/constitution.test.ts"
+        ],
+        [
+          "T079",
+          "packages/core/test/speckit/constitution-check.test.ts"
+        ],
+        [
+          "T080",
+          "scripts/constitution_inventory.py"
+        ],
+        [
+          "T080",
+          "packages/core/test/expected/constitution.json"
+        ],
+        [
+          "T080",
+          "packages/core/test/speckit/constitution-inventory.test.ts"
+        ],
+        [
+          "T081",
+          "packages/core/test/view/constitution.test.ts"
+        ],
+        [
+          "T082",
+          "apps/web/src/lib/ConstitutionAxis.test.ts"
+        ],
+        [
+          "T083",
+          "apps/web/e2e/constitution.spec.ts"
+        ],
+        [
+          "T084",
+          "packages/core/src/speckit/constitution.ts"
+        ],
+        [
+          "T085",
+          "packages/core/src/speckit/constitution-check.ts"
+        ],
+        [
+          "T086",
+          "packages/core/src/view/constitution.ts"
+        ],
+        [
+          "T087",
+          "apps/web/src/lib/ConstitutionAxis.svelte"
+        ],
+        [
+          "T071",
+          "packages/core/test/perf.test.ts"
         ]
       ],
       "criterionIds": [
