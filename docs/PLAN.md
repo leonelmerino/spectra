@@ -1,0 +1,79 @@
+# Plan
+
+Cada fase termina en algo que se puede usar o medir. Se marca terminada cuando cumple su criterio con **ambos fixtures**.
+
+## Arquitectura
+
+```
+packages/core   modelo, parsers y analizadores → graph.json (TypeScript puro, sin DOM)
+packages/cli    `spectra scan <repo> -o graph.json`, `spectra serve`
+apps/web        visor (Vite + React), consume graph.json o la API local
+```
+
+- Monorepo con npm workspaces, TypeScript y Node 26.
+- La frontera entre capas es `graph.json`, con esquema versionado. Cualquier otro cliente (XR, extensión de IDE) consume lo mismo.
+- El repositorio analizado se lee y no se modifica. Lo que Spectra agrega, como enlaces aceptados o rechazados, vive en el workspace de Spectra.
+
+## Fixtures
+
+`fixtures/fetch.sh` clona los ejemplos en commits fijos (`fixtures/repos/`, ignorado por git). No los copiamos al repo porque no tienen licencia.
+
+| Fixture | Por qué sirve |
+|---|---|
+| `emi-dm/SpecKit-Example` | Trae todos los artifacts de Spec Kit (constitución, research, data model, OpenAPI, checklists) y un backend Node con frontend. Su historial sigue el flujo. |
+| `mfsimonbrz/spec-kit-example` | Tres features sucesivas, API en Go, tests de integración y un `feature_traceability.md` escrito a mano que nos sirve como referencia para comparar. |
+
+## Fases
+
+### Hallazgos de F0 (2026-12-02)
+- **El grado de explicitud varía mucho entre fixtures.** En `paper-repo` las tareas traen etiqueta de historia (`[US1]` ×12, `[US2]` ×19, `[US3]` ×8 en 87 tareas) y casi todas incluyen la ruta del archivo. En `product-api` las 133 tareas son texto plano (`T025 Implement POST /categories`), solo 2 traen etiqueta y no nombran archivos.
+- **El historial git no sirve como fuente principal.** `product-api` tiene 1 solo commit, y en `paper-repo` solo 1 de 9 commits menciona tareas. Las fuentes fuertes son el texto de las tareas, los contratos y el análisis de código. Git queda como señal adicional.
+- **Hay que inferir desde el inicio.** En `product-api` el camino tarea → código pasa por nombres: endpoint, entidad y operación (`POST /categories` → handler → repositorio). La heurística por nombres entra en F2 y la IA en F5.
+- **`product-api/tests/feature_traceability.md` sirve como respuesta esperada.** Es un mapa FR → test escrito a mano para 26 requisitos.
+
+### F0 · Fundación ← actual
+- [x] Repo, visión, plan y metamodelo en borrador.
+- [x] Script de fixtures con commits fijos.
+- [ ] Inventario a mano de los enlaces explícitos en ambos fixtures (`docs/INVENTARIO.md`). Es la respuesta esperada con la que se miden las fases 1 y 2.
+
+### F1 · Modelo y parser de la especificación
+- `core`: tipos del grafo y esquema JSON versionado.
+- Parsers de Spec Kit: constitución, spec, plan, research, data model, OpenAPI, tasks y checklists (con mdast/remark y yaml).
+- CLI `spectra scan` que escribe `graph.json`.
+- **Criterio:** los conteos de nodos y enlaces explícitos coinciden con el inventario.
+
+### F2 · Enlaces especificación → código
+- Rutas mencionadas en las tareas (`touches`).
+- Historial git: commits que mencionan tareas y los archivos que cambiaron (`realizes`, `changes`).
+- Rutas HTTP en el código (Express, Go net/http o chi) contra los endpoints de OpenAPI (`specifies`).
+- Tests como nodos, con un primer enlace por nombre a escenarios y requisitos.
+- **Criterio:** se puede responder "qué archivos implementan US1" y "qué archivos no trazan a nada" para cada fixture.
+
+### F3 · Visor web v1
+- Vista por capas: constitución → historias y requisitos → tareas → código → sistema.
+- Matriz de trazabilidad (especificación × archivos).
+- Panel de detalle con el markdown de origen y el código, ubicados en la línea exacta.
+- Vista de brechas: requisitos sin código, código sin especificación, tareas marcadas sin cambios.
+- La procedencia se distingue visualmente (explícita, derivada o inferida).
+- Librería de grafos a decidir al empezar (Cytoscape.js + ELK o React Flow + elkjs).
+
+### F4 · Enlace con el sistema compilado
+- Compilar y levantar el fixture con una receta por fixture: comando de build, arranque y puerto.
+- Sondear los endpoints de OpenAPI contra el sistema en ejecución (`observes`).
+- Correr los tests con cobertura (c8 en Node, `-coverprofile` en Go) para enlazar cada test con el código que ejercita (`covers`).
+- **Criterio:** cada historia muestra su estado: especificada, implementada, testeada y observada.
+
+### F5 · Enlaces inferidos con IA
+- Claude propone `refines`, `verifies`, `models` y `constrains`, con evidencia y confianza.
+- En el visor, el usuario acepta o rechaza cada propuesta y la decisión se guarda.
+- Medir la precisión contra el inventario y contra `feature_traceability.md`.
+
+### F6 · Después
+- Ver la construcción en vivo con los hooks del agente, como en Agent Atlas.
+- Capturar y editar la especificación.
+- Otros modos: XR (Vision Pro) e IDE.
+
+## Decisiones abiertas
+- Nombre definitivo.
+- Librería de visualización (F3).
+- Análisis de código: regex por lenguaje al inicio o tree-sitter desde F2.

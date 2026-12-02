@@ -1,0 +1,4 @@
+node_modules/
+dist/
+fixtures/repos/
+.DS_Store

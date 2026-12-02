@@ -1,0 +1,48 @@
+# Metamodelo (borrador)
+
+Se valida en la fase 1 contra los fixtures. Los identificadores siguen las convenciones de Spec Kit cuando existen.
+
+## Nodos
+
+| Capa | Tipo | Fuente en Spec Kit | Id ejemplo |
+|---|---|---|---|
+| Especificación | `principle` | `.specify/memory/constitution.md` (`### I. …`) | `P-I` |
+| | `feature` | `specs/NNN-nombre/` | `F-001` |
+| | `story` | `spec.md` (`### User Story 1 - … (Priority: P1)`) | `F-001/US1` |
+| | `scenario` | `spec.md`, escenarios Given/When/Then numerados | `F-001/US1/AS1` |
+| | `requirement` | `spec.md` (`**FR-001**`) | `F-001/FR-001` |
+| | `criterion` | `spec.md` (`**SC-001**`) | `F-001/SC-001` |
+| | `entity` | `spec.md` *Key Entities*, `data-model.md` | `F-001/E/Paper` |
+| | `endpoint` | `contracts/*.yaml` (OpenAPI) | `F-001/GET /papers` |
+| | `decision` | `research.md` (`Decision:`) | `F-001/D1` |
+| | `task` | `tasks.md` (`- [X] T018 [P] [US1] …`) | `F-001/T018` |
+| | `check` | `checklists/*.md` (`CHK001`) | `F-001/CHK001` |
+| Código | `file` | árbol del repo | `backend/src/services/storage.js` |
+| | `symbol` | función, clase o handler (fase 2+) | `storage.js#search` |
+| | `route` | registro de rutas (Express, Go, …) | `route:GET /api/papers` |
+| | `test` | archivos y casos de test | `tests/…#caso` |
+| | `commit` | historial git | `2d98074` |
+| Sistema | `probe` | respuesta de un endpoint en ejecución | `probe:GET /api/papers` |
+| | `testrun` | resultado de una ejecución de tests | `run:…#caso` |
+
+## Enlaces
+
+| Relación | De → a | Procedencia típica |
+|---|---|---|
+| `contains` | feature → story/requirement/task/… | explícita (estructura) |
+| `details` | story → scenario | explícita |
+| `implements` | task → story | explícita (`[US1]`) |
+| `touches` | task → file | explícita (ruta en el texto de la tarea) |
+| `depends_on` | task → task / fase → fase | explícita (fases, `[P]`) |
+| `realizes` | commit → task | derivada (`T0xx` en el mensaje) |
+| `changes` | commit → file | derivada (diff) |
+| `specifies` | endpoint → route | derivada (método y ruta coinciden) |
+| `defines` | route → symbol/file | derivada (análisis de código) |
+| `models` | entity → symbol/file | inferida (nombres) |
+| `refines` | requirement → story | inferida (Spec Kit no lo escribe) |
+| `verifies` | test → scenario/requirement | inferida o anotada |
+| `covers` | testrun → symbol/file | derivada (cobertura en ejecución) |
+| `observes` | probe → endpoint | derivada |
+| `constrains` | principle → * | inferida |
+
+Cada enlace guarda `{kind, from, to, provenance: explicit|derived|inferred, evidence: [{file, line, text}], confidence}`.
