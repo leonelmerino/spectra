@@ -12,4 +12,4 @@ description: "Task list for 013 Task Progress"
 - [X] T004 [US1] Implement the progress view in packages/core/src/view/progress.ts
 - [X] T005 [US1] Implement ProgressView in apps/web/src/lib/ProgressView.svelte
 - [X] T006 [US2] Add the Progress tab and its navigation in apps/web/src/lib/Dashboard.svelte
-- [ ] T007 Measure SC-002 and document the Progress tab in README.md
+- [X] T007 Measure SC-002 and document the Progress tab in README.md

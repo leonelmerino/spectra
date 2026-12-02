@@ -45,3 +45,9 @@ apps/web/src/lib/ProgressView.svelte (+ .test.ts)
 apps/web/src/lib/Dashboard.svelte      # Progress tab
 apps/web/e2e/progress.spec.ts
 ```
+
+## Measurements (T007, 2026-12-02)
+
+- **SC-001:** on every fixture, each phase's total and done counts equal an independent count of the checkboxes under its heading (core test).
+- **SC-002:** the Progress tab renders relego in 15 ms in Chromium. The target is ≤ 100 ms.
+- **Finding:** in relego, 005, 006 and 009 stopped in their last phase (*Polish*); 012 has none of its 69 tasks checked.
