@@ -1,6 +1,6 @@
 import type { Check, Feature, TraceNode } from '../model/graph.ts';
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Repository Requirements R1–R5 (spec.md, FR-017). */
 export function evaluateChecks(features: Feature[], nodes: TraceNode[], codeFiles: number): Check[] {
@@ -30,7 +30,7 @@ export function evaluateChecks(features: Feature[], nodes: TraceNode[], codeFile
       detail: !f.artifacts.spec
         ? 'No spec.md'
         : stories
-          ? plural(stories, 'user story')
+          ? plural(stories, 'user story', 'user stories')
           : 'spec.md has no "### User Story N - Title (P1)" headings',
     });
 
@@ -40,7 +40,7 @@ export function evaluateChecks(features: Feature[], nodes: TraceNode[], codeFile
       featureId: f.id,
       met: missing.length === 0,
       detail:
-        `${plural(reqs, 'requirement')}, ${plural(crits, 'success criterion')}, ${plural(scen, 'scenario')}` +
+        `${plural(reqs, 'requirement')}, ${plural(crits, 'success criterion', 'success criteria')}, ${plural(scen, 'scenario')}` +
         (missing.length ? `. Missing: ${missing.join(', ')}` : ''),
     });
 

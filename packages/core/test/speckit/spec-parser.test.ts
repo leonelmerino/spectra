@@ -72,7 +72,10 @@ describe.each(FIXTURE_NAMES)('fixture %s matches its inventory', (name) => {
   it('evaluates the Repository Requirements the same way', () => {
     const got = graph.checks.map(({ id, featureId, met }) => ({ id, ...(featureId ? { featureId } : {}), met }));
     expect(got).toEqual(expected.checks);
-    for (const c of graph.checks) expect(c.detail.length).toBeGreaterThan(0);
+    for (const c of graph.checks) {
+      expect(c.detail.length).toBeGreaterThan(0);
+      expect(c.detail).not.toMatch(/storys|criterions/);
+    }
   });
 });
 
