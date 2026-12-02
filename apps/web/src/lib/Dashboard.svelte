@@ -6,6 +6,8 @@
     detailFor,
     featureOverlap,
     featureScorecards,
+    confidenceView,
+    THETA,
     fileImpact,
     verificationView,
     gapSummary,
@@ -31,6 +33,7 @@
   import ScorecardsView from './ScorecardsView.svelte';
   import VerificationView from './VerificationView.svelte';
   import ImpactView from './ImpactView.svelte';
+  import ConfidenceView from './ConfidenceView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -63,13 +66,16 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  /** Minimum confidence for inferred links, applied to every view (feature 010); THETA = no extra minimum */
+  let threshold = $state(THETA);
+  const minConfidence = $derived(Math.round(threshold * 100) > Math.round(THETA * 100) ? threshold : undefined);
   /** The file the Impact tab is centered on (feature 009) */
   let impactFile = $state<string | null>(null);
   const showImpact = (fileId: string) => ((impactFile = fileId), (tab = 'impact'));
   let expanded = $state<string[]>([]);
 
-  const ix = $derived(indexTrace(graph, { feature, provenance }));
+  const ix = $derived(indexTrace(graph, { feature, provenance, minConfidence }));
   const tree = $derived(codeTree(ix));
   const spec = $derived(specTree(ix));
   const tasks = $derived(taskTree(ix));
@@ -100,7 +106,7 @@
   const deps = $derived(dependencyView(graph, focus));
   const counts = $derived(linkCounts(graph, feature));
   const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
-  const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
+  const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance, minConfidence }) : null);
 
   const selectedId = $derived(selection?.id ?? null);
   const detail = $derived(selection ? detailFor(ix, selection, context) : null);
@@ -145,11 +151,18 @@
       </select>
     </span>
     <ProvenanceFilter selected={provenance} {counts} onchange={(next) => (provenance = next)} />
+    {#if minConfidence !== undefined}
+      <span class="min-conf">
+        Inferred ≥ {minConfidence.toFixed(2)}
+        <button type="button" aria-label="Reset minimum confidence" title="Reset minimum confidence" onclick={() => (threshold = THETA)}>×</button>
+      </span>
+    {/if}
     <div class="tabs" role="tablist" aria-label="Views">
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
       <button type="button" role="tab" aria-selected={tab === 'scorecards'} onclick={() => (tab = 'scorecards')}>Scorecards</button>
       <button type="button" role="tab" aria-selected={tab === 'verification'} onclick={() => (tab = 'verification')}>Verification</button>
       <button type="button" role="tab" aria-selected={tab === 'impact'} onclick={() => (tab = 'impact')}>Impact</button>
+      <button type="button" role="tab" aria-selected={tab === 'confidence'} onclick={() => (tab = 'confidence')}>Confidence</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
@@ -264,6 +277,22 @@
         onview={view}
       />
     </section>
+  {:else if tab === 'confidence'}
+    <section class="panel" aria-label="Confidence">
+      <ConfidenceView
+        view={confidenceView(graph, { feature, provenance }, threshold)}
+        min={THETA}
+        onthreshold={(t) => (threshold = t)}
+        onselect={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'element', id });
+        }}
+        onselectfile={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'file', id });
+        }}
+      />
+    </section>
   {:else if tab === 'evolution'}
     <section class="panel" aria-label="Evolution">
       <EvolutionView
@@ -376,6 +405,24 @@
     border-radius: 10px;
     background: var(--surface);
     padding: 0.6rem 0.75rem;
+  }
+  .min-conf {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-size: 0.78rem;
+    padding: 0.05rem 0.2rem 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--inferred-soft);
+    color: var(--warn);
+  }
+  .min-conf button {
+    background: none;
+    border: none;
+    padding: 0 0.3rem;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
   }
   .trace {
     grid-area: trace;

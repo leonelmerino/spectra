@@ -13,5 +13,5 @@ description: "Task list for 010 Confidence Explorer"
 - [X] T005 [US2] Implement the minimum confidence in packages/core/src/view/trace-index.ts and packages/core/src/view/matrix.ts
 - [X] T006 [US1] Implement the confidence view in packages/core/src/view/confidence.ts
 - [X] T007 [US1] Implement ConfidenceView in apps/web/src/lib/ConfidenceView.svelte
-- [ ] T008 [US2] Add the threshold state, the toolbar indicator and the Confidence tab in apps/web/src/lib/Dashboard.svelte
+- [X] T008 [US2] Add the threshold state, the toolbar indicator and the Confidence tab in apps/web/src/lib/Dashboard.svelte
 - [ ] T009 Measure SC-003 and document the Confidence tab in README.md
