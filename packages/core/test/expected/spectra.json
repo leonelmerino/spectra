@@ -646,6 +646,10 @@
         ],
         [
           "US2",
+          "apps/web/e2e/ai-inspect.spec.ts"
+        ],
+        [
+          "US2",
           "apps/web/src/lib/DetailPanel.svelte"
         ],
         [
@@ -658,11 +662,23 @@
         ],
         [
           "US2",
+          "packages/core/src/ai/apply.ts"
+        ],
+        [
+          "US2",
           "packages/core/src/view/evidence.ts"
         ],
         [
           "US2",
           "packages/core/src/view/trace-index.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/ai/apply.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/view/ai-filter.test.ts"
         ],
         [
           "US3",
@@ -699,24 +715,8 @@
       ],
       "missingFiles": [
         [
-          "T016",
-          "packages/core/test/ai/apply.test.ts"
-        ],
-        [
-          "T017",
-          "packages/core/test/view/ai-filter.test.ts"
-        ],
-        [
           "T018",
           "packages/core/test/ai/eval.test.ts"
-        ],
-        [
-          "T020",
-          "apps/web/e2e/ai-inspect.spec.ts"
-        ],
-        [
-          "T021",
-          "packages/core/src/ai/apply.ts"
         ],
         [
           "T024",

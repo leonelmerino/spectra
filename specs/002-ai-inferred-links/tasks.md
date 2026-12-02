@@ -55,7 +55,7 @@ description: "Task list for 002 AI-Inferred Links"
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T016 [P] [US2] Test applying results (AI links, discarded name links, invalid ids, missing lines) in packages/core/test/ai/apply.test.ts
+- [X] T016 [P] [US2] Test applying results (AI links, discarded name links, invalid ids, missing lines) in packages/core/test/ai/apply.test.ts
 - [ ] T017 [P] [US2] Test that views ignore discarded links and that the provenance filter splits names and AI in packages/core/test/view/ai-filter.test.ts
 - [ ] T018 [P] [US2] Test SC-001 and SC-002 on the recorded product-api run in packages/core/test/ai/eval.test.ts
 - [ ] T019 [P] [US2] Component tests for AI rationale and discarded links in the detail panel in apps/web/src/lib/DetailPanel.test.ts
