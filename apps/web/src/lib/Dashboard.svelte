@@ -1,5 +1,6 @@
 <script lang="ts">
   import {
+    applyAiResults,
     codeTree,
     constitutionView,
     dependencyView,
@@ -15,7 +16,7 @@
     toMatrix,
     type AiRequest,
     type AiResult,
-    type Provenance,
+    type LinkClass,
     type Selection,
     type TraceGraph,
   } from '@spectra/core';
@@ -58,7 +59,9 @@
   let aiRequests = $state<AiRequest[]>([]);
   let aiResults = $state<Map<string, AiResult>>(new Map());
 
-  let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
+  let provenance = $state<Set<LinkClass>>(new Set(['explicit', 'derived', 'inferred', 'ai']));
+  /** The graph the views show: AI results applied (AI links added, unconfirmed name links discarded). */
+  const traced = $derived(aiRequests.length ? applyAiResults(graph, aiRequests, aiResults).graph : graph);
   /** Follows single-folder levels down (a folder with one subfolder and no files), so no click is spent on them. */
   function descend(path: string): string {
     let node = findCodeNode(codeTree(indexTrace(graph, { feature: null, provenance: new Set() })), path);
@@ -73,7 +76,7 @@
   let tab = $state<'dashboard' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let expanded = $state<string[]>([]);
 
-  const ix = $derived(indexTrace(graph, { feature, provenance }));
+  const ix = $derived(indexTrace(traced, { feature, provenance }));
   const tree = $derived(codeTree(ix));
   const spec = $derived(specTree(ix));
   const tasks = $derived(taskTree(ix));
@@ -102,9 +105,9 @@
     return out;
   });
   const deps = $derived(dependencyView(graph, focus));
-  const counts = $derived(linkCounts(graph, feature));
+  const counts = $derived(linkCounts(traced, feature));
   const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
-  const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
+  const matrix = $derived(matrixFeature ? toMatrix(traced, matrixFeature, { expanded: new Set(expanded), provenance }) : null);
 
   const selectedId = $derived(selection?.id ?? null);
   const detail = $derived(selection ? detailFor(ix, selection, context) : null);
