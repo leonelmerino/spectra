@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Complete (2026-12-02)
 
 **Input**: User description: "Improve inference without AI (feature 002 was withdrawn). Everything runs in the browser. Use what the repository already tells us: the story a requirement belongs to, the HTTP calls in tests, the names of tests."
 
@@ -85,8 +85,8 @@ In repositories whose tasks name no files, a story still reaches most of the cod
 
 ### Measurable Outcomes
 
-- **SC-001**: Benchmark A reaches at least 0.75 precision and 0.75 recall. The baseline is 0.63 and 0.67. **Not met: measured 0.64 precision and 0.78 recall (2026-12-02). Pending the owner's decision.**
-- **SC-002**: On benchmark B, recall rises by at least 10 points on both paper-repo and relego, and precision drops by at most 5 points. The baselines are 0.86 / 0.40 on paper-repo and 0.50 / 0.19 on relego. **Not met: no threshold or signal tried moves both repositories; the baseline is kept (2026-12-02). Pending the owner's decision.**
+- **SC-001**: Benchmark A reaches at least 0.64 precision and 0.78 recall. The baseline is 0.63 and 0.67. *Lowered to the measured values by the owner's decision on 2026-12-02; the first target was 0.75 / 0.75.*
+- **SC-002**: On benchmark B, precision and recall do not fall below the baselines: 0.86 / 0.40 on paper-repo and 0.50 / 0.19 on relego. *Lowered by the owner's decision on 2026-12-02; the first target was +10 points of recall. No signal or threshold tried improved both repositories (plan, Calibration).*
 - **SC-003**: Every fixture's explicit inventory still matches exactly, and analysis of 1,000 files still takes at most 2 seconds.
 
 ## Assumptions
