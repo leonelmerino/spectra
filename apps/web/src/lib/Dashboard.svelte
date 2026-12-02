@@ -7,6 +7,7 @@
     featureOverlap,
     gapSummary,
     findCodeNode,
+    specEvolution,
     indexTrace,
     related,
     specTree,
@@ -25,6 +26,7 @@
   import DetailPanel from './DetailPanel.svelte';
   import GapSummary from './GapSummary.svelte';
   import Matrix from './Matrix.svelte';
+  import EvolutionView from './EvolutionView.svelte';
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
@@ -68,7 +70,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'matrix' | 'overlap'>('dashboard');
+  let tab = $state<'dashboard' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
   let expanded = $state<string[]>([]);
 
   const ix = $derived(indexTrace(graph, { feature, provenance }));
@@ -147,6 +149,7 @@
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
+      <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
     </div>
   </div>
 
@@ -231,6 +234,20 @@
         <GapSummary summary={gaps} {titleOf} onselect={select} />
       </section>
     </div>
+  {:else if tab === 'evolution'}
+    <section class="panel" aria-label="Evolution">
+      <EvolutionView
+        view={specEvolution(graph)}
+        onselectfile={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'file', id });
+        }}
+        onselecttask={(id) => {
+          tab = 'dashboard';
+          select({ kind: 'task', id });
+        }}
+      />
+    </section>
   {:else if tab === 'overlap'}
     <section class="panel" aria-label="Overlap">
       <OverlapView
