@@ -57,7 +57,7 @@ description: "Task list for 002 AI-Inferred Links"
 
 - [X] T016 [P] [US2] Test applying results (AI links, discarded name links, invalid ids, missing lines) in packages/core/test/ai/apply.test.ts
 - [X] T017 [P] [US2] Test that views ignore discarded links and that the provenance filter splits names and AI in packages/core/test/view/ai-filter.test.ts
-- [ ] T018 [P] [US2] Test SC-001 and SC-002 on the recorded product-api run in packages/core/test/ai/eval.test.ts
+- [ ] T018 [P] [US2] Test SC-001 and SC-002 on the recorded product-api run in packages/core/test/ai/eval.test.ts (Cancelled: feature withdrawn)
 - [X] T019 [P] [US2] Component tests for AI rationale and discarded links in the detail panel in apps/web/src/lib/DetailPanel.test.ts
 - [X] T020 [P] [US2] E2E: inspect an AI link and a discarded link in apps/web/e2e/ai-inspect.spec.ts
 
@@ -66,22 +66,34 @@ description: "Task list for 002 AI-Inferred Links"
 - [X] T021 [US2] Implement applying results in packages/core/src/ai/apply.ts
 - [X] T022 [US2] Skip discarded links and split the provenance filter by method in packages/core/src/view/trace-index.ts and apps/web/src/lib/ProvenanceFilter.svelte
 - [X] T023 [US2] Show rationale and discarded links in packages/core/src/view/evidence.ts and apps/web/src/lib/DetailPanel.svelte
-- [ ] T024 [US2] Record the product-api run with the owner's key (≈ US$1–2, needs the owner's approval) in scripts/eval-ai.ts and packages/core/test/expected/ai-product-api.json
+- [ ] T024 [US2] Record the product-api run with the owner's key (≈ US$1–2, needs the owner's approval) in scripts/eval-ai.ts and packages/core/test/expected/ai-product-api.json (Cancelled: feature withdrawn)
 
 ---
 
 ## Phase 5: User Story 3 - Keep results without paying twice (Priority: P2)
 
-- [ ] T025 [P] [US3] Test result storage (hit by hash, miss on change, clear) in apps/web/src/lib/ai/store.test.ts
-- [ ] T026 [P] [US3] E2E: reload shows AI links with zero requests in apps/web/e2e/ai-cache.spec.ts
-- [ ] T027 [US3] Implement result storage and reuse in apps/web/src/lib/ai/store.ts and apps/web/src/lib/ai/AiPanel.svelte
+- [ ] T025 [P] [US3] Test result storage (hit by hash, miss on change, clear) in apps/web/src/lib/ai/store.test.ts (Cancelled: feature withdrawn)
+- [ ] T026 [P] [US3] E2E: reload shows AI links with zero requests in apps/web/e2e/ai-cache.spec.ts (Cancelled: feature withdrawn)
+- [ ] T027 [US3] Implement result storage and reuse in apps/web/src/lib/ai/store.ts and apps/web/src/lib/ai/AiPanel.svelte (Cancelled: feature withdrawn)
 
 ---
 
 ## Phase 6: Polish
 
-- [ ] T028 [P] Calibrate the estimate constants on the recording (SC-002) in packages/core/src/ai/pricing.ts
-- [ ] T029 Update README.md and quickstart, deploy, and run a live check with the owner's key, timing one relego feature (SC-005) (owner's approval)
+- [ ] T028 [P] Calibrate the estimate constants on the recording (SC-002) in packages/core/src/ai/pricing.ts (Cancelled: feature withdrawn)
+- [ ] T029 Update README.md and quickstart, deploy, and run a live check with the owner's key, timing one relego feature (SC-005) (owner's approval) (Cancelled: feature withdrawn)
+
+---
+
+## Phase 7: Withdrawal
+
+**Purpose**: Remove the AI (Constitution 1.1.0). Name matching stays as the only inference.
+
+- [ ] T030 Contract test for graph schema 2.0.0 (no method, rationale or discarded on links) in packages/core/test/contract/graph-schema.test.ts, and the schema in packages/core/src/model/graph.ts
+- [ ] T031 Remove the AI panel, client, key storage, SDK and their tests from the web app in apps/web/src/lib/ai/, apps/web/src/lib/Dashboard.svelte, apps/web/package.json and apps/web/e2e/
+- [ ] T032 Remove request building, prompt, pricing, hashing and applying from the core in packages/core/src/ai/, packages/core/test/ai/ and packages/core/src/index.ts
+- [ ] T033 Restore the three-option provenance filter and the detail without AI in packages/core/src/view/trace-index.ts, packages/core/src/view/matrix.ts, packages/core/src/view/evidence.ts, apps/web/src/lib/ProvenanceFilter.svelte, apps/web/src/lib/summary.ts and apps/web/src/lib/DetailPanel.svelte
+- [ ] T034 E2E: opening a repository sends requests to the repository host only in apps/web/e2e/no-external.spec.ts
 
 ---
 

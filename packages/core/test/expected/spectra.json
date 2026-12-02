@@ -556,26 +556,26 @@
         "scenarios": 10,
         "requirements": 14,
         "criteria": 5,
-        "tasks": 29,
+        "tasks": 34,
         "taggedTasks": 21
       },
       "stories": [
         {
           "id": "US1",
           "priority": "P1",
-          "line": 27,
+          "line": 29,
           "scenarios": 4
         },
         {
           "id": "US2",
           "priority": "P1",
-          "line": 44,
+          "line": 46,
           "scenarios": 3
         },
         {
           "id": "US3",
           "priority": "P2",
-          "line": 60,
+          "line": 62,
           "scenarios": 3
         }
       ],
@@ -690,6 +690,22 @@
         ],
         [
           "shared",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "shared",
+          "apps/web/src/lib/DetailPanel.svelte"
+        ],
+        [
+          "shared",
+          "apps/web/src/lib/ProvenanceFilter.svelte"
+        ],
+        [
+          "shared",
+          "apps/web/src/lib/summary.ts"
+        ],
+        [
+          "shared",
           "packages/core/src/ai/hash.ts"
         ],
         [
@@ -698,7 +714,27 @@
         ],
         [
           "shared",
+          "packages/core/src/index.ts"
+        ],
+        [
+          "shared",
           "packages/core/src/links/infer.ts"
+        ],
+        [
+          "shared",
+          "packages/core/src/model/graph.ts"
+        ],
+        [
+          "shared",
+          "packages/core/src/view/evidence.ts"
+        ],
+        [
+          "shared",
+          "packages/core/src/view/matrix.ts"
+        ],
+        [
+          "shared",
+          "packages/core/src/view/trace-index.ts"
         ],
         [
           "shared",
@@ -733,6 +769,10 @@
         [
           "T026",
           "apps/web/e2e/ai-cache.spec.ts"
+        ],
+        [
+          "T034",
+          "apps/web/e2e/no-external.spec.ts"
         ]
       ],
       "criterionIds": [

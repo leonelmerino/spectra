@@ -1,11 +1,11 @@
 <!--
 Sync Impact Report
-Version change: 0.1.0 (draft) → 1.0.0
-Modified principles: V (dogfooding confirmed)
+Version change: 1.0.0 → 1.1.0
+Modified principles: I (inferred links come from heuristics; AI removed)
 Added sections: none
 Removed sections: none
-Technical constraints: browser-only, self-contained app; AI opt-in resolved; performance target set; CLI package dropped
-Development workflow: commits straight to main
+Technical constraints: AI features removed; the whole analysis runs in the browser, which talks only to the repository host
+Development workflow: unchanged
 Templates requiring updates: none
 Follow-up TODOs: none
 -->
@@ -15,7 +15,7 @@ Follow-up TODOs: none
 ## Core Principles
 
 ### I. Every Link Declares Its Provenance
-Every traceability link Spectra shows MUST carry its provenance: *explicit* (written in an artifact, e.g. `T018 [US1] … storage.js`), *derived* (computed from facts such as a commit that names a task and changes files) or *inferred* (proposed by a heuristic or AI). Every link MUST carry evidence (file, line, excerpt). Inferred links MUST also carry a confidence and MUST NOT be displayed in a way that can be mistaken for explicit or derived links.
+Every traceability link Spectra shows MUST carry its provenance: *explicit* (written in an artifact, e.g. `T018 [US1] … storage.js`), *derived* (computed from facts such as a commit that names a task and changes files) or *inferred* (proposed by a heuristic). Every link MUST carry evidence (file, line, excerpt). Inferred links MUST also carry a confidence and MUST NOT be displayed in a way that can be mistaken for explicit or derived links.
 
 ### II. Read-Only Analysis
 Spectra MUST NOT write to, build artifacts into, or otherwise modify an analyzed repository. Any state Spectra creates (scans, accepted or rejected links, run results) lives in Spectra's own storage. Building or running an analyzed system happens in an isolated copy.
@@ -40,7 +40,7 @@ Prefer the smallest solution that satisfies the current spec (YAGNI). New runtim
 - TypeScript in strict mode, as an npm workspaces monorepo: `packages/core` (isomorphic analysis and graph model) and `apps/web` (the app). Node 26 for tooling and tests.
 - Self-contained: the user opens Spectra in a browser and picks a repository (public URL or local folder). Using Spectra requires no installation and no terminal commands.
 - Spec artifacts are written in English. Spec Kit headings and identifiers (User Story, FR-###, SC-###, T###, Given/When/Then) are kept verbatim so Spectra can parse its own specs.
-- AI features use Anthropic's Claude models, with the model configurable. Sending code and specs of analyzed repositories is authorized: the target repositories are public and hold no sensitive data.
+- The whole analysis runs in the browser, at runtime. Spectra sends no request to any service other than the repository host it reads from (GitHub for a public URL; none for a local folder), and it uses no AI service.
 - Scale: repositories of up to 1,000 files. Opening one and showing its traceability takes at most 10 seconds on a typical laptop and connection.
 - Public repository under the MIT license. It is a research prototype, not a product.
 
@@ -56,4 +56,4 @@ Prefer the smallest solution that satisfies the current spec (YAGNI). New runtim
 
 This constitution supersedes other practices. Amendments are made by the project owner, recorded with a version bump (semantic versioning) and a Sync Impact Report at the top of this file, and propagated to dependent templates and open specs. Plans MUST include a Constitution Check against these principles.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 1.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02

@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Withdrawn (2026-12-02)
+
+> **Withdrawn.** The project owner decided that Spectra does not need AI at runtime: the whole analysis runs in the browser, with no external service other than the repository host (Constitution 1.1.0). Cycles 1 and 2 were built and then removed (tasks T030–T034). The spec stays as a record of the decision. Better inference without AI can be specified as its own feature.
 
 **Input**: User description: "Use Claude to infer the links between the specification and the code. Name matching (feature 001) reaches 63% precision and 67% recall on product-api. Claude should review the candidate links, propose the ones names miss, and explain each one, so the traceability is more accurate and easier to trust."
 
