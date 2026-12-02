@@ -1,12 +1,11 @@
 // TraceGraph → MatrixView (data-model.md, "MatrixView").
 import type { Provenance, TraceGraph, TraceLink, TraceNode } from '../model/graph.ts';
-import { classOf, visibleTraces, type LinkClass } from './trace-index.ts';
 
 export interface MatrixOptions {
   /** Folder paths whose contents are shown as separate columns. */
   expanded: ReadonlySet<string>;
-  /** Link classes whose chains are kept (provenances, plus 'ai'). */
-  provenance: ReadonlySet<LinkClass>;
+  /** Provenances whose chains are kept. */
+  provenance: ReadonlySet<Provenance>;
 }
 
 export interface MatrixRow {
@@ -99,13 +98,11 @@ export function toMatrix(graph: TraceGraph, featureId: string, opts: MatrixOptio
   // Chains per row
   const touches = (task: string) => out(task, 'touches');
   const chainsOf = new Map<string, Chain[]>();
-  const add = (rowId: string, c: Chain, cls: LinkClass = c.provenance) => {
-    if (opts.provenance.has(cls)) chainsOf.set(rowId, [...(chainsOf.get(rowId) ?? []), c]);
+  const add = (rowId: string, c: Chain) => {
+    if (opts.provenance.has(c.provenance)) chainsOf.set(rowId, [...(chainsOf.get(rowId) ?? []), c]);
   };
   const traces = (rowId: string, nodeId: string) => {
-    for (const l of visibleTraces(out(nodeId, 'traces'), opts.provenance)) {
-      add(rowId, { file: l.to, provenance: l.provenance, confidence: l.confidence, linkIds: [l.id] }, classOf(l));
-    }
+    for (const l of out(nodeId, 'traces')) add(rowId, { file: l.to, provenance: l.provenance, confidence: l.confidence, linkIds: [l.id] });
   };
   for (const t of tasks) {
     for (const impl of out(t.id, 'implements')) {

@@ -28,11 +28,7 @@
   }
 
   const badge = (i: EvidenceItem) =>
-    i.method === 'ai'
-      ? `AI ${(i.confidence ?? 0).toFixed(2)}`
-      : i.provenance === 'inferred' && i.confidence !== undefined
-        ? `inferred ${i.confidence.toFixed(2)}`
-        : i.provenance;
+    i.provenance === 'inferred' && i.confidence !== undefined ? `inferred ${i.confidence.toFixed(2)}` : i.provenance;
   const base = (p: string) => p.slice(p.lastIndexOf('/') + 1);
   const segments = (r: SourceRef) => {
     const out: { text: string; mark: boolean }[] = [];
@@ -69,30 +65,14 @@
       {#each detail.items as item (item.linkIds.join('|') + (item.file ?? ''))}
         <li>
           <div class="head">
-            <span class={`badge ${item.method === 'ai' ? 'ai' : item.provenance}`}>{badge(item)}</span>
+            <span class={`badge ${item.provenance}`}>{badge(item)}</span>
             <span class="label">{item.label}</span>
             {#if item.file && item.file !== detail.title}
               <button type="button" class="link" onclick={() => onselect({ kind: 'file', id: item.file! })}>{item.file.slice(5)}</button>
             {/if}
           </div>
-          {#if item.rationale}<p class="rationale">{item.rationale}</p>{/if}
           {#if item.spec}{@render refLine(item.spec)}{/if}
           {#if item.code}{@render refLine(item.code)}{/if}
-        </li>
-      {/each}
-    </ul>
-  {/if}
-  {#if detail.discarded.length}
-    <h5 id="discarded-head">Discarded by AI ({detail.discarded.length})</h5>
-    <ul class="discarded" aria-labelledby="discarded-head">
-      {#each detail.discarded as d (d.from + d.file)}
-        <li>
-          {#if d.file !== `file:${detail.title}`}
-            <button type="button" class="link" onclick={() => onselect({ kind: 'file', id: d.file })}>{d.file.slice(5)}</button>
-          {:else}
-            <span class="from">{d.from}</span>
-          {/if}
-          <span class="reason">{d.reason}</span>
         </li>
       {/each}
     </ul>
@@ -148,41 +128,6 @@
   .badge.inferred {
     background: var(--inferred-soft);
     border-color: var(--inferred);
-  }
-  .badge.ai {
-    background: var(--inferred-soft);
-    border-color: var(--inferred);
-    border-style: dashed;
-  }
-  .rationale {
-    margin: 0.2rem 0 0;
-    font-size: 0.8rem;
-  }
-  h5 {
-    margin: 0.7rem 0 0.2rem;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .discarded {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.25rem;
-    font-size: 0.78rem;
-  }
-  .discarded li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.5rem;
-    align-items: baseline;
-  }
-  .discarded .link {
-    text-decoration: line-through;
-  }
-  .reason,
-  .from {
-    color: var(--muted);
   }
   .link {
     background: none;

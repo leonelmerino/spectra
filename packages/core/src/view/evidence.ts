@@ -2,7 +2,7 @@
 import { words } from '../links/terms.ts';
 import type { Evidence, Provenance, TraceLink } from '../model/graph.ts';
 import type { Selection } from './selection.ts';
-import { discardedTraces, STRENGTH, type Chain, type TraceIndex } from './trace-index.ts';
+import { STRENGTH, type Chain, type TraceIndex } from './trace-index.ts';
 
 export interface SourceRef {
   path: string;
@@ -21,19 +21,8 @@ export interface EvidenceItem {
   confidence?: number;
   label: string;
   linkIds: string[];
-  /** For inferred links: by name matching or by AI (feature 002) */
-  method?: 'names' | 'ai';
-  /** For AI links: the model's one-sentence explanation */
-  rationale?: string;
   spec?: SourceRef;
   code?: SourceRef;
-}
-
-/** A name-matching link the AI did not confirm (feature 002) */
-export interface DiscardedItem {
-  from: string;
-  file: string;
-  reason: string;
 }
 
 export interface Detail {
@@ -41,8 +30,6 @@ export interface Detail {
   subtitle: string;
   source: SourceRef | null;
   items: EvidenceItem[];
-  /** Shown while AI links are on */
-  discarded: DiscardedItem[];
 }
 
 const escape = (s: string) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
@@ -83,19 +70,11 @@ function itemOf(c: Chain, links: Map<string, TraceLink>): EvidenceItem {
   const traces = used.find((l) => l.kind === 'traces');
   const touches = used.find((l) => l.kind === 'touches');
   const path = c.file.slice('file:'.length);
-  if (traces?.method === 'ai') {
-    return {
-      from: c.from, file: c.file, provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}),
-      label: 'Inferred by AI', method: 'ai', rationale: traces.rationale ?? '', linkIds: c.linkIds,
-      spec: ref(traces.evidence[0]!), ...(traces.evidence[1] ? { code: ref(traces.evidence[1]) } : {}),
-    };
-  }
   if (traces) {
     const m = traces.matched ?? [];
     return {
       from: c.from, file: c.file, provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}),
       label: `Names in common: ${m.slice(0, 4).map((t) => t.replace(/^route:/, '')).join(', ')}`, linkIds: c.linkIds,
-      ...(traces.method ? { method: traces.method } : {}),
       spec: ref(traces.evidence[0]!, m), ...(traces.evidence[1] ? { code: ref(traces.evidence[1], m) } : {}),
     };
   }
@@ -103,15 +82,6 @@ function itemOf(c: Chain, links: Map<string, TraceLink>): EvidenceItem {
     from: c.from, file: c.file, provenance: c.provenance, label: `${local(touches!.from)} names ${path}`, linkIds: c.linkIds,
     spec: ref(touches!.evidence[0]!), code: fileRef(c.file),
   };
-}
-
-/** Discarded traces of the filtered features' elements that match, while AI links are on. */
-function discardedOf(ix: TraceIndex, keep: (l: TraceLink) => boolean): DiscardedItem[] {
-  const mine = new Set(ix.elements.map((e) => e.id));
-  return discardedTraces(ix.graph.links, ix.filter.provenance)
-    .filter((l) => l.kind === 'traces' && mine.has(l.from) && keep(l))
-    .map((l) => ({ from: l.from, file: l.to, reason: l.discarded!.reason }))
-    .sort((a, b) => (a.from + a.file < b.from + b.file ? -1 : 1));
 }
 
 const order = (a: EvidenceItem, b: EvidenceItem) =>
@@ -123,7 +93,7 @@ export function detailFor(ix: TraceIndex, sel: Selection, context?: Selection | 
   const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
   if (sel.kind === 'folder') {
-    return { title: `${sel.id || 'repository'}/`, subtitle: 'folder', source: null, items: [], discarded: [] };
+    return { title: `${sel.id || 'repository'}/`, subtitle: 'folder', source: null, items: [] };
   }
 
   if (sel.kind === 'file') {
@@ -143,12 +113,11 @@ export function detailFor(ix: TraceIndex, sel: Selection, context?: Selection | 
       subtitle: `file${lines !== undefined ? ` · ${lines} lines` : ''} · ${plural(items.length, 'link')}`,
       source: { path, line: 1, excerpt: '', highlights: [] },
       items: items.sort(order),
-      discarded: discardedOf(ix, (l) => l.to === sel.id && (!context || l.from === context.id)),
     };
   }
 
   const node = ix.nodeById.get(sel.id);
-  if (!node) return { title: sel.id, subtitle: '', source: null, items: [], discarded: [] };
+  if (!node) return { title: sel.id, subtitle: '', source: null, items: [] };
   const title = node.kind === 'story' ? node.label : (node.text ?? node.label);
   const items = (ix.chainsFrom.get(sel.id) ?? []).map((c) => itemOf(c, links)).sort(order);
   return {
@@ -156,6 +125,5 @@ export function detailFor(ix: TraceIndex, sel: Selection, context?: Selection | 
     subtitle: `${node.kind} · ${plural(items.length, 'link')} to code`,
     source: node.loc ? { ...node.loc, excerpt: node.text ?? node.label, highlights: [] } : null,
     items,
-    discarded: discardedOf(ix, (l) => l.from === sel.id),
   };
 }

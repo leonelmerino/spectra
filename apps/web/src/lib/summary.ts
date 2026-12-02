@@ -1,4 +1,4 @@
-import { classOf, type Check, type CheckId, type Feature, type LinkClass, type Provenance, type TraceGraph, type Unparsed } from '@spectra/core';
+import type { Check, CheckId, Feature, Provenance, TraceGraph, Unparsed } from '@spectra/core';
 
 export interface FeatureSummary {
   id: string;
@@ -44,10 +44,9 @@ export const unparsedFor = (g: TraceGraph, f: Feature): Unparsed[] =>
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Links from the spec to code (touches from tasks, traces from stories and requirements), by provenance, for one feature or all (null). */
-/** Links per filter class; AI links count apart from name links (feature 002). */
-export function linkCounts(g: TraceGraph, featureId: string | null): Record<LinkClass, number> {
+export function linkCounts(g: TraceGraph, featureId: string | null): Record<Provenance, number> {
   const mine = new Set(g.nodes.filter((n) => n.featureId !== undefined && (featureId === null || n.featureId === featureId)).map((n) => n.id));
-  const counts: Record<LinkClass, number> = { explicit: 0, derived: 0, inferred: 0, ai: 0 };
-  for (const l of g.links) if ((l.kind === 'touches' || l.kind === 'traces') && mine.has(l.from)) counts[classOf(l)] += 1;
+  const counts: Record<Provenance, number> = { explicit: 0, derived: 0, inferred: 0 };
+  for (const l of g.links) if ((l.kind === 'touches' || l.kind === 'traces') && mine.has(l.from)) counts[l.provenance] += 1;
   return counts;
 }

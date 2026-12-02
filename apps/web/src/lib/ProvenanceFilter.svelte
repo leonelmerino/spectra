@@ -1,21 +1,20 @@
 <script lang="ts">
-  import type { LinkClass } from '@spectra/core';
+  import type { Provenance } from '@spectra/core';
 
   interface Props {
-    selected: ReadonlySet<LinkClass>;
-    counts: Record<LinkClass, number>;
-    onchange: (next: Set<LinkClass>) => void;
+    selected: ReadonlySet<Provenance>;
+    counts: Record<Provenance, number>;
+    onchange: (next: Set<Provenance>) => void;
   }
   let { selected, counts, onchange }: Props = $props();
 
-  const KINDS: [LinkClass, string][] = [
+  const KINDS: [Provenance, string][] = [
     ['explicit', 'Explicit'],
     ['derived', 'Derived'],
-    ['inferred', 'Inferred by names'],
-    ['ai', 'Inferred by AI'],
+    ['inferred', 'Inferred'],
   ];
 
-  function toggle(p: LinkClass, on: boolean) {
+  function toggle(p: Provenance, on: boolean) {
     const next = new Set(selected);
     if (on) next.add(p);
     else next.delete(p);
@@ -25,7 +24,7 @@
 
 <fieldset>
   <legend>Show links</legend>
-  {#each KINDS.filter(([p]) => p !== 'ai' || counts.ai > 0) as [p, name] (p)}
+  {#each KINDS as [p, name] (p)}
     <label class:off={counts[p] === 0}>
       <input
         type="checkbox"

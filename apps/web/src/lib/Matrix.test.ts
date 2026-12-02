@@ -1,4 +1,4 @@
-import type { LinkClass, MatrixView } from '@spectra/core';
+import type { MatrixView, Provenance } from '@spectra/core';
 import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import Matrix from './Matrix.svelte';
@@ -58,18 +58,10 @@ describe('Matrix', () => {
 describe('ProvenanceFilter', () => {
   it('toggles a provenance', async () => {
     const onchange = vi.fn();
-    render(ProvenanceFilter, { selected: new Set<LinkClass>(['explicit', 'inferred']), counts: { explicit: 3, derived: 0, inferred: 5, ai: 0 }, onchange });
+    render(ProvenanceFilter, { selected: new Set<Provenance>(['explicit', 'inferred']), counts: { explicit: 3, derived: 0, inferred: 5 }, onchange });
     expect(screen.getByLabelText('Explicit (3)')).toBeChecked();
     expect(screen.getByLabelText('Derived (0)')).toBeDisabled();
-    expect(screen.queryByLabelText(/Inferred by AI/)).toBeNull();
-    await fireEvent.click(screen.getByLabelText('Inferred by names (5)'));
+    await fireEvent.click(screen.getByLabelText('Inferred (5)'));
     expect(onchange).toHaveBeenCalledWith(new Set(['explicit']));
-  });
-
-  it('separates links inferred by AI once there are some', async () => {
-    const onchange = vi.fn();
-    render(ProvenanceFilter, { selected: new Set<LinkClass>(['explicit', 'inferred', 'ai']), counts: { explicit: 3, derived: 0, inferred: 5, ai: 4 }, onchange });
-    await fireEvent.click(screen.getByLabelText('Inferred by AI (4)'));
-    expect(onchange).toHaveBeenCalledWith(new Set(['explicit', 'inferred']));
   });
 });
