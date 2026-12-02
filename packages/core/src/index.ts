@@ -23,3 +23,4 @@ export { featureScorecards, orderScorecards, type FeatureScorecard, type Scoreca
 export { verificationView, type Reach, type VerificationRow, type VerificationState, type VerificationView } from './view/verification.ts';
 export { fileImpact, type FileImpact, type ImpactEdge } from './view/impact.ts';
 export { confidenceView, type ConfidenceView } from './view/confidence.ts';
+export { specFlow, type FlowNode, type SpecFlow } from './view/flow.ts';
