@@ -62,8 +62,17 @@ describe('graph contract', () => {
     expect(validate(g)).toBe(false);
   });
 
-  it('is version 2.0.0 and rejects the AI fields of withdrawn feature 002 (method, rationale, discarded)', () => {
-    expect(SCHEMA_VERSION).toBe('2.0.0');
+  it('is version 2.1.0 and accepts an optional vocabulary of terms with their spec items and files (012)', () => {
+    expect(SCHEMA_VERSION).toBe('2.1.0');
+    const g = sampleGraph();
+    expect(validate(g), JSON.stringify(validate.errors)).toBe(true);
+    g.vocabulary = { files: ['file:src/search.ts'], terms: [{ term: 'search', items: ['001/US1'], files: [0] }] };
+    expect(validate(g), JSON.stringify(validate.errors)).toBe(true);
+    (g.vocabulary.terms[0] as unknown as Record<string, unknown>).count = 3;
+    expect(validate(g)).toBe(false);
+  });
+
+  it('rejects the AI fields of withdrawn feature 002 (method, rationale, discarded)', () => {
     for (const field of ['method', 'rationale', 'discarded'] as const) {
       const g = sampleGraph();
       (g.links[0] as unknown as Record<string, unknown>)[field] = field === 'discarded' ? { by: 'ai', reason: 'x' } : 'names';
