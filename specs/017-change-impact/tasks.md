@@ -10,7 +10,7 @@ description: "Task list for 017 Changes and Their Impact, in Both Directions"
 
 - [X] T001 [P] [US1] Test the amendments parser and the status line in packages/core/test/speckit/amendments.test.ts
 - [X] T002 [P] [US1] Test amends links, feature status and unknown targets in packages/core/test/speckit/amendments-analyze.test.ts
-- [ ] T003 [P] [US1] Test declaredChanges and changeImpact in packages/core/test/view/changes.test.ts
+- [X] T003 [P] [US1] Test declaredChanges and changeImpact in packages/core/test/view/changes.test.ts
 - [ ] T004 [US1] Amendments parser in packages/core/src/speckit/amendments.ts and the status line in packages/core/src/speckit/spec-parser.ts
 - [ ] T005 [US1] amends links in packages/core/src/analyze.ts and packages/core/src/model/graph.ts, schema 2.3.0
 - [ ] T006 [US1] declaredChanges and changeImpact in packages/core/src/view/changes.ts
