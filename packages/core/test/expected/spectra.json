@@ -1714,22 +1714,22 @@
           "apps/web/src/lib/TaskStrip.test.ts"
         ],
         [
+          "US1",
+          "apps/web/src/lib/axes.test.ts"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/axes.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/Dashboard.svelte"
         ]
       ],
       "missingFiles": [
         [
-          "T001",
-          "apps/web/src/lib/axes.test.ts"
-        ],
-        [
           "T003",
           "apps/web/e2e/axes.spec.ts"
-        ],
-        [
-          "T004",
-          "apps/web/src/lib/axes.ts"
         ]
       ],
       "criterionIds": [
