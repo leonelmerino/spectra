@@ -25,6 +25,6 @@ description: "Task list for 018 User Intent as Its Own Layer"
 
 - [X] T010 [P] [US1] Component test in apps/web/src/lib/IntentView.test.ts
 - [X] T011 [P] E2E: intent of 001, selection in the dashboard, intent in code changes in apps/web/e2e/intent.spec.ts
-- [ ] T012 [US1] Intent tab in apps/web/src/lib/IntentView.svelte and apps/web/src/lib/Dashboard.svelte
+- [X] T012 [US1] Intent tab in apps/web/src/lib/IntentView.svelte and apps/web/src/lib/Dashboard.svelte
 - [ ] T013 [US2] Intent in apps/web/src/lib/ChangesView.svelte
 - [ ] T014 Measure SC-001–SC-003; rule for agents in CLAUDE.md; document in README.md, docs/PLAN.md and docs/METAMODEL.md

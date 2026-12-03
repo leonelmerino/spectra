@@ -47,3 +47,15 @@ describe('intent in the graph (018 FR-001–FR-003)', () => {
     expect(g.nodes.some((n) => n.id === '001/I0')).toBe(false);
   });
 });
+
+describe('intent Spec Kit records (018 SC-002)', () => {
+  it('shows the Input line of every relego feature that has one', async () => {
+    const { FsSource, FIXTURES } = await import('../helpers/fs-source.ts');
+    const { join } = await import('node:path');
+    const { readFileSync } = await import('node:fs');
+    const g = await analyze(new FsSource(join(FIXTURES, 'relego')));
+    const withInput = g.features.filter((f) => f.artifacts.spec && /^\*\*Input\*\*/m.test(readFileSync(join(FIXTURES, 'relego', f.artifacts.spec), 'utf8'))).map((f) => f.id);
+    expect(withInput.length).toBeGreaterThan(5);
+    expect(g.nodes.filter((n) => n.kind === 'intent' && n.id.endsWith('/I0')).map((n) => n.featureId)).toEqual(withInput);
+  });
+});

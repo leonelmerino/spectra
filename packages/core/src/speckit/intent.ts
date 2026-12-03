@@ -80,7 +80,7 @@ export function parseIntent(path: string, text: string, featureId: string | null
   return { entries, unparsed };
 }
 
-const INPUT = /^\*\*Input\*\*\s*:\s*(?:User description:\s*)?"?(.+?)"?\s*$/;
+const INPUT = /^\*\*Input\*\*\s*:\s*(?:User (?:description|request)\s*:\s*)?"?(.+?)"?\s*$/;
 const QA = /^\s*[-*]\s+Q:\s*(.+?)\s*→\s*A:\s*(.+?)\s*$/;
 
 /** Intent Spec Kit records in a spec.md (FR-003): the `**Input**` line and the answers under Clarifications. */
@@ -92,6 +92,8 @@ export function parseSpecIntent(path: string, text: string, featureId: string): 
     const loc = { path, line: i + 1 };
     const inp = INPUT.exec(raw);
     if (inp) {
+      // The first Input line only; a template left in the file repeats it with "$ARGUMENTS".
+      if (out.some((e) => e.id.endsWith('/I0')) || inp[1]!.includes('$ARGUMENTS')) return;
       out.push({ id: `${featureId}/I0`, step: 'specify', text: inp[1]!, targets: [], loc, excerpt: raw.trim() });
       return;
     }

@@ -47,6 +47,7 @@
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
   import ChangesView from './ChangesView.svelte';
+  import IntentView from './IntentView.svelte';
   import TaskStrip from './TaskStrip.svelte';
   import Treemap from './Treemap.svelte';
   import { linkCounts, plural } from './summary.ts';
@@ -80,7 +81,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'progress' | 'matrix' | 'overlap' | 'evolution' | 'changes'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'progress' | 'matrix' | 'overlap' | 'evolution' | 'changes' | 'intent'>('dashboard');
   let flowDepth = $state(2);
   /** Opens a flow node in the dashboard (feature 011) */
   function openFlowNode(n: FlowNode) {
@@ -200,6 +201,7 @@
     {/if}
     <div class="tabs" role="tablist" aria-label="Views">
       <button type="button" role="tab" aria-selected={tab === 'dashboard'} onclick={() => (tab = 'dashboard')}>Dashboard</button>
+      <button type="button" role="tab" aria-selected={tab === 'intent'} onclick={() => (tab = 'intent')}>Intent</button>
       <button type="button" role="tab" aria-selected={tab === 'scorecards'} onclick={() => (tab = 'scorecards')}>Scorecards</button>
       <button type="button" role="tab" aria-selected={tab === 'verification'} onclick={() => (tab = 'verification')}>Verification</button>
       <button type="button" role="tab" aria-selected={tab === 'impact'} onclick={() => (tab = 'impact')}>Impact</button>
@@ -399,6 +401,17 @@
           select({ kind: 'task', id });
         }}
         onview={view}
+      />
+    </section>
+  {:else if tab === 'intent'}
+    <section class="panel" aria-label="Intent">
+      <IntentView
+        {ix}
+        onview={view}
+        onselect={(sel) => {
+          tab = 'dashboard';
+          select(sel);
+        }}
       />
     </section>
   {:else if tab === 'changes'}

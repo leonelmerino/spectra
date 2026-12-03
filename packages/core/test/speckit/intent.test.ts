@@ -41,6 +41,11 @@ describe('parseSpecIntent (018 FR-003)', () => {
     ]);
   });
 
+  it('reads "User request", and only the first Input line, skipping a template placeholder', () => {
+    const p = parseSpecIntent('s.md', '**Input**: User description: "$ARGUMENTS"\n**Input**: User request: "Add Kobo."\n**Input**: User description: "Again"\n', '012');
+    expect(p.map((e) => [e.id, e.text])).toEqual([['012/I0', 'Add Kobo.']]);
+  });
+
   it('finds nothing in a spec without them', () => {
     expect(parseSpecIntent('s.md', '# Feature Specification: X\n', '001')).toEqual([]);
   });

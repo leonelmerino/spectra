@@ -123,6 +123,15 @@ export function detailFor(ix: TraceIndex, sel: Selection, context?: Selection | 
 
   const node = ix.nodeById.get(sel.id);
   if (!node) return { title: sel.id, subtitle: '', source: null, items: [] };
+  if (node.kind === 'intent') {
+    const targets = ix.graph.links.filter((l) => l.kind === 'motivates' && l.from === node.id).map((l) => l.to);
+    return {
+      title: `${sel.id} ${node.text ?? ''}`,
+      subtitle: `user intent · ${String(node.attrs.step ?? 'other')}${targets.length ? ` · motivates ${targets.join(', ')}` : ''}`,
+      source: node.loc ? { ...node.loc, excerpt: node.text ?? '', highlights: [] } : null,
+      items: [],
+    };
+  }
   const title = node.kind === 'story' ? node.label : (node.text ?? node.label);
   const items = (ix.chainsFrom.get(sel.id) ?? []).map((c) => itemOf(c, links)).sort(order);
   return {

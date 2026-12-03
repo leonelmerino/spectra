@@ -59,3 +59,15 @@ describe('selecting an intent entry (018 FR-005)', () => {
     expect(r.elements.has('002/US1')).toBe(true);
   });
 });
+
+describe('detail of an intent entry', () => {
+  it('names its step and what it motivates, with its line as source', async () => {
+    const { detailFor } = await import('../../src/view/evidence.ts');
+    expect(detailFor(ix(), { kind: 'intent', id: '001/I1' })).toEqual({
+      title: '001/I1 Show the alpha total.',
+      subtitle: 'user intent · specify · motivates 001/US1, 001/FR-001',
+      source: { path: 'specs/001-base/intent.md', line: 5, excerpt: 'Show the alpha total.', highlights: [] },
+      items: [],
+    });
+  });
+});
