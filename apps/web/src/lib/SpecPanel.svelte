@@ -8,13 +8,18 @@
     /** Show every story's requirements (used when one feature is filtered) */
     expandAll?: boolean;
     onselect: (sel: Selection) => void;
+    /** Open features, shared with the Tasks column (014); the panel keeps its own when absent */
+    open?: ReadonlySet<string>;
+    ontoggle?: (featureId: string) => void;
   }
-  let { items, related, selected, expandAll = false, onselect }: Props = $props();
+  let { items, related, selected, expandAll = false, onselect, open, ontoggle }: Props = $props();
 
   /** Stories toggled away from the default (closed by default, open with expandAll). */
   let toggled = $state<Set<string>>(new Set());
   const isOpen = (id: string) => expandAll !== toggled.has(id);
   let closed = $state<Set<string>>(new Set());
+  const featureOpen = (id: string) => (open ? open.has(id) : !closed.has(id));
+  const toggleFeature = (id: string) => (ontoggle ? ontoggle(id) : (closed = toggle(closed, id)));
 
   const total = (i: SpecItem) => i.coverage.explicit + i.coverage.derived + i.coverage.inferred;
   const isHl = (i: SpecItem) =>
@@ -77,17 +82,17 @@
         class="row feat"
         class:hl={isHl(f)}
         class:dim={isDim(f)}
-        aria-expanded={!closed.has(f.id)}
+        aria-expanded={featureOpen(f.id)}
         aria-label={`${f.id} ${f.title}`}
         data-node-id={f.id}
-        onclick={() => (closed = toggle(closed, f.id))}
+        onclick={() => toggleFeature(f.id)}
       >
-        <span class="caret" aria-hidden="true">{closed.has(f.id) ? '▸' : '▾'}</span>
+        <span class="caret" aria-hidden="true">{featureOpen(f.id) ? '▾' : '▸'}</span>
         <span class="id">{f.label}</span>
         <span class="title">{f.title}</span>
         <span class="cov">{coverageText(f)}</span>
       </button>
-      {#if !closed.has(f.id)}
+      {#if featureOpen(f.id)}
         {@const max = maxOf(f.children)}
         <ul>
           {#each f.children as s (s.id)}
