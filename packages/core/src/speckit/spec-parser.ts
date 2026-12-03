@@ -7,9 +7,12 @@ const TOP_ITEM = /^[-*]\s+\S/;
 const SCENARIO = /^\s*\d+\.\s+(.*\bgiven\b.*)$/i;
 const GWT = /given\s+(.*?),?\s+when\s+(.*?),?\s+then\s+(.*)$/i;
 const HEADING = /^(#{1,6})\s+(.*)$/;
+const STATUS = /^\*\*Status\*\*\s*:\s*(.+?)\s*$/;
 
 export interface ParsedSpec {
   title: string | null;
+  /** The `**Status**:` line, e.g. "Complete (2026-12-02)" or "Withdrawn (2026-12-02)" (feature 017) */
+  status: string | null;
   nodes: TraceNode[];
   unparsed: Unparsed[];
 }
@@ -30,6 +33,7 @@ export function parseSpec(path: string, text: string, featureId: string): Parsed
   const unparsed: Unparsed[] = [];
   const seen = new Set<string>();
   let title: string | null = null;
+  let status: string | null = null;
   let section: Section = 'other';
   let story: TraceNode | null = null;
   let scenarioCount = 0;
@@ -52,6 +56,9 @@ export function parseSpec(path: string, text: string, featureId: string): Parsed
     if (title === null && raw.startsWith('# ')) {
       title = raw.replace(/^#\s+(Feature Specification:\s*)?/, '').trim();
     }
+
+    const st = STATUS.exec(raw);
+    if (status === null && st) status = st[1]!.trim();
 
     const s = STORY.exec(raw);
     if (s) {
@@ -130,5 +137,5 @@ export function parseSpec(path: string, text: string, featureId: string): Parsed
     }
   });
 
-  return { title, nodes, unparsed };
+  return { title, status, nodes, unparsed };
 }

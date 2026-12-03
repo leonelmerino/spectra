@@ -2043,6 +2043,10 @@
         ],
         [
           "US1",
+          "packages/core/src/speckit/amendments.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/speckit/spec-parser.ts"
         ],
         [
@@ -2071,10 +2075,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T004",
-          "packages/core/src/speckit/amendments.ts"
-        ],
         [
           "T006",
           "packages/core/src/view/changes.ts"
