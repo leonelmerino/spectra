@@ -10,7 +10,7 @@ description: "Task list for 016 Backlog Projects from GitHub Issues"
 - [X] T002 [P] [US1] Test the issues parser in packages/core/test/backlog/issues.test.ts
 - [X] T003 [P] [US2] Test the ADR parser in packages/core/test/backlog/adr.test.ts
 - [X] T004 [P] [US1] Test issues() of the GitHub source in packages/core/test/sources/github-issues.test.ts
-- [ ] T005 [P] [US1] Test analyze on the fixture in packages/core/test/backlog/analyze-backlog.test.ts
+- [X] T005 [P] [US1] Test analyze on the fixture in packages/core/test/backlog/analyze-backlog.test.ts
 - [ ] T006 [US1] Issues parser in packages/core/src/backlog/issues.ts
 - [ ] T007 [US2] ADR parser in packages/core/src/backlog/adr.ts
 - [ ] T008 [US1] issues() in packages/core/src/sources/source.ts and packages/core/src/sources/github.ts
