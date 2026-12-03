@@ -146,6 +146,7 @@ export function parseBacklog(issues: Issue[], subIssues: Record<string, number[]
   const parentOf = new Map<number, string>();
   for (const [id, issue] of items) for (const n of subIssues[String(issue.number)] ?? []) if (!itemNumbers.has(n)) parentOf.set(n, id);
   const work = new Map<string, Issue[]>();
+  const orphans: Issue[] = [];
   for (const i of issues) {
     if (isPull(i) || itemNumbers.has(i.number)) continue;
     const s = splitItemId(i.title);
@@ -153,10 +154,21 @@ export function parseBacklog(issues: Issue[], subIssues: Record<string, number[]
     if (parent) {
       work.set(parent, [...(work.get(parent) ?? []), i]);
     } else if (s) {
-      files.set(issuePath(i.number), issueText(i));
-      unparsed.push({ path: issuePath(i.number), line: 1, text: i.title.trim(), reason: `issue with an item id but no user story, and no item ${s.id}` });
+      orphans.push(i);
     }
   }
+
+  const task = (fid: string, w: Issue, storyRef: string | null): TraceNode => {
+    const wpath = issuePath(w.number);
+    files.set(wpath, issueText(w));
+    const s = splitItemId(w.title);
+    return {
+      id: `${fid}/#${w.number}`, kind: 'task', featureId: fid, label: `#${w.number}`,
+      text: s?.rest || w.title.trim(),
+      loc: { path: wpath, line: 1 },
+      attrs: { done: w.state === 'closed', parallel: false, storyRef, paths: extractPaths(`${w.title}\n${w.body ?? ''}`), phase: null, issue: w.number },
+    };
+  };
 
   for (const [id, issue] of [...items].sort(([, a], [, b]) => a.number - b.number)) {
     const fid = featureOf.get(id)!;
@@ -188,18 +200,12 @@ export function parseBacklog(issues: Issue[], subIssues: Record<string, number[]
         evidence: [{ path, line: c.line, excerpt: c.text }],
       });
     });
-    for (const w of (work.get(id) ?? []).sort((a, b) => a.number - b.number)) {
-      const wpath = issuePath(w.number);
-      files.set(wpath, issueText(w));
-      const s = splitItemId(w.title);
-      nodes.push({
-        id: `${fid}/#${w.number}`, kind: 'task', featureId: fid, label: `#${w.number}`,
-        text: s?.rest || w.title.trim(),
-        loc: { path: wpath, line: 1 },
-        attrs: { done: w.state === 'closed', parallel: false, storyRef: id, paths: extractPaths(`${w.title}\n${w.body ?? ''}`), phase: null, issue: w.number },
-      });
-    }
+    for (const w of (work.get(id) ?? []).sort((a, b) => a.number - b.number)) nodes.push(task(fid, w, id));
   }
+
+  // Development work outside the backlog (FR-005a): ids that are no item's, as tasks of feature 000 with no story.
+  if (orphans.length && !features.has('000')) features.set('000', { id: '000', dir: 'epics/none', title: 'No epic', artifacts: { spec: null, tasks: null } });
+  for (const w of orphans.sort((a, b) => a.number - b.number)) nodes.push(task('000', w, null));
 
   return { features: [...features.values()].sort((a, b) => (a.id < b.id ? -1 : 1)), nodes, links, unparsed, files };
 }

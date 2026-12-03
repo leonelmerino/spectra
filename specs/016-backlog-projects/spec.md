@@ -87,6 +87,7 @@ The developer opens a story, requirement or task in the source viewer and reads 
 - **Ids in mixed case** (`met-b-019-task-001`) and with different separators match the same item.
 - **Two issues with the same item id:** the one with a user story section is the item; without one, the oldest. The others are work issues.
 - **Issues with no id** (`Enforce HTTPS for all traffic`) count only as sub-issues of an item; otherwise they are ignored.
+- **Issues with an id that is no item's** (`MET-B-DEV-011 Full stewards mock`) are development work outside the backlog: they become tasks of feature 0, "No epic", with no story. On case-b-manning-patrol there are 22.
 - **Items with no acceptance criteria** are stories without requirements, and the R3 check says so.
 - **Pull requests** in the issues list are skipped.
 - **More than 1000 issues:** Spectra reads the first 1000 and warns.
@@ -102,6 +103,7 @@ The developer opens a story, requirement or task in the source viewer and reads 
 - **FR-003**: Each checkbox under an item's acceptance criteria section MUST become a requirement of that item's feature, labeled `<item id> AC<n>`, done when checked.
 - **FR-004**: An item's epic MUST come from its `epic:` label (or the "Epic X: Title" line of its body); epics MUST become features numbered by the epic's number and titled from the body. Items without an epic MUST go to feature 0, "No epic".
 - **FR-005**: A sub-issue of an item, or an issue whose title starts with an item's id followed by more text, MUST become a task of that item, labeled `#<number>`, done when closed, with `implements` to the item and explicit links to the code paths it names.
+- **FR-005a**: An issue whose title starts with an id that is no item's, and that is no sub-issue, MUST become a task of feature 0 with no story, done when closed.
 - **FR-006**: ADR files under a folder named `adr` MUST become principles with their number, title and status. They MUST relate to the features of the items they name, with Accepted → pass, Proposed → deferred, Superseded → deviation, and with the ADR's line as evidence.
 - **FR-007**: Evidence of a node from an issue MUST point to a virtual file `issues/<number>.md` holding the issue's title and body, readable in the source viewer.
 - **FR-008**: Spectra MUST make at most 10 requests for issue pages and at most 20 for sub-issues, and MUST warn when issues were left unread.

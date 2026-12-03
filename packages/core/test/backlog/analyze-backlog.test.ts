@@ -16,7 +16,7 @@ describe('analyze a backlog project (SC-001)', () => {
     expect(g.source.format).toBe('backlog');
     expect(g.features.map((f) => f.id)).toEqual(['000', '001', '006', '008']);
     const count = (k: string) => g.nodes.filter((n) => n.kind === k).length;
-    expect([count('story'), count('requirement'), count('task'), count('principle')]).toEqual([5, 9, 5, 3]);
+    expect([count('story'), count('requirement'), count('task'), count('principle')]).toEqual([5, 9, 6, 3]);
     expect(g.gaps.some((x) => x.kind === 'missing-artifact')).toBe(false);
   });
 

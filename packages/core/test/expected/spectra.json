@@ -1852,7 +1852,7 @@
       "counts": {
         "stories": 3,
         "scenarios": 8,
-        "requirements": 10,
+        "requirements": 11,
         "criteria": 3,
         "tasks": 12,
         "taggedTasks": 10
@@ -1883,6 +1883,7 @@
         "FR-003",
         "FR-004",
         "FR-005",
+        "FR-005a",
         "FR-006",
         "FR-007",
         "FR-008",

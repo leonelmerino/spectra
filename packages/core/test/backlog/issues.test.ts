@@ -60,15 +60,15 @@ describe('parseBacklog on the patrol-backlog fixture', () => {
       ['006/#40', 'MET-B-014', true],
       ['006/#41', 'MET-B-014', false],
       ['008/#42', 'MET-B-020', true],
+      ['000/#46', null, true],
     ]);
     expect(node('006/#40')!.attrs.paths).toEqual(['src/monitoring/gaps.py']);
   });
 
-  it('skips pull requests and reports issues with an id that belong to no item', () => {
-    expect(backlog.nodes.some((n) => n.attrs.issue === 50)).toBe(false);
-    expect(backlog.unparsed).toEqual([
-      { path: 'issues/46.md', line: 1, text: 'MET-B-DEV-001 Static analysis tool', reason: 'issue with an item id but no user story, and no item MET-B-DEV-001' },
-    ]);
+  it('skips pull requests and issues with no id, and makes issues whose id is no item\'s into work of feature 000 (FR-005a)', () => {
+    expect(backlog.nodes.some((n) => n.attrs.issue === 50 || n.attrs.issue === 45)).toBe(false);
+    expect(node('000/#46')).toMatchObject({ kind: 'task', label: '#46', text: 'Static analysis tool', attrs: { storyRef: null, done: true } });
+    expect(backlog.unparsed).toEqual([]);
   });
 
   it('serves each issue as a Markdown file starting with its title', () => {
