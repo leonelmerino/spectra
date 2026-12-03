@@ -2,6 +2,7 @@
 import { isCodeFile, isTestPath } from '../code/classify.ts';
 import type { ChangeOp, Provenance, TraceGraph, TraceNode } from '../model/graph.ts';
 import type { CodeChanges } from '../sources/source.ts';
+import { intentBehind } from './intent.ts';
 import { indexTrace, STRENGTH, type TraceIndex } from './trace-index.ts';
 
 export interface DeclaredChange {
@@ -64,7 +65,19 @@ export interface ChangeImpact {
   tests: string[];
   /** Other stories, requirements and criteria whose chains reach the same files: they may regress */
   regress: { id: string; kind: TraceNode['kind']; label: string; text: string; featureId: string; provenance: Provenance; files: string[] }[];
+  /** The user intent behind the starting set, and a changing feature's own intent (feature 018) */
+  intents: IntentRef[];
 }
+
+/** A user intent entry, as changes name it (feature 018). */
+export interface IntentRef {
+  id: string;
+  featureId: string | null;
+  step: string;
+  text: string;
+}
+
+const intentRef = (n: TraceNode): IntentRef => ({ id: n.id, featureId: n.featureId ?? null, step: String(n.attrs.step ?? 'other'), text: n.text ?? '' });
 
 const SPEC_KINDS = new Set(['story', 'requirement', 'criterion']);
 const local = (id: string) => id.slice(id.indexOf('/') + 1);
@@ -177,7 +190,16 @@ export function changeImpact(ixIn: TraceIndex, startIds: string[], roles: Map<st
     dependents,
     tests,
     regress: [...regress.values()].sort((a, b) => order.get(a.id)! - order.get(b.id)!),
+    intents: intentsOfStart(ix, startIds, [...startNodes.map((s) => s.node.id), ...startTasks.map((t) => t.id)]),
   };
+}
+
+/** Intent behind the starting items, plus all intent of a feature in the starting set. */
+function intentsOfStart(ix: TraceIndex, startIds: string[], expanded: string[]): IntentRef[] {
+  const ids = new Set(intentBehind(ix, [...startIds, ...expanded]));
+  const own = new Set(startIds.filter((id) => id.startsWith('feature:')).map((id) => id.slice('feature:'.length)));
+  for (const n of ix.graph.nodes) if (n.kind === 'intent' && n.featureId && own.has(n.featureId)) ids.add(n.id);
+  return ix.graph.nodes.filter((n) => ids.has(n.id)).map(intentRef);
 }
 
 /** A declared change starts from what it amends and from its own elements; a withdrawal from the withdrawn feature (FR-005). */
@@ -207,7 +229,7 @@ export interface CodeChangeDelta {
     featureId: string;
     title: string;
     specChanged: boolean;
-    elements: { id: string; kind: TraceNode['kind']; label: string; text: string; provenance: Provenance; confidence?: number; files: string[]; viaShared: boolean }[];
+    elements: { id: string; kind: TraceNode['kind']; label: string; text: string; provenance: Provenance; confidence?: number; files: string[]; viaShared: boolean; intents: string[] }[];
     tasks: { id: string; label: string; text: string; files: string[] }[];
   }[];
   /** Changed code files that nothing in the specification reaches */
@@ -220,6 +242,10 @@ export interface CodeChangeDelta {
   shared: { path: string; features: number }[];
   /** Changed files that are neither code nor specification */
   otherFiles: number;
+  /** Features (or "project") whose intent.md changed in the range (feature 018) */
+  intentChanged: string[];
+  /** The intent entries named by `intents` of the elements */
+  intents: IntentRef[];
 }
 
 /** A file reached by this many features or more is shared: changing it says little about any one of them. */
@@ -243,8 +269,13 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges, opts: { 
   const elements = new Map<string, El>();
   const tasks = new Map<string, Tk>();
 
+  const intentChanged = new Set<string>();
   for (const f of changes.files) {
     const spec = SPEC_DIR.exec(f.path);
+    if (f.path === '.specify/memory/intent.md' || (spec && f.path.endsWith('/intent.md'))) {
+      intentChanged.add(spec ? spec[1]! : 'project');
+      continue;
+    }
     if (spec) {
       specFeatures.add(spec[1]!);
       continue;
@@ -277,7 +308,7 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges, opts: { 
       if (!SPEC_KINDS.has(n.kind)) continue;
       const e = elements.get(n.id);
       if (!e) {
-        elements.set(n.id, { id: n.id, kind: n.kind, label: local(n.id), text: n.kind === 'story' ? n.label : (n.text ?? n.label), provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}), files: [f.path], viaShared: false });
+        elements.set(n.id, { id: n.id, kind: n.kind, label: local(n.id), text: n.kind === 'story' ? n.label : (n.text ?? n.label), provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}), files: [f.path], viaShared: false, intents: [] });
         continue;
       }
       if (!e.files.includes(f.path)) e.files.push(f.path);
@@ -296,7 +327,11 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges, opts: { 
   }).filter((r) => r.tasks.length > 0);
 
   const sharedPaths = new Set(shared.map((x) => x.path));
-  for (const e of elements.values()) e.viaShared = e.files.every((p) => sharedPaths.has(p));
+  for (const e of elements.values()) {
+    e.viaShared = e.files.every((p) => sharedPaths.has(p));
+    e.intents = intentBehind(ix, [e.id]);
+  }
+  const intentIds = new Set([...elements.values()].flatMap((e) => e.intents));
   const featureOf = (id: string) => ix.nodeById.get(id)?.featureId ?? '';
   const featureIds = new Set([...elements.keys(), ...tasks.keys()].map(featureOf));
   const byOrder = (a: { id: string }, b: { id: string }) => order.get(a.id)! - order.get(b.id)!;
@@ -316,6 +351,8 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges, opts: { 
     specFeatures: [...specFeatures].sort(),
     shared: shared.sort(byPath),
     otherFiles,
+    intentChanged: [...intentChanged].sort((a, b) => (a === 'project' ? -1 : b === 'project' ? 1 : a < b ? -1 : 1)),
+    intents: g.nodes.filter((n) => intentIds.has(n.id)).map(intentRef),
   };
 }
 
@@ -343,6 +380,11 @@ export function draftAmendments(d: CodeChangeDelta): string {
   }
   for (const r of d.removed) for (const t of r.tasks) lines.push(`- **REMOVES ${t}**: … (${r.path} was ${r.status})`);
   lines.push('');
+  // The user's intent behind the elements drafted above (feature 018).
+  const drafted = new Set(d.features.filter((f) => !f.specChanged).flatMap((f) => f.elements.filter((e) => !e.viaShared).flatMap((e) => e.intents)));
+  const behind = d.intents.filter((i) => drafted.has(i.id));
+  if (behind.length) lines.push(`<!-- Intent behind these elements; check it still holds: ${behind.map((i) => `${i.id} "${i.text}"`).join('; ')} -->`);
+  if (d.intentChanged.length) lines.push(`<!-- The user's intent changed in this range: ${d.intentChanged.join(', ')}. -->`);
   if (viaShared.length) {
     lines.push(`<!-- Shared files changed, reached by many features; check whether these need amending: ${viaShared.join(', ')} (${d.shared.map((x) => `${x.path}, ${x.features} features`).join('; ')}). -->`);
   }
