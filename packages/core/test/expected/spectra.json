@@ -2027,6 +2027,10 @@
         ],
         [
           "US1",
+          "apps/web/src/lib/ChangesView.test.ts"
+        ],
+        [
+          "US1",
           "apps/web/src/lib/Dashboard.svelte"
         ],
         [
@@ -2088,17 +2092,13 @@
         [
           "US2",
           "packages/core/test/view/code-changes.test.ts"
+        ],
+        [
+          "shared",
+          "apps/web/e2e/changes.spec.ts"
         ]
       ],
       "missingFiles": [
-        [
-          "T012",
-          "apps/web/src/lib/ChangesView.test.ts"
-        ],
-        [
-          "T013",
-          "apps/web/e2e/changes.spec.ts"
-        ],
         [
           "T014",
           "apps/web/src/lib/ChangesView.svelte"
