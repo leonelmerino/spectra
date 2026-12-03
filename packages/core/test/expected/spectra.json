@@ -2163,6 +2163,10 @@
         ],
         [
           "US1",
+          "packages/core/src/speckit/intent.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/view/selection.ts"
         ],
         [
@@ -2191,10 +2195,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T003",
-          "packages/core/src/speckit/intent.ts"
-        ],
         [
           "T006",
           "packages/core/test/view/intent.test.ts"
