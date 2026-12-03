@@ -1735,6 +1735,111 @@
         "SC-001",
         "SC-002"
       ]
+    },
+    {
+      "id": "015",
+      "dir": "specs/015-constitution-exceptions",
+      "title": "Constitution Exceptions and One Place per Fact",
+      "artifacts": {
+        "spec": "specs/015-constitution-exceptions/spec.md",
+        "tasks": "specs/015-constitution-exceptions/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 5,
+        "requirements": 4,
+        "criteria": 2,
+        "tasks": 8,
+        "taggedTasks": 6
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 33,
+          "scenarios": 3
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 49,
+          "scenarios": 2
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "apps/web/src/lib/Connectors.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/ConstitutionAxis.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/axes.test.ts"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/axes.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/App.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/FeaturePicker.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/GapSummary.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/GapSummary.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/UnparsedList.svelte"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/summary.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/gaps.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/gaps.test.ts"
+        ],
+        [
+          "shared",
+          "apps/web/e2e/matrix.spec.ts"
+        ],
+        [
+          "shared",
+          "apps/web/e2e/open-repo.spec.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T004",
+          "apps/web/e2e/exceptions.spec.ts"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002"
+      ]
     }
   ],
   "checks": [
@@ -1950,6 +2055,21 @@
     {
       "id": "R4",
       "featureId": "014",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "015",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "015",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "015",
       "met": true
     },
     {
