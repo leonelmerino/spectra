@@ -2108,6 +2108,119 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "018",
+      "dir": "specs/018-user-intent",
+      "title": "User Intent as Its Own Layer",
+      "artifacts": {
+        "spec": "specs/018-user-intent/spec.md",
+        "tasks": "specs/018-user-intent/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 8,
+        "requirements": 7,
+        "criteria": 3,
+        "tasks": 14,
+        "taggedTasks": 12
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 36,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 54,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US1",
+          "packages/core/src/analyze.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/model/graph.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/view/selection.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/ChangesView.svelte"
+        ],
+        [
+          "US2",
+          "packages/core/src/view/changes.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/view/changes.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/view/code-changes.test.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "packages/core/test/speckit/intent.test.ts"
+        ],
+        [
+          "T002",
+          "packages/core/test/speckit/intent-analyze.test.ts"
+        ],
+        [
+          "T003",
+          "packages/core/src/speckit/intent.ts"
+        ],
+        [
+          "T006",
+          "packages/core/test/view/intent.test.ts"
+        ],
+        [
+          "T008",
+          "packages/core/src/view/intent.ts"
+        ],
+        [
+          "T010",
+          "apps/web/src/lib/IntentView.test.ts"
+        ],
+        [
+          "T011",
+          "apps/web/e2e/intent.spec.ts"
+        ],
+        [
+          "T012",
+          "apps/web/src/lib/IntentView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -2368,6 +2481,21 @@
     {
       "id": "R4",
       "featureId": "017",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "018",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "018",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "018",
       "met": true
     },
     {
