@@ -1,10 +1,12 @@
 // TraceGraph types. Mirror of specs/001-traceability-matrix/contracts/graph.schema.json.
 
-export const SCHEMA_VERSION = '2.2.0';
+export const SCHEMA_VERSION = '2.3.0';
 
 export type Provenance = 'explicit' | 'derived' | 'inferred';
 export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle';
-export type LinkKind = 'implements' | 'touches' | 'refines' | 'traces' | 'imports' | 'complies';
+export type LinkKind = 'implements' | 'touches' | 'refines' | 'traces' | 'imports' | 'complies' | 'amends';
+/** What an amends link does to its target (feature 017) */
+export type ChangeOp = 'modifies' | 'removes' | 'withdraws';
 export type GapKind =
   | 'unlinked-requirement'
   | 'unlinked-file'
@@ -34,6 +36,8 @@ export interface Feature {
   id: string;
   dir: string;
   title: string;
+  /** The spec's **Status** line (feature 017) */
+  status?: string;
   artifacts: { spec: string | null; tasks: string | null };
 }
 
@@ -57,6 +61,9 @@ export interface TraceLink {
   matched?: string[];
   /** For `complies` links: the status declared in the plan */
   status?: ComplianceStatus;
+  /** For `amends` links: the operation and the reason (feature 017) */
+  change?: ChangeOp;
+  reason?: string;
   evidence: Evidence[];
 }
 

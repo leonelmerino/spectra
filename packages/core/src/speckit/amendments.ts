@@ -1,6 +1,6 @@
-import type { Loc, Unparsed } from '../model/graph.ts';
+import type { ChangeOp, Loc, Unparsed } from '../model/graph.ts';
 
-export type ChangeOp = 'modifies' | 'removes' | 'withdraws';
+export type { ChangeOp };
 
 export interface Amendment {
   op: ChangeOp;

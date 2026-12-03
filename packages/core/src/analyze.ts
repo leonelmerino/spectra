@@ -12,6 +12,7 @@ import { parseConstitutionCheck } from './speckit/constitution-check.ts';
 import { CONSTITUTION_PATH, parseConstitution } from './speckit/constitution.ts';
 import { discoverFeatures } from './speckit/discover.ts';
 import { evaluateBacklogChecks, evaluateChecks } from './speckit/requirements.ts';
+import { parseAmendments, type Amendment } from './speckit/amendments.ts';
 import { parseSpec } from './speckit/spec-parser.ts';
 import { parseTasks } from './speckit/tasks-parser.ts';
 
@@ -85,6 +86,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     }
   }
 
+  const amendments: (Amendment & { featureId: string })[] = [];
   const texts = await mapLimit(features, READ_CONCURRENCY, async (f) => ({
     spec: f.artifacts.spec ? await source.read(f.artifacts.spec) : null,
     tasks: f.artifacts.tasks ? await source.read(f.artifacts.tasks) : null,
@@ -95,6 +97,10 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     if (spec !== null) {
       const parsed = parseSpec(f.artifacts.spec!, spec, f.id);
       if (parsed.title) f.title = parsed.title;
+      if (parsed.status) f.status = parsed.status;
+      const am = parseAmendments(f.artifacts.spec!, spec);
+      amendments.push(...am.amendments.map((a) => ({ ...a, featureId: f.id })));
+      unparsed.push(...am.unparsed);
       nodes.push(...parsed.nodes);
       unparsed.push(...parsed.unparsed);
     }
@@ -132,6 +138,22 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const cited = new Set(complies.map((l) => l.to));
   for (const p of [...principles.nodes, ...adrs.map((a) => a.node)]) {
     if (!cited.has(p.id)) constitutionGaps.push({ kind: 'unused-principle', nodeId: p.id, ...(p.loc ? { loc: p.loc } : {}), message: `${p.label} is cited by no feature` });
+  }
+
+  // Amendments (feature 017): explicit links from a feature to what it changes in the specification.
+  const nodeIds = new Set(nodes.map((n) => n.id));
+  const featureIdSet = new Set(features.map((f) => f.id));
+  const amends: TraceLink[] = [];
+  for (const a of amendments) {
+    const to = a.target.includes('/') ? a.target : `feature:${a.target}`;
+    if (a.target.includes('/') ? !nodeIds.has(a.target) : !featureIdSet.has(a.target)) {
+      unparsed.push({ ...a.loc, text: a.text, reason: `amendment target ${a.target} is not in the specification` });
+      continue;
+    }
+    amends.push({
+      id: `amends:feature:${a.featureId}->${to}`, kind: 'amends', from: `feature:${a.featureId}`, to, provenance: 'explicit',
+      change: a.op, ...(a.reason ? { reason: a.reason } : {}), evidence: [{ ...a.loc, excerpt: a.text }],
+    });
   }
 
   const codeFiles = files.filter((f) => isCodeFile(f.path, f.size));
@@ -172,7 +194,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     },
     features,
     nodes,
-    links: [...explicit.links, ...(backlog?.links ?? []), ...inferred.links, ...dependencies, ...complies],
+    links: [...explicit.links, ...(backlog?.links ?? []), ...inferred.links, ...dependencies, ...complies, ...amends],
     gaps: [
       // Epics have no spec.md or tasks.md to miss.
       ...computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files).filter((x) => !backlog || x.kind !== 'missing-artifact'),
