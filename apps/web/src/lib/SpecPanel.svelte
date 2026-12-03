@@ -11,8 +11,18 @@
     /** Open features, shared with the Tasks column (014); the panel keeps its own when absent */
     open?: ReadonlySet<string>;
     ontoggle?: (featureId: string) => void;
+    /** Elements amended by later features, by target id (feature 017) */
+    amended?: Map<string, { featureId: string; op: string }[]>;
   }
-  let { items, related, selected, expandAll = false, onselect, open, ontoggle }: Props = $props();
+  let { items, related, selected, expandAll = false, onselect, open, ontoggle, amended }: Props = $props();
+  /** "modified by 015, 016": how later features amend an element, by operation */
+  const amendedText = (id: string) => {
+    const list = amended?.get(id) ?? [];
+    const byOp = new Map<string, string[]>();
+    for (const a of list) byOp.set(a.op, [...(byOp.get(a.op) ?? []), a.featureId]);
+    const verb: Record<string, string> = { modifies: 'modified', removes: 'removed', withdraws: 'withdrawn' };
+    return [...byOp].map(([op, fs]) => `${verb[op] ?? op} by ${fs.join(', ')}`).join('; ');
+  };
 
   /** Stories toggled away from the default (closed by default, open with expandAll). */
   let toggled = $state<Set<string>>(new Set());
@@ -63,6 +73,7 @@
     >
       <span class="id">{i.label}</span>
       <span class="title">{i.title}</span>
+      {#if amended?.has(i.id)}<span class="amended">{amendedText(i.id)}</span>{/if}
       <span class="cov">{coverageText(i)}</span>
       {@render bar(i, max)}
     </button>
@@ -90,6 +101,7 @@
         <span class="caret" aria-hidden="true">{featureOpen(f.id) ? '▾' : '▸'}</span>
         <span class="id">{f.label}</span>
         <span class="title">{f.title}</span>
+        {#if amended?.has(`feature:${f.id}`)}<span class="amended">{amendedText(`feature:${f.id}`)}</span>{/if}
         <span class="cov">{coverageText(f)}</span>
       </button>
       {#if featureOpen(f.id)}
@@ -125,6 +137,7 @@
                   >
                     <span class="id">{s.label}</span>
                     <span class="title">{s.title}</span>
+                    {#if amended?.has(s.id)}<span class="amended">{amendedText(s.id)}</span>{/if}
                     <span class="cov">{coverageText(s)}</span>
                     {@render bar(s, max)}
                   </button>
@@ -147,6 +160,15 @@
 </ul>
 
 <style>
+  .amended {
+    flex: none;
+    font-size: 0.64rem;
+    color: var(--warn, #b54708);
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0 0.25rem;
+    white-space: nowrap;
+  }
   ul {
     list-style: none;
     margin: 0;
