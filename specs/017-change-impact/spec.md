@@ -143,3 +143,9 @@ The developer selects an element on the dashboard and sees its estimated impact 
 
 - Amendment lines name targets by the ids Spectra shows (`NNN/FR-###`, `NNN/US#`, `NNN/SC-###`, `NNN/T###`, or `NNN`).
 - Base refs are entered by hand; Spectra does not browse history.
+
+## Amendments
+
+What this feature changes in earlier specifications (feature 017).
+
+- **MODIFIES 001/FR-006**: Each spec.md is also parsed for its Status line and its Amendments section.

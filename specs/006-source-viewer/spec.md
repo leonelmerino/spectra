@@ -82,3 +82,9 @@ Code is colored by language, so its structure (keywords, strings, comments, name
 - **SC-001**: From each of the five entry points (Selection, treemap, dependency graph, Gaps, Overlap/Evolution lists), a file opens in one action.
 - **SC-002**: A 2,000-line file opens and is colored in at most 300 ms on a typical laptop.
 - **SC-003**: The initial bundle grows by less than 5 KB (gzip). The highlighter is a separate chunk.
+
+## Amendments
+
+What this feature changes in earlier specifications (feature 017).
+
+- **MODIFIES 001/FR-013**: The source opens in a docked viewer with syntax colors, from every view, instead of the detail panel.

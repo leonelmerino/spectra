@@ -129,3 +129,11 @@ The developer opens a story, requirement or task in the source viewer and reads 
 - Backlog item ids look like `MET-B-027`: a prefix of letters and dashes and three digits.
 - The epic label looks like `epic:<prefix>EP<n>`.
 - Anonymous GitHub access allows 60 requests per hour, so reading issues must stay within a few tens of calls.
+
+## Amendments
+
+What this feature changes in earlier specifications (feature 017).
+
+- **MODIFIES 001/FR-005**: A feature can also be an epic of a backlog in GitHub issues.
+- **MODIFIES 001/FR-017**: The Repository Requirements are worded for backlogs when the project is one.
+- **MODIFIES 001/FR-026**: In backlog projects the constitution axis shows the ADRs as decisions.

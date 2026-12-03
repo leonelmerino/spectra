@@ -84,3 +84,11 @@ The page has no second feature list. Choosing a feature happens in the toolbar, 
 
 - **SC-001**: On relego, the 4 non-pass edges are drawn strong and the 51 pass edges faint. On paper-repo, the 2 non-pass edges are strong.
 - **SC-002**: Every line not understood is reachable from the Gaps panel, and none from anywhere else.
+
+## Amendments
+
+What this feature changes in earlier specifications (feature 017).
+
+- **MODIFIES 001/FR-005**: Features are chosen in the toolbar's filter only; the feature list below the dashboard is removed.
+- **MODIFIES 001/FR-007**: Lines not understood are listed in the Gaps panel, each opening in the source viewer.
+- **MODIFIES 001/FR-026**: Pass edges are faint; every other status stands out.

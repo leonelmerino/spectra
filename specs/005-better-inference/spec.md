@@ -93,3 +93,9 @@ In repositories whose tasks name no files, a story still reaches most of the cod
 
 - One repository with a hand-written truth (product-api) is thin evidence. Benchmark B guards against tuning to it.
 - The targets come from the error analysis of 2026-12-02. If a signal does not deliver them, the measured values are reported and the target is revisited with the owner, as with feature 001's SC-003.
+
+## Amendments
+
+What this feature changes in earlier specifications (feature 017).
+
+- **MODIFIES 001/FR-009**: Inference also matches HTTP methods in calls and weighs the story's context; the cut for requirements is 0.8 of the best match.

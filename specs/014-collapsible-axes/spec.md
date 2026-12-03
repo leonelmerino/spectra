@@ -96,3 +96,10 @@ Whatever the developer selects, in any view, is visible on the axes.
 
 - **SC-001**: On relego with all features, the dashboard draws at most 12 edges between Specification and Tasks, against 315 before.
 - **SC-002**: A task opened from another view is visible and selected on the axes, with no extra click.
+
+## Amendments
+
+What this feature changes in earlier specifications (feature 017).
+
+- **MODIFIES 001/FR-027**: Requirements and tasks under a story are collapsed by default and open on demand.
+- **MODIFIES 001/FR-028**: Task rows are grouped in collapsible feature and story groups that share their open state with the Specification axis.
