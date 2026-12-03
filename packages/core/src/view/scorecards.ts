@@ -30,7 +30,8 @@ const FEATURE_CHECKS = new Set<CheckId>(['R2', 'R3', 'R4']);
 export function featureScorecards(ix: TraceIndex): FeatureScorecard[] {
   const all = ix.filter.feature === null ? ix : indexTrace(ix.graph, { feature: null, provenance: ix.filter.provenance });
   const g = all.graph;
-  const hasConstitution = g.nodes.some((n) => n.kind === 'principle');
+  // Backlog projects relate ADRs to epics; there is no Constitution Check to miss (feature 016).
+  const hasConstitution = g.source.format !== 'backlog' && g.nodes.some((n) => n.kind === 'principle');
   const strongest = (id: string): Provenance | 'none' => {
     let best: Provenance | 'none' = 'none';
     for (const c of all.chainsFrom.get(id) ?? []) if (best === 'none' || STRENGTH[c.provenance] > STRENGTH[best]) best = c.provenance;

@@ -2,7 +2,7 @@
   import { analyze, GitHubSource, LocalSource, SourceError, type RepoSource, type TraceGraph } from '@spectra/core';
   import Dashboard from './lib/Dashboard.svelte';
   import OpenRepo from './lib/OpenRepo.svelte';
-  import { CHECK_NAMES, plural, repoChecks } from './lib/summary.ts';
+  import { checkNames, plural, repoChecks } from './lib/summary.ts';
   import './app.css';
 
   type State =
@@ -63,7 +63,7 @@
       {/each}
       <ul class="checks">
         {#each repoChecks(graph) as c (c.id)}
-          <li class:unmet={!c.met}><b>{c.id}</b> {CHECK_NAMES[c.id]}: {c.met ? 'met' : 'not met'} · {c.detail}</li>
+          <li class:unmet={!c.met}><b>{c.id}</b> {checkNames(graph)[c.id]}: {c.met ? 'met' : 'not met'} · {c.detail}</li>
         {/each}
       </ul>
     </section>

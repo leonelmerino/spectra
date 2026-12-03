@@ -6,8 +6,11 @@
     related: Related | null;
     selected: string | null;
     onselect: (sel: Selection) => void;
+    /** ADRs of a backlog project (feature 016) */
+    backlog?: boolean;
   }
-  let { view, related, selected, onselect }: Props = $props();
+  let { view, related, selected, onselect, backlog = false }: Props = $props();
+  const unit = $derived(backlog ? 'epic' : 'feature');
 
   const max = $derived(Math.max(1, ...view.principles.map((p) => p.weight)));
   const isHl = (id: string) => related !== null && (related.principles?.has(id) ?? false);
@@ -15,11 +18,15 @@
 </script>
 
 {#if view.principles.length === 0}
-  <p class="muted">No principles found in <code>.specify/memory/constitution.md</code> (R6).</p>
+  {#if backlog}
+    <p class="muted">No ADRs found in a folder named <code>adr</code> (R6).</p>
+  {:else}
+    <p class="muted">No principles found in <code>.specify/memory/constitution.md</code> (R6).</p>
+  {/if}
 {:else}
   <ul class="principles">
     {#each view.principles as p (p.id)}
-      {@const name = `${p.label} · cited by ${p.weight} feature${p.weight === 1 ? '' : 's'}`}
+      {@const name = `${p.label} · cited by ${p.weight} ${unit}${p.weight === 1 ? '' : 's'}`}
       <li>
         <button
           type="button"
@@ -41,10 +48,14 @@
     {/each}
   </ul>
   <p class="legend">
-    <span class="sw pass"></span> pass (faint) <span class="sw note"></span> with note <span class="sw deferred"></span> deferred or simplified
-    <span class="sw deviation"></span> deviation · exceptions stand out
+    {#if backlog}
+      <span class="sw pass"></span> accepted (faint) <span class="sw deferred"></span> proposed <span class="sw deviation"></span> superseded · exceptions stand out
+    {:else}
+      <span class="sw pass"></span> pass (faint) <span class="sw note"></span> with note <span class="sw deferred"></span> deferred or simplified
+      <span class="sw deviation"></span> deviation · exceptions stand out
+    {/if}
   </p>
-  {#if withoutCheck}
+  {#if withoutCheck && !backlog}
     <p class="muted">{withoutCheck} feature{withoutCheck === 1 ? '' : 's'} without a Constitution Check</p>
   {/if}
   {#if view.stale.length}

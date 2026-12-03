@@ -9,6 +9,18 @@ export const CHECK_NAMES: Record<CheckId, string> = {
   R6: 'Constitution and Constitution Checks',
 };
 
+/** The same checks worded for a backlog project (feature 016). */
+export const BACKLOG_CHECK_NAMES: Record<CheckId, string> = {
+  R1: 'Backlog items in GitHub issues',
+  R2: 'Backlog items',
+  R3: 'Acceptance criteria',
+  R4: 'Work issues',
+  R5: 'Source code',
+  R6: 'Architecture decision records',
+};
+
+export const checkNames = (g: TraceGraph): Record<CheckId, string> => (g.source.format === 'backlog' ? BACKLOG_CHECK_NAMES : CHECK_NAMES);
+
 export const repoChecks = (g: TraceGraph): Check[] => g.checks.filter((c) => !c.featureId);
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;

@@ -103,6 +103,8 @@
   const spec = $derived(specTree(ix));
   const tasks = $derived(taskTree(ix));
   const cview = $derived(constitutionView(ix));
+  /** A backlog of GitHub issues with ADRs (feature 016): epics and decisions instead of features and principles */
+  const backlog = $derived(graph.source.format === 'backlog');
   const rel = $derived(selection ? related(ix, selection) : null);
   /** What the specification axes highlight: the spec element or task behind a selected file, else the selection. */
   const relSpec = $derived(context ? related(ix, context) : rel);
@@ -174,9 +176,9 @@
 <section class="dashboard" aria-label="Dashboard">
   <div class="toolbar">
     <span class="feature">
-      <label for="feature-filter">Feature</label>
+      <label for="feature-filter">{backlog ? 'Epic' : 'Feature'}</label>
       <select id="feature-filter" value={feature ?? ''} onchange={setFeature}>
-        <option value="">All features</option>
+        <option value="">{backlog ? 'All epics' : 'All features'}</option>
         {#each graph.features as f (f.id)}
           <option value={f.id}>{f.id} {f.title}</option>
         {/each}
@@ -208,9 +210,9 @@
     <div class="grid">
       <div class="trace" bind:this={traceEl}>
         <Connectors container={traceEl} {edges} />
-        <section class="axis constitution" aria-label="Constitution">
-          <h3>Constitution</h3>
-          <ConstitutionAxis view={cview} related={relSpec} selected={selectedId} onselect={select} />
+        <section class="axis constitution" aria-label={backlog ? 'Decisions (ADRs)' : 'Constitution'}>
+          <h3>{backlog ? 'Decisions (ADRs)' : 'Constitution'}</h3>
+          <ConstitutionAxis view={cview} related={relSpec} selected={selectedId} onselect={select} {backlog} />
         </section>
         <section class="axis spec" aria-label="Specification">
           <h3>Specification</h3>
