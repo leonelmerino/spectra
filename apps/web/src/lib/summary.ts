@@ -1,12 +1,4 @@
-import type { Check, CheckId, Feature, Provenance, TraceGraph, Unparsed } from '@spectra/core';
-
-export interface FeatureSummary {
-  id: string;
-  dir: string;
-  title: string;
-  counts: { stories: number; requirements: number; criteria: number; tasks: number };
-  unmet: CheckId[];
-}
+import type { Check, CheckId, Provenance, TraceGraph } from '@spectra/core';
 
 export const CHECK_NAMES: Record<CheckId, string> = {
   R1: 'Feature folders',
@@ -17,29 +9,7 @@ export const CHECK_NAMES: Record<CheckId, string> = {
   R6: 'Constitution and Constitution Checks',
 };
 
-/** View data derived from the TraceGraph only (FR-016). */
-export function featureSummaries(g: TraceGraph): FeatureSummary[] {
-  return g.features.map((f) => {
-    const count = (kind: string) => g.nodes.filter((n) => n.featureId === f.id && n.kind === kind).length;
-    return {
-      id: f.id,
-      dir: f.dir,
-      title: f.title,
-      counts: {
-        stories: count('story'),
-        requirements: count('requirement'),
-        criteria: count('criterion'),
-        tasks: count('task'),
-      },
-      unmet: g.checks.filter((c) => c.featureId === f.id && !c.met).map((c) => c.id),
-    };
-  });
-}
-
 export const repoChecks = (g: TraceGraph): Check[] => g.checks.filter((c) => !c.featureId);
-export const featureChecks = (g: TraceGraph, id: string): Check[] => g.checks.filter((c) => c.featureId === id);
-export const unparsedFor = (g: TraceGraph, f: Feature): Unparsed[] =>
-  g.unparsed.filter((u) => u.path === f.dir || u.path.startsWith(`${f.dir}/`));
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 

@@ -12,5 +12,5 @@ description: "Task list for 015 Constitution Exceptions and One Place per Fact"
 - [X] T004 [P] E2E: exceptions strong on paper-repo and relego; no feature list; a line not understood opens at its line in apps/web/e2e/exceptions.spec.ts, updating apps/web/e2e/open-repo.spec.ts and apps/web/e2e/matrix.spec.ts
 - [X] T005 [US1] Exception edges in apps/web/src/lib/axes.ts, apps/web/src/lib/Connectors.svelte and apps/web/src/lib/ConstitutionAxis.svelte
 - [X] T006 [US2] Lines not understood in packages/core/src/gaps.ts and apps/web/src/lib/GapSummary.svelte
-- [ ] T007 [US2] Remove the feature list in apps/web/src/App.svelte, apps/web/src/lib/FeaturePicker.svelte, apps/web/src/lib/UnparsedList.svelte and apps/web/src/lib/summary.ts
+- [X] T007 [US2] Remove the feature list in apps/web/src/App.svelte, apps/web/src/lib/FeaturePicker.svelte, apps/web/src/lib/UnparsedList.svelte and apps/web/src/lib/summary.ts
 - [ ] T008 Document the change in README.md

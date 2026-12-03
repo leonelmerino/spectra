@@ -1,10 +1,8 @@
 <script lang="ts">
   import { analyze, GitHubSource, LocalSource, SourceError, type RepoSource, type TraceGraph } from '@spectra/core';
   import Dashboard from './lib/Dashboard.svelte';
-  import FeaturePicker from './lib/FeaturePicker.svelte';
   import OpenRepo from './lib/OpenRepo.svelte';
-  import UnparsedList from './lib/UnparsedList.svelte';
-  import { CHECK_NAMES, featureChecks, featureSummaries, plural, repoChecks, unparsedFor } from './lib/summary.ts';
+  import { CHECK_NAMES, plural, repoChecks } from './lib/summary.ts';
   import './app.css';
 
   type State =
@@ -14,7 +12,7 @@
 
   let app = $state<State>({ kind: 'idle', error: null });
   let source: RepoSource | null = null;
-  /** Feature filter shared by the dashboard and the feature list (null = all features). */
+  /** The dashboard's feature filter (null = all features). */
   let selected = $state<string | null>(null);
   const select = (id: string | null) => (selected = id);
 
@@ -34,9 +32,6 @@
   }
 
   const graph = $derived(app.kind === 'loaded' ? app.graph : null);
-  const summaries = $derived(graph ? featureSummaries(graph) : []);
-  const feature = $derived(graph?.features.find((f) => f.id === selected) ?? null);
-  const summary = $derived(summaries.find((s) => s.id === selected) ?? null);
 </script>
 
 <header>
@@ -76,33 +71,6 @@
     {#key graph}
       <Dashboard {graph} feature={selected} onfeature={select} readFile={(p) => source!.read(p)} />
     {/key}
-
-    <h2 class="section">Features</h2>
-    <div class="layout">
-      <FeaturePicker features={summaries} {selected} onselect={select} />
-
-      {#if feature && summary}
-        <section class="feature" aria-label={`Feature ${feature.id}`}>
-          <h2><span class="muted">{feature.id}</span> {feature.title}</h2>
-          <p class="dir"><code>{feature.dir}</code></p>
-          <ul class="counts">
-            <li>{plural(summary.counts.stories, 'story', 'stories')}</li>
-            <li>{plural(summary.counts.requirements, 'requirement')}</li>
-            <li>{plural(summary.counts.criteria, 'success criterion', 'success criteria')}</li>
-            <li>{plural(summary.counts.tasks, 'task')}</li>
-          </ul>
-          <h3>Repository Requirements</h3>
-          <ul class="checks">
-            {#each featureChecks(graph, feature.id) as c (c.id)}
-              <li class:unmet={!c.met}><b>{c.id}</b> {CHECK_NAMES[c.id]}: {c.met ? 'met' : 'not met'} · {c.detail}</li>
-            {/each}
-          </ul>
-          <UnparsedList items={unparsedFor(graph, feature)} />
-        </section>
-      {:else}
-        <p class="muted pick">Pick a feature to filter the dashboard and see its details.</p>
-      {/if}
-    </div>
   {/if}
 </main>
 
@@ -159,52 +127,5 @@
   .checks li.unmet::before {
     content: '✗ ';
     color: var(--warn);
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
-  }
-  @media (max-width: 760px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
-  }
-  .feature {
-    display: grid;
-    gap: 0.75rem;
-    min-width: 0;
-  }
-  h2 {
-    margin: 0;
-    font-size: 1.2rem;
-  }
-  h3 {
-    margin: 0.5rem 0 0;
-    font-size: 1rem;
-  }
-  .dir {
-    margin: 0;
-  }
-  .counts {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .counts li {
-    background: var(--surface-2);
-    border-radius: 999px;
-    padding: 0.2rem 0.7rem;
-    font-size: 0.85rem;
-  }
-  .section {
-    margin: 0.5rem 0 0;
-  }
-  .pick {
-    margin: 0.5rem 0;
   }
 </style>
