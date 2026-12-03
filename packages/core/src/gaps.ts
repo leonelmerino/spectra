@@ -1,6 +1,6 @@
 // Gaps (User Story 4, data-model.md "Gap").
 import type { MissingPath } from './links/explicit.ts';
-import type { Feature, Gap, TraceLink, TraceNode } from './model/graph.ts';
+import type { Feature, Gap, TraceLink, TraceNode, Unparsed } from './model/graph.ts';
 import type { FileEntry } from './sources/source.ts';
 import { indexTrace, type TraceIndex } from './view/trace-index.ts';
 
@@ -49,15 +49,19 @@ export interface GapSummary {
   files: string[];
   missingFiles: Gap[];
   missingArtifacts: Gap[];
+  /** Lines Spectra did not understand in the filtered features; all of them with all features (015) */
+  unparsed: Unparsed[];
 }
 
 export function gapSummary(ix: TraceIndex): GapSummary {
   const features = new Set(ix.features.map((f) => f.id));
+  const dirs = ix.features.map((f) => f.dir);
   const all = ix.filter.feature === null ? ix : indexTrace(ix.graph, { feature: null, provenance: ix.filter.provenance });
   return {
     requirements: ix.elements.filter((e) => e.kind === 'requirement' && !(ix.chainsFrom.get(e.id) ?? []).length).map((e) => e.id),
     files: all.files.filter((f) => !(all.chainsTo.get(f.id) ?? []).length).map((f) => f.id),
     missingFiles: ix.graph.gaps.filter((g) => g.kind === 'missing-file' && features.has(g.featureId!)),
     missingArtifacts: ix.graph.gaps.filter((g) => g.kind === 'missing-artifact' && features.has(g.featureId!)),
+    unparsed: ix.filter.feature === null ? ix.graph.unparsed : ix.graph.unparsed.filter((u) => dirs.some((d) => u.path === d || u.path.startsWith(`${d}/`))),
   };
 }

@@ -6,7 +6,7 @@
     summary: GapSummary;
     titleOf: (id: string) => string;
     onselect: (sel: Selection) => void;
-    onview?: (path: string) => void;
+    onview?: (path: string, line?: number) => void;
   }
   let { summary, titleOf, onselect, onview }: Props = $props();
   const LIMIT = 30;
@@ -52,6 +52,20 @@
         <li class="text">{g.message}</li>
       {/each}
     </ul>
+  </section>
+  <section>
+    <h4>Lines not understood ({summary.unparsed.length})</h4>
+    <ul>
+      {#each summary.unparsed.slice(0, LIMIT) as u, i (i)}
+        {@const where = `${u.path.slice(u.path.lastIndexOf('/') + 1)}:${u.line}`}
+        <li>
+          <button type="button" aria-label={`${where} ${u.reason}`} title={`${u.path}:${u.line} · ${u.text}`} onclick={() => onview?.(u.path, u.line)}
+            >{where} {u.reason}</button
+          >
+        </li>
+      {/each}
+    </ul>
+    {#if summary.unparsed.length > LIMIT}<p class="more">and {summary.unparsed.length - LIMIT} more</p>{/if}
   </section>
 </div>
 
