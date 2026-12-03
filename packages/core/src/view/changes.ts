@@ -207,7 +207,7 @@ export interface CodeChangeDelta {
     featureId: string;
     title: string;
     specChanged: boolean;
-    elements: { id: string; kind: TraceNode['kind']; label: string; text: string; provenance: Provenance; confidence?: number; files: string[] }[];
+    elements: { id: string; kind: TraceNode['kind']; label: string; text: string; provenance: Provenance; confidence?: number; files: string[]; viaShared: boolean }[];
     tasks: { id: string; label: string; text: string; files: string[] }[];
   }[];
   /** Changed code files that nothing in the specification reaches */
@@ -216,14 +216,21 @@ export interface CodeChangeDelta {
   removed: { path: string; status: string; tasks: string[] }[];
   /** Features whose spec files changed in the range, even if no changed code reaches them */
   specFeatures: string[];
+  /** Changed code files that many features reach (FR-009) */
+  shared: { path: string; features: number }[];
   /** Changed files that are neither code nor specification */
   otherFiles: number;
 }
 
+/** A file reached by this many features or more is shared: changing it says little about any one of them. */
+export const SHARED_MIN = 4;
+
 const SPEC_DIR = /^specs\/(\d+)-[^/]+\//;
 
 /** Walks the traceability graph backwards from the files changed between two commits (FR-008). */
-export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges): CodeChangeDelta {
+export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges, opts: { sharedMin?: number } = {}): CodeChangeDelta {
+  const sharedMin = opts.sharedMin ?? SHARED_MIN;
+  const shared: CodeChangeDelta['shared'] = [];
   const ix = allFeatures(ixIn);
   const g = ix.graph;
   const order = new Map(g.nodes.map((n, i) => [n.id, i]));
@@ -256,6 +263,8 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges): CodeCha
       unspecified.push({ path: f.path, status: f.status });
       continue;
     }
+    const reaching = new Set(chains.map((c) => ix.nodeById.get(c.from)?.featureId).filter(Boolean)).size;
+    if (reaching >= sharedMin) shared.push({ path: f.path, features: reaching });
     for (const c of chains) {
       const n = ix.nodeById.get(c.from);
       if (!n) continue;
@@ -268,7 +277,7 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges): CodeCha
       if (!SPEC_KINDS.has(n.kind)) continue;
       const e = elements.get(n.id);
       if (!e) {
-        elements.set(n.id, { id: n.id, kind: n.kind, label: local(n.id), text: n.kind === 'story' ? n.label : (n.text ?? n.label), provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}), files: [f.path] });
+        elements.set(n.id, { id: n.id, kind: n.kind, label: local(n.id), text: n.kind === 'story' ? n.label : (n.text ?? n.label), provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}), files: [f.path], viaShared: false });
         continue;
       }
       if (!e.files.includes(f.path)) e.files.push(f.path);
@@ -286,6 +295,8 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges): CodeCha
     return { ...r, tasks: [...named].sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0)) };
   }).filter((r) => r.tasks.length > 0);
 
+  const sharedPaths = new Set(shared.map((x) => x.path));
+  for (const e of elements.values()) e.viaShared = e.files.every((p) => sharedPaths.has(p));
   const featureOf = (id: string) => ix.nodeById.get(id)?.featureId ?? '';
   const featureIds = new Set([...elements.keys(), ...tasks.keys()].map(featureOf));
   const byOrder = (a: { id: string }, b: { id: string }) => order.get(a.id)! - order.get(b.id)!;
@@ -303,6 +314,7 @@ export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges): CodeCha
     unspecified: unspecified.sort(byPath),
     removed,
     specFeatures: [...specFeatures].sort(),
+    shared: shared.sort(byPath),
     otherFiles,
   };
 }
@@ -317,15 +329,23 @@ export function draftAmendments(d: CodeChangeDelta): string {
     '',
   ];
   // Features whose spec changed in the range are the change itself, not amended by it.
+  const viaShared: string[] = [];
   for (const f of d.features) {
     if (f.specChanged) continue;
     for (const e of [...f.elements].sort((a, b) => STRENGTH[b.provenance] - STRENGTH[a.provenance])) {
+      if (e.viaShared) {
+        viaShared.push(e.id);
+        continue;
+      }
       const how = e.provenance === 'inferred' ? `inferred${e.confidence !== undefined ? ` ${e.confidence.toFixed(2)}` : ''}, ` : '';
       lines.push(`- **MODIFIES ${e.id}**: … (${how}code changed: ${e.files.join(', ')})`);
     }
   }
   for (const r of d.removed) for (const t of r.tasks) lines.push(`- **REMOVES ${t}**: … (${r.path} was ${r.status})`);
   lines.push('');
+  if (viaShared.length) {
+    lines.push(`<!-- Shared files changed, reached by many features; check whether these need amending: ${viaShared.join(', ')} (${d.shared.map((x) => `${x.path}, ${x.features} features`).join('; ')}). -->`);
+  }
   if (d.unspecified.length) {
     lines.push(`<!-- Changed code no specification reaches: ${d.unspecified.map((u) => `${u.path} (${u.status})`).join(', ')}. Specify it in this feature, or name it in a task. -->`);
   }

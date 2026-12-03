@@ -77,3 +77,15 @@ describe('compareEstimate (017 FR-010)', () => {
     });
   });
 });
+
+describe('shared files (017 FR-009)', () => {
+  it('summarizes elements reached only through files many features share', async () => {
+    const shared = await analyze(new MemSource({ ...REPO, 'specs/002-change/tasks.md': `${REPO['specs/002-change/tasks.md']}- [ ] T002 [US1] Reuse src/beta.ts\n` }));
+    const d = codeChangeDelta(indexTrace(shared, { feature: null, provenance: new Set(['explicit'] as const) }), { ...changes, files: [{ path: 'src/beta.ts', status: 'modified' }] }, { sharedMin: 2 });
+    expect(d.shared).toEqual([{ path: 'src/beta.ts', features: 2 }]);
+    expect(d.features.flatMap((f) => f.elements.map((e) => [e.id, e.viaShared]))).toEqual([['001/US1', true], ['002/US1', true]]);
+    const draft = draftAmendments(d);
+    expect(draft).not.toContain('MODIFIES');
+    expect(draft).toContain('<!-- Shared files changed, reached by many features; check whether these need amending: 001/US1, 002/US1 (src/beta.ts, 2 features). -->');
+  });
+});

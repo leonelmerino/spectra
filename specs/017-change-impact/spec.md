@@ -37,6 +37,7 @@
 
   Spectra writes this as a **draft Amendments section** the developer can copy into a new feature. Spectra stays read-only (Constitution II): it proposes, the developer writes.
 - Q: Can the estimate be checked? → A: Yes. With a declared change selected, comparing its estimated set with the files that actually changed gives three lists (anticipated and changed, anticipated but unchanged, changed but not anticipated) and their precision and recall. The last list is where an agent, or a person, touched code outside what the specification said.
+- Q: What about files that many features reach, like the dashboard every view adds a tab to? → A: A change to such a hub file would put a MODIFIES line for every feature that reaches it (12 in Spectra's own history). The draft lists elements reached only through files that 4 or more features reach in one note instead, naming the files and how many features share them. The delta itself keeps them, marked as shared.
 - Q: Undeclared changes ("what if I changed this requirement")? → A: The current selection on the dashboard can be taken as the starting set of a change that is not written yet.
 - Q: Backlog projects (016)? → A: Their code changes work the same way. Declared changes there (maintenance issues, superseding ADRs) are left for later.
 
@@ -120,7 +121,7 @@ The developer selects an element on the dashboard and sees its estimated impact 
 - **FR-006**: The Specification axis MUST mark elements amended by a later feature, naming the feature and the operation.
 - **FR-007**: For a repository opened from GitHub, Spectra MUST read the code changes between an entered base and the opened commit with GitHub's compare (one request), and report when the list was cut at 300 files.
 - **FR-008**: From code changes, Spectra MUST list per feature the elements and tasks reaching changed code files (strongest provenance), the changed code files nothing reaches, the removed or renamed files that tasks still name, and the features whose spec files changed.
-- **FR-009**: Spectra MUST produce a draft Amendments section from code changes and offer to copy it; it MUST NOT write to the repository.
+- **FR-009**: Spectra MUST produce a draft Amendments section from code changes and offer to copy it; it MUST NOT write to the repository. Elements reached only through shared files (reached by 4 or more features) MUST be summarized in one note rather than one line each.
 - **FR-010**: With a declared change selected, Spectra MUST compare its estimated code files with the changed code files: anticipated and changed, anticipated but unchanged, changed but not anticipated, precision and recall.
 - **FR-011**: The provenance and confidence filters MUST apply to estimated and reverse impact as they do to every view.
 
