@@ -2166,6 +2166,14 @@
           "packages/core/src/view/selection.ts"
         ],
         [
+          "US1",
+          "packages/core/test/speckit/intent-analyze.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/speckit/intent.test.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/ChangesView.svelte"
         ],
@@ -2183,14 +2191,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T001",
-          "packages/core/test/speckit/intent.test.ts"
-        ],
-        [
-          "T002",
-          "packages/core/test/speckit/intent-analyze.test.ts"
-        ],
         [
           "T003",
           "packages/core/src/speckit/intent.ts"
