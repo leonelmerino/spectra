@@ -44,6 +44,17 @@ describe('axisEdges (014 FR-003)', () => {
   });
 });
 
+describe('constitution exceptions (015 FR-001)', () => {
+  it('marks every principle edge that is not a plain pass as an exception', () => {
+    const view = { ...cview, edges: [
+      { principle: 'principle:p', feature: '001', status: 'pass', linkId: 'a' },
+      { principle: 'principle:q', feature: '001', status: 'deferred', linkId: 'b' },
+      { principle: 'principle:r', feature: '002', status: 'pass-with-note', linkId: 'c' },
+    ] } as unknown as ConstitutionView;
+    expect(axisEdges(view, [], none, null).map((e) => e.cls)).toEqual(['pass', 'deferred exception', 'pass-with-note exception']);
+  });
+});
+
 describe('open state (014 FR-004, FR-006)', () => {
   it('starts collapsed for all features, and fully open for one filtered feature', () => {
     expect(defaultOpen(tasks, false)).toEqual(none);

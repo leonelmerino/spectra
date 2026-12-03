@@ -103,23 +103,11 @@
         ],
         [
           "US1",
-          "apps/web/src/lib/FeaturePicker.svelte"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/FeaturePicker.test.ts"
-        ],
-        [
-          "US1",
           "apps/web/src/lib/OpenRepo.svelte"
         ],
         [
           "US1",
           "apps/web/src/lib/OpenRepo.test.ts"
-        ],
-        [
-          "US1",
-          "apps/web/src/lib/UnparsedList.svelte"
         ],
         [
           "US1",
@@ -527,6 +515,18 @@
         ]
       ],
       "missingFiles": [
+        [
+          "T017",
+          "apps/web/src/lib/FeaturePicker.test.ts"
+        ],
+        [
+          "T025",
+          "apps/web/src/lib/FeaturePicker.svelte"
+        ],
+        [
+          "T025",
+          "apps/web/src/lib/UnparsedList.svelte"
+        ],
         [
           "T065",
           "apps/web/src/lib/SourceView.svelte"
@@ -1795,19 +1795,11 @@
         ],
         [
           "US2",
-          "apps/web/src/lib/FeaturePicker.svelte"
-        ],
-        [
-          "US2",
           "apps/web/src/lib/GapSummary.svelte"
         ],
         [
           "US2",
           "apps/web/src/lib/GapSummary.test.ts"
-        ],
-        [
-          "US2",
-          "apps/web/src/lib/UnparsedList.svelte"
         ],
         [
           "US2",
@@ -1823,6 +1815,10 @@
         ],
         [
           "shared",
+          "apps/web/e2e/exceptions.spec.ts"
+        ],
+        [
+          "shared",
           "apps/web/e2e/matrix.spec.ts"
         ],
         [
@@ -1832,8 +1828,12 @@
       ],
       "missingFiles": [
         [
-          "T004",
-          "apps/web/e2e/exceptions.spec.ts"
+          "T007",
+          "apps/web/src/lib/FeaturePicker.svelte"
+        ],
+        [
+          "T007",
+          "apps/web/src/lib/UnparsedList.svelte"
         ]
       ],
       "criterionIds": [
