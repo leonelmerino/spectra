@@ -17,7 +17,7 @@
 
 Measured on Spectra's own repository, opened at 2b68700 and compared with 5db3543 (the work of feature 016).
 
-- **SC-001.** The Changes tab lists 005, 006, 014, 015, 016 and 017 as modifications of 001, and 002 as withdrawn. 001/FR-005 and 001/FR-026 are each amended by three later features, while 001's own text was never updated: the drift this feature makes visible.
+- **SC-001.** The Changes tab lists 005, 006, 014, 015, 016 and 017 as modifications of 001, and 002 as withdrawn. 001/FR-005 and 001/FR-026 are each amended by two later features (015 and 016), while 001's own text was never updated: the drift this feature makes visible.
 - **SC-002.** One request to GitHub's compare. Every changed code file under `packages/core/src/backlog/` is reached by 016's tasks; 016's spec files changed in the same range.
 - **SC-003.** 016 as a declared change, explicit and derived links: the estimate named 16 code files, all of which changed (**precision 1.00**); 26 code files changed, so **recall 0.62**. With inferred links too: precision 0.89, recall 0.62. The 10 changed files nobody anticipated are the useful list: `Dashboard.svelte`, `summary.ts` and `scorecards.ts` changed without a task naming them, a fix to the source viewer (006 T009) landed in the range, and the rest are fixture and schema test files.
 - **Hub files.** The first draft for this range had 15 MODIFIES lines, most of them because `Dashboard.svelte` (reached by 13 features) and `graph.ts` (4) changed. Summarizing elements reached only through files 4 or more features share (FR-009) brought it to 4 lines and one note.
