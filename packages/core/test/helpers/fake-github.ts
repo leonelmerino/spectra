@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FsSource } from './fs-source.ts';
 
@@ -29,6 +30,32 @@ function issuesOf(root: string): IssuesFile {
   }
 }
 
+const STATUS: Record<string, string> = { A: 'added', M: 'modified', D: 'removed', R: 'renamed', C: 'copied', T: 'changed' };
+
+/**
+ * GitHub's compare of `base` with the fixture's head (feature 017): from `.compare.json` (keyed by base) when the
+ * fixture has one, else from the fixture's own git history (the `spectra` fixture). Null when the base is unknown.
+ */
+function compareOf(root: string, base: string): unknown {
+  const file = join(root, '.compare.json');
+  if (existsSync(file)) return (JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>)[base] ?? null;
+  try {
+    const run = (...args: string[]) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+    run('cat-file', '-e', `${base}^{commit}`);
+    const files = run('diff', '--name-status', '-M', base, 'HEAD')
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => {
+        const [code, a, b] = line.split('\t');
+        const status = STATUS[code![0]!] ?? 'modified';
+        return status === 'renamed' ? { filename: b, previous_filename: a, status } : { filename: a, status };
+      });
+    return { status: 'ahead', total_commits: Number(run('rev-list', '--count', `${base}..HEAD`).trim()), files };
+  } catch {
+    return null;
+  }
+}
+
 const DEFAULT_SHA = 'a'.repeat(40);
 
 /** A fetch that answers like api.github.com and raw.githubusercontent.com, from directories on disk. */
@@ -45,6 +72,13 @@ export function fakeGitHubFetch(repos: FakeRepo[], opts: FakeOptions = {}): type
           'x-ratelimit-remaining': '0',
           'x-ratelimit-reset': '1800000000',
         });
+      }
+      const cm = url.pathname.match(/^\/repos\/([^/]+)\/([^/]+)\/compare\/(.+)\.\.\.(.+)$/);
+      const cr = cm && repos.find((x) => x.owner === cm[1] && x.repo === cm[2]);
+      if (cm) {
+        if (!cr) return json({ message: 'Not Found' }, 404);
+        const answer = compareOf(cr.root, decodeURIComponent(cm[3]!));
+        return answer ? json(answer) : json({ message: 'Not Found' }, 404);
       }
       const im = url.pathname.match(/^\/repos\/([^/]+)\/([^/]+)\/issues(?:\/(\d+)\/sub_issues)?$/);
       const ir = im && repos.find((x) => x.owner === im[1] && x.repo === im[2]);

@@ -2080,17 +2080,17 @@
         [
           "US2",
           "packages/core/test/helpers/fake-github.ts"
-        ]
-      ],
-      "missingFiles": [
+        ],
         [
-          "T008",
+          "US2",
           "packages/core/test/sources/github-compare.test.ts"
         ],
         [
-          "T009",
+          "US2",
           "packages/core/test/view/code-changes.test.ts"
-        ],
+        ]
+      ],
+      "missingFiles": [
         [
           "T012",
           "apps/web/src/lib/ChangesView.test.ts"
