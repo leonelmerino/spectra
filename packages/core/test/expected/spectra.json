@@ -2027,6 +2027,10 @@
         ],
         [
           "US1",
+          "apps/web/src/lib/ChangesView.svelte"
+        ],
+        [
+          "US1",
           "apps/web/src/lib/ChangesView.test.ts"
         ],
         [
@@ -2098,12 +2102,7 @@
           "apps/web/e2e/changes.spec.ts"
         ]
       ],
-      "missingFiles": [
-        [
-          "T014",
-          "apps/web/src/lib/ChangesView.svelte"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",

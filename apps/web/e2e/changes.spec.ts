@@ -30,7 +30,7 @@ test.describe('017: changes and their impact, in both directions', () => {
     await page.getByLabel('Base commit, branch or tag').fill('5db3543');
     await page.getByRole('button', { name: 'Compare' }).click();
     const code = page.getByRole('region', { name: 'Code changes' });
-    await expect(code.getByRole('list', { name: 'Reached by the specification' })).toContainText('016');
+    await expect(code.getByRole('list', { name: 'Reached by the specification', exact: true })).toContainText('016');
     await expect(code.getByLabel('Draft amendments')).toContainText('## Amendments');
     await expect(code.getByRole('list', { name: 'Not reached by the specification' })).toContainText('fixtures/backlog/patrol-backlog/src/monitoring/gaps.py');
   });

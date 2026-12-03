@@ -13,6 +13,7 @@
     confidenceView,
     THETA,
     fileImpact,
+    amendmentsOf,
     verificationView,
     gapSummary,
     findCodeNode,
@@ -25,6 +26,7 @@
     type Provenance,
     type Selection,
     type TraceGraph,
+    type CodeChanges,
   } from '@spectra/core';
   import Connectors, { type Edge } from './Connectors.svelte';
   import ConstitutionAxis from './ConstitutionAxis.svelte';
@@ -44,6 +46,7 @@
   import OverlapView from './OverlapView.svelte';
   import ProvenanceFilter from './ProvenanceFilter.svelte';
   import SpecPanel from './SpecPanel.svelte';
+  import ChangesView from './ChangesView.svelte';
   import TaskStrip from './TaskStrip.svelte';
   import Treemap from './Treemap.svelte';
   import { linkCounts, plural } from './summary.ts';
@@ -57,8 +60,10 @@
     onfeature: (id: string | null) => void;
     /** Reads a repository file, for the source view */
     readFile: (path: string) => Promise<string>;
+    /** GitHub's compare, for code changes (feature 017); absent for local folders */
+    compare?: (base: string) => Promise<CodeChanges>;
   }
-  let { graph, feature, onfeature, readFile }: Props = $props();
+  let { graph, feature, onfeature, readFile, compare }: Props = $props();
 
   let provenance = $state<Set<Provenance>>(new Set(['explicit', 'derived', 'inferred']));
   /** The file shown in the source viewer (feature 006) */
@@ -75,7 +80,7 @@
   let selection = $state<Selection | null>(null);
   /** The spec element or task selected before a file, so the detail shows the link between them */
   let context = $state<Selection | null>(null);
-  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'progress' | 'matrix' | 'overlap' | 'evolution'>('dashboard');
+  let tab = $state<'dashboard' | 'scorecards' | 'verification' | 'impact' | 'confidence' | 'flow' | 'vocabulary' | 'progress' | 'matrix' | 'overlap' | 'evolution' | 'changes'>('dashboard');
   let flowDepth = $state(2);
   /** Opens a flow node in the dashboard (feature 011) */
   function openFlowNode(n: FlowNode) {
@@ -143,6 +148,8 @@
   const matrix = $derived(matrixFeature ? toMatrix(graph, matrixFeature, { expanded: new Set(expanded), provenance, minConfidence }) : null);
 
   const selectedId = $derived(selection?.id ?? null);
+  /** Elements amended by later features (feature 017) */
+  const amended = $derived(amendmentsOf(graph));
   const detail = $derived(selection ? detailFor(ix, selection, context) : null);
   const gaps = $derived(gapSummary(ix));
   const titleOf = (id: string) => graph.nodes.find((n) => n.id === id)?.text ?? '';
@@ -203,6 +210,7 @@
       <button type="button" role="tab" aria-selected={tab === 'matrix'} onclick={() => (tab = 'matrix')}>Matrix</button>
       <button type="button" role="tab" aria-selected={tab === 'overlap'} onclick={() => (tab = 'overlap')}>Overlap</button>
       <button type="button" role="tab" aria-selected={tab === 'evolution'} onclick={() => (tab = 'evolution')}>Evolution</button>
+      <button type="button" role="tab" aria-selected={tab === 'changes'} onclick={() => (tab = 'changes')}>Changes</button>
     </div>
   </div>
 
@@ -224,6 +232,7 @@
             onselect={select}
             open={openAxes.features}
             ontoggle={toggleFeatureAxis}
+            {amended}
           />
         </section>
         <section class="axis tasks" aria-label="Tasks">
@@ -390,6 +399,19 @@
           select({ kind: 'task', id });
         }}
         onview={view}
+      />
+    </section>
+  {:else if tab === 'changes'}
+    <section class="panel" aria-label="Changes">
+      <ChangesView
+        {ix}
+        {selection}
+        {compare}
+        onview={view}
+        onselect={(sel) => {
+          tab = 'dashboard';
+          select(sel);
+        }}
       />
     </section>
   {:else if tab === 'overlap'}

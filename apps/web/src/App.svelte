@@ -11,7 +11,7 @@
     | { kind: 'loaded'; graph: TraceGraph };
 
   let app = $state<State>({ kind: 'idle', error: null });
-  let source: RepoSource | null = null;
+  let source = $state.raw<RepoSource | null>(null);
   /** The dashboard's feature filter (null = all features). */
   let selected = $state<string | null>(null);
   const select = (id: string | null) => (selected = id);
@@ -69,7 +69,7 @@
     </section>
 
     {#key graph}
-      <Dashboard {graph} feature={selected} onfeature={select} readFile={(p) => source!.read(p)} />
+      <Dashboard {graph} feature={selected} onfeature={select} readFile={(p) => source!.read(p)} compare={source?.compare ? (b) => source!.compare!(b) : undefined} />
     {/key}
   {/if}
 </main>
