@@ -21,7 +21,7 @@ description: "Task list for 017 Changes and Their Impact, in Both Directions"
 - [X] T008 [P] [US2] Test compare() of the GitHub source in packages/core/test/sources/github-compare.test.ts, served by packages/core/test/helpers/fake-github.ts
 - [X] T009 [P] [US2] Test codeChangeDelta, draftAmendments and compareEstimate in packages/core/test/view/code-changes.test.ts
 - [X] T010 [US2] compare() in packages/core/src/sources/source.ts and packages/core/src/sources/github.ts
-- [ ] T011 [US2] codeChangeDelta, draftAmendments and compareEstimate in packages/core/src/view/changes.ts
+- [X] T011 [US2] codeChangeDelta, draftAmendments and compareEstimate in packages/core/src/view/changes.ts
 
 ## Phase 3: Web
 

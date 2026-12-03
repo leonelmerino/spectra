@@ -1,6 +1,7 @@
 // Changes and their impact, in both directions (feature 017).
-import { isTestPath } from '../code/classify.ts';
+import { isCodeFile, isTestPath } from '../code/classify.ts';
 import type { ChangeOp, Provenance, TraceGraph, TraceNode } from '../model/graph.ts';
+import type { CodeChanges } from '../sources/source.ts';
 import { indexTrace, STRENGTH, type TraceIndex } from './trace-index.ts';
 
 export interface DeclaredChange {
@@ -196,3 +197,159 @@ export function impactOfChange(ix: TraceIndex, c: DeclaredChange): ChangeImpact 
   return imp;
 }
 
+
+// ---- Code changes back to the specification (US2) ----
+
+export interface CodeChangeDelta {
+  range: { base: string; head: string; commits: number; truncated: boolean };
+  /** Per feature: elements and tasks whose chains reach changed code, and whether the feature's spec changed too */
+  features: {
+    featureId: string;
+    title: string;
+    specChanged: boolean;
+    elements: { id: string; kind: TraceNode['kind']; label: string; text: string; provenance: Provenance; confidence?: number; files: string[] }[];
+    tasks: { id: string; label: string; text: string; files: string[] }[];
+  }[];
+  /** Changed code files that nothing in the specification reaches */
+  unspecified: { path: string; status: string }[];
+  /** Removed files (and old names of renamed ones) that tasks still name */
+  removed: { path: string; status: string; tasks: string[] }[];
+  /** Features whose spec files changed in the range, even if no changed code reaches them */
+  specFeatures: string[];
+  /** Changed files that are neither code nor specification */
+  otherFiles: number;
+}
+
+const SPEC_DIR = /^specs\/(\d+)-[^/]+\//;
+
+/** Walks the traceability graph backwards from the files changed between two commits (FR-008). */
+export function codeChangeDelta(ixIn: TraceIndex, changes: CodeChanges): CodeChangeDelta {
+  const ix = allFeatures(ixIn);
+  const g = ix.graph;
+  const order = new Map(g.nodes.map((n, i) => [n.id, i]));
+  const specFeatures = new Set<string>();
+  const unspecified: CodeChangeDelta['unspecified'] = [];
+  const gone: { path: string; status: string }[] = [];
+  let otherFiles = 0;
+  type El = CodeChangeDelta['features'][number]['elements'][number];
+  type Tk = CodeChangeDelta['features'][number]['tasks'][number];
+  const elements = new Map<string, El>();
+  const tasks = new Map<string, Tk>();
+
+  for (const f of changes.files) {
+    const spec = SPEC_DIR.exec(f.path);
+    if (spec) {
+      specFeatures.add(spec[1]!);
+      continue;
+    }
+    if (f.previous && f.status === 'renamed') gone.push({ path: f.previous, status: 'renamed' });
+    if (f.status === 'removed') {
+      gone.push({ path: f.path, status: 'removed' });
+      continue;
+    }
+    if (!isCodeFile(f.path, 0)) {
+      otherFiles += 1;
+      continue;
+    }
+    const chains = ix.chainsTo.get(`file:${f.path}`) ?? [];
+    if (!chains.length) {
+      unspecified.push({ path: f.path, status: f.status });
+      continue;
+    }
+    for (const c of chains) {
+      const n = ix.nodeById.get(c.from);
+      if (!n) continue;
+      if (n.kind === 'task') {
+        const t = tasks.get(n.id) ?? { id: n.id, label: local(n.id), text: n.text ?? n.label, files: [] };
+        if (!t.files.includes(f.path)) t.files.push(f.path);
+        tasks.set(n.id, t);
+        continue;
+      }
+      if (!SPEC_KINDS.has(n.kind)) continue;
+      const e = elements.get(n.id);
+      if (!e) {
+        elements.set(n.id, { id: n.id, kind: n.kind, label: local(n.id), text: n.kind === 'story' ? n.label : (n.text ?? n.label), provenance: c.provenance, ...(c.confidence !== undefined ? { confidence: c.confidence } : {}), files: [f.path] });
+        continue;
+      }
+      if (!e.files.includes(f.path)) e.files.push(f.path);
+      if (STRENGTH[c.provenance] > STRENGTH[e.provenance]) {
+        e.provenance = c.provenance;
+        delete e.confidence;
+      }
+    }
+  }
+
+  // Removed files still named by tasks: through the missing-file gaps and the tasks' named paths.
+  const removed = gone.map((r) => {
+    const named = new Set(g.gaps.filter((x) => x.kind === 'missing-file' && x.path === r.path && x.nodeId).map((x) => x.nodeId!));
+    for (const n of g.nodes) if (n.kind === 'task' && ((n.attrs.paths as string[] | undefined) ?? []).includes(r.path)) named.add(n.id);
+    return { ...r, tasks: [...named].sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0)) };
+  }).filter((r) => r.tasks.length > 0);
+
+  const featureOf = (id: string) => ix.nodeById.get(id)?.featureId ?? '';
+  const featureIds = new Set([...elements.keys(), ...tasks.keys()].map(featureOf));
+  const byOrder = (a: { id: string }, b: { id: string }) => order.get(a.id)! - order.get(b.id)!;
+  return {
+    range: { base: changes.base, head: changes.head, commits: changes.commits, truncated: changes.truncated },
+    features: g.features
+      .filter((f) => featureIds.has(f.id))
+      .map((f) => ({
+        featureId: f.id,
+        title: f.title,
+        specChanged: specFeatures.has(f.id),
+        elements: [...elements.values()].filter((e) => featureOf(e.id) === f.id).sort(byOrder),
+        tasks: [...tasks.values()].filter((t) => featureOf(t.id) === f.id).sort(byOrder),
+      })),
+    unspecified: unspecified.sort(byPath),
+    removed,
+    specFeatures: [...specFeatures].sort(),
+    otherFiles,
+  };
+}
+
+/** A draft Amendments section from code changes (FR-009), for the developer to review and paste; Spectra never writes it. */
+export function draftAmendments(d: CodeChangeDelta): string {
+  const { base, head, commits } = d.range;
+  const lines = [
+    '## Amendments',
+    '',
+    `<!-- Draft by Spectra from the code changes ${base}...${head.slice(0, 7)} (${commits} commit${commits === 1 ? '' : 's'}). Each line names an element whose code changed; describe the change, or delete the line. -->`,
+    '',
+  ];
+  // Features whose spec changed in the range are the change itself, not amended by it.
+  for (const f of d.features) {
+    if (f.specChanged) continue;
+    for (const e of [...f.elements].sort((a, b) => STRENGTH[b.provenance] - STRENGTH[a.provenance])) {
+      const how = e.provenance === 'inferred' ? `inferred${e.confidence !== undefined ? ` ${e.confidence.toFixed(2)}` : ''}, ` : '';
+      lines.push(`- **MODIFIES ${e.id}**: … (${how}code changed: ${e.files.join(', ')})`);
+    }
+  }
+  for (const r of d.removed) for (const t of r.tasks) lines.push(`- **REMOVES ${t}**: … (${r.path} was ${r.status})`);
+  lines.push('');
+  if (d.unspecified.length) {
+    lines.push(`<!-- Changed code no specification reaches: ${d.unspecified.map((u) => `${u.path} (${u.status})`).join(', ')}. Specify it in this feature, or name it in a task. -->`);
+  }
+  if (d.specFeatures.length) lines.push(`<!-- Already specified in this range: ${d.specFeatures.join(', ')}. -->`);
+  return `${lines.join('\n')}\n`;
+}
+
+/** The estimate of a declared change against the code that actually changed (FR-010). */
+export function compareEstimate(impact: ChangeImpact, changes: CodeChanges): {
+  anticipatedChanged: string[];
+  anticipatedUnchanged: string[];
+  unanticipated: string[];
+  precision: number;
+  recall: number;
+} {
+  const anticipated = new Set(impact.files.map((f) => f.path));
+  const changed = new Set(changes.files.filter((f) => f.status !== 'removed' && isCodeFile(f.path, 0) && !SPEC_DIR.test(f.path)).map((f) => f.path));
+  const sort = (xs: Iterable<string>) => [...xs].sort();
+  const hit = sort([...anticipated].filter((p) => changed.has(p)));
+  return {
+    anticipatedChanged: hit,
+    anticipatedUnchanged: sort([...anticipated].filter((p) => !changed.has(p))),
+    unanticipated: sort([...changed].filter((p) => !anticipated.has(p))),
+    precision: anticipated.size ? hit.length / anticipated.size : 0,
+    recall: changed.size ? hit.length / changed.size : 0,
+  };
+}
