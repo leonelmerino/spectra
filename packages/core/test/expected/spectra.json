@@ -2051,6 +2051,10 @@
         ],
         [
           "US1",
+          "packages/core/src/view/changes.ts"
+        ],
+        [
+          "US1",
           "packages/core/test/speckit/amendments-analyze.test.ts"
         ],
         [
@@ -2071,14 +2075,14 @@
         ],
         [
           "US2",
+          "packages/core/src/view/changes.ts"
+        ],
+        [
+          "US2",
           "packages/core/test/helpers/fake-github.ts"
         ]
       ],
       "missingFiles": [
-        [
-          "T006",
-          "packages/core/src/view/changes.ts"
-        ],
         [
           "T008",
           "packages/core/test/sources/github-compare.test.ts"
@@ -2086,10 +2090,6 @@
         [
           "T009",
           "packages/core/test/view/code-changes.test.ts"
-        ],
-        [
-          "T011",
-          "packages/core/src/view/changes.ts"
         ],
         [
           "T012",

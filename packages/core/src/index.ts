@@ -27,3 +27,4 @@ export { specFlow, type FlowNode, type SpecFlow } from './view/flow.ts';
 export { CODE_ONLY_LIMIT, unpackVocabulary } from './links/vocabulary.ts';
 export { displayTerm, vocabularyView, type VocabularyEntry, type VocabularyView } from './view/vocabulary.ts';
 export { taskProgress, type ProgressPhase, type ProgressTask, type TaskProgress } from './view/progress.ts';
+export { amendmentsOf, changeImpact, declaredChanges, impactOfChange, type ChangeImpact, type DeclaredChange, type ImpactFile, type StartRole } from './view/changes.ts';
