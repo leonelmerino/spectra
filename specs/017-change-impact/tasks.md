@@ -8,7 +8,7 @@ description: "Task list for 017 Changes and Their Impact, in Both Directions"
 
 ## Phase 1: Declared changes and estimated impact (US1, US3)
 
-- [ ] T001 [P] [US1] Test the amendments parser and the status line in packages/core/test/speckit/amendments.test.ts
+- [X] T001 [P] [US1] Test the amendments parser and the status line in packages/core/test/speckit/amendments.test.ts
 - [ ] T002 [P] [US1] Test amends links, feature status and unknown targets in packages/core/test/speckit/amendments-analyze.test.ts
 - [ ] T003 [P] [US1] Test declaredChanges and changeImpact in packages/core/test/view/changes.test.ts
 - [ ] T004 [US1] Amendments parser in packages/core/src/speckit/amendments.ts and the status line in packages/core/src/speckit/spec-parser.ts

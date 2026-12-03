@@ -1970,6 +1970,145 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "017",
+      "dir": "specs/017-change-impact",
+      "title": "Changes and Their Impact, in Both Directions",
+      "artifacts": {
+        "spec": "specs/017-change-impact/spec.md",
+        "tasks": "specs/017-change-impact/tasks.md"
+      },
+      "counts": {
+        "stories": 3,
+        "scenarios": 12,
+        "requirements": 11,
+        "criteria": 3,
+        "tasks": 16,
+        "taggedTasks": 14
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 45,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P1",
+          "line": 66,
+          "scenarios": 6
+        },
+        {
+          "id": "US3",
+          "priority": "P3",
+          "line": 88,
+          "scenarios": 1
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "apps/web/src/App.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/Dashboard.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/SpecPanel.svelte"
+        ],
+        [
+          "US1",
+          "packages/core/src/analyze.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/model/graph.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/speckit/spec-parser.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/speckit/amendments-analyze.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/speckit/amendments.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/view/changes.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/sources/github.ts"
+        ],
+        [
+          "US2",
+          "packages/core/src/sources/source.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/helpers/fake-github.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T004",
+          "packages/core/src/speckit/amendments.ts"
+        ],
+        [
+          "T006",
+          "packages/core/src/view/changes.ts"
+        ],
+        [
+          "T008",
+          "packages/core/test/sources/github-compare.test.ts"
+        ],
+        [
+          "T009",
+          "packages/core/test/view/code-changes.test.ts"
+        ],
+        [
+          "T011",
+          "packages/core/src/view/changes.ts"
+        ],
+        [
+          "T012",
+          "apps/web/src/lib/ChangesView.test.ts"
+        ],
+        [
+          "T013",
+          "apps/web/e2e/changes.spec.ts"
+        ],
+        [
+          "T014",
+          "apps/web/src/lib/ChangesView.svelte"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -2215,6 +2354,21 @@
     {
       "id": "R4",
       "featureId": "016",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "017",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "017",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "017",
       "met": true
     },
     {
