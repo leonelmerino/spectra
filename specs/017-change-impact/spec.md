@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft
+**Status**: Complete (2026-12-03). Comparing 5db3543 with 2b68700 takes one request and attributes the backlog code to 016 (SC-002); 016's estimate against its real changes: precision 1.00, recall 0.62 (SC-003).
 
 **Input**: User description: "In Spec-Driven Development, once a system is specified and built, how does one go back and maintain it? Maintenance may modify a specification, a plan or a task. How could we define an abstraction that encapsulates a maintenance, for bugs or new functionality, to see its impact on the system?" Then: "Yes, let's do that. Also: tools for maintaining code are mature, so one may change the generated code directly, for example to fix a bug. How could changes made to the code be reflected back in the specification? Perhaps the same model of change deltas could work, starting from changes in the code or other artifacts."
 

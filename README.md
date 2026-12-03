@@ -33,6 +33,7 @@ Once the code exists, the thread from each requirement to the lines that impleme
 - [Use cases](#use-cases)
 - [How links are found](#how-links-are-found)
 - [What your repository needs](#what-your-repository-needs)
+- [Changes and their impact](#changes-and-their-impact)
 - [Backlog projects](#backlog-projects)
 - [Privacy and limits](#privacy-and-limits)
 - [Install and develop](#install-and-develop)
@@ -255,6 +256,8 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **In which phase did each feature stop, and what is left?** | **Progress** tab; click the phase marked *stopped here*. | relego: 7 features done; 005, 006 and 009 stopped in their last phase (*Polish*), with documentation and validation tasks left; 012 has none of its 69 tasks checked. |
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
+| **Which earlier decisions did a later feature change, and what does that reach?** | **Changes** tab; pick a change. | Spectra: 015 and 016 both modify 001/FR-005, whose own text still describes the feature list 015 removed. |
+| **I fixed something directly in the code: which part of the specification should change?** | **Changes** tab → *Code changes*, with the commit the work started from. | Spectra, 5db3543 → 2b68700: the backlog code is attributed to 016, and a draft Amendments section is ready to copy. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
 | **Is the specification well-formed?** | The checks (R1–R6) at the top and in Scorecards, and *Lines not understood* in Gaps. | relego 004's `spec.md` still contains the template's placeholder stories, reported as duplicate ids at their lines. |
 
@@ -299,6 +302,38 @@ Spectra follows Spec Kit's conventions and never fails on deviations: what it ca
 - tag every task with its story;
 - write the file path in each task;
 - give each plan a Constitution Check table.
+
+## Changes and their impact
+
+A specified system keeps changing: a later feature fixes a bug or widens what an earlier one said ([feature 017](specs/017-change-impact/spec.md)). Spectra makes such a change explicit and shows its impact, in both directions.
+
+**Declaring a change.** Add an `## Amendments` section to the later feature's `spec.md`, one line per element it changes:
+
+```markdown
+## Amendments
+
+- **MODIFIES 001/FR-005**: Features are chosen in the toolbar only; the list below the dashboard is gone.
+- **REMOVES 004/FR-003**: …
+- **WITHDRAWS 002**: …
+```
+
+Targets are the ids Spectra shows (`NNN/FR-###`, `NNN/US#`, `NNN/SC-###`, `NNN/T###`) or a feature number. A feature whose `**Status**:` starts with *Withdrawn* is a change too. Amended elements are marked on the Specification axis ("modified by 015, 016").
+
+**Estimated impact.** The **Changes** tab lists the declared changes. Picking one shows, following change impact analysis (Bohner and Arnold):
+- the *starting set*: the elements it amends and its own;
+- the tasks and code files they reach, with each link's provenance;
+- the files that import those files, at each depth, with tests marked;
+- the other elements that reach the same files and *may regress*.
+
+"Impact of the selection" does the same for whatever is selected on the dashboard, before any amendment is written.
+
+**From code back to the specification.** Code is often maintained with code tools, outside the specification. For a repository opened from GitHub, enter the commit, branch or tag the work started from. Spectra reads the changed files with one request and walks the graph backwards:
+- changed files the specification reaches → the elements that may need a MODIFIES;
+- changed files nothing reaches → code that needs a specification;
+- removed or renamed files that tasks still name → candidates for REMOVES;
+- spec files changed in the same range → whether the specification moved with the code.
+
+Spectra writes this as a draft Amendments section to copy into a new feature; it never writes to the repository. Files that 4 or more features reach (such as a dashboard every view adds to) are summarized in one note instead of one line per feature. With a declared change selected, its estimate is compared with what actually changed: anticipated and changed, anticipated but unchanged, changed but not anticipated, with precision and recall. On Spectra's own feature 016 the estimate had precision 1.00 and recall 0.62; the files nobody anticipated were the dashboard and two summaries no task named.
 
 ## Backlog projects
 
@@ -384,6 +419,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [014 Collapsible Axes](specs/014-collapsible-axes/spec.md): features and story groups collapse, so the dashboard's axes scale to large repositories.
 - [015 Constitution Exceptions](specs/015-constitution-exceptions/spec.md): pass checks recede so exceptions stand out; the old feature list is gone, its lines not understood now in Gaps.
 - [016 Backlog Projects](specs/016-backlog-projects/spec.md): projects whose specification is a backlog of GitHub issues with ADRs: epics, items, acceptance criteria, work issues and decisions.
+- [017 Changes and Their Impact](specs/017-change-impact/spec.md): declared amendments to earlier features, their estimated impact, and code changes between two commits traced back to the specification.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

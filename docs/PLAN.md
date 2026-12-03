@@ -10,12 +10,13 @@
 > - **007 Feature Scorecards**, **008 Requirement Verification**, **009 File Impact**, **010 Confidence Explorer**, **011 Specification Flow**, **012 Specification Vocabulary** y **013 Task Progress:** terminadas. Son las siete visualizaciones propuestas el 2026-12-02, hechas una a una.
 > - **014 Collapsible Axes** y **015 Constitution Exceptions:** terminadas.
 > - **016 Backlog Projects:** terminada (fase 1). Proyectos cuya especificación es un backlog de issues de GitHub con ADRs, como aau-cph-sw5/case-b-manning-patrol. Fase 2 pendiente: los pull requests que cierran un ítem como enlaces derivados al código (requiere token o un tope de llamadas).
+> - **017 Changes and Their Impact:** terminada. Cambios declarados con una sección `## Amendments` (MODIFIES, REMOVES, WITHDRAWS), su impacto estimado (Bohner y Arnold) y, en la otra dirección, los cambios de código entre dos commits llevados de vuelta a la especificación como un borrador de enmiendas. En la 016: precisión 1.00, cobertura 0.62.
 >
 > La arquitectura real difiere de la de abajo:
 > - no hay CLI;
 > - la web es Svelte 5 (no React);
 > - el grafo se calcula en el navegador con `packages/core`, que también corre en Node para los tests;
-> - el contrato es `specs/001-traceability-matrix/contracts/graph.schema.json` (2.2.0).
+> - el contrato es `specs/001-traceability-matrix/contracts/graph.schema.json` (2.3.0).
 >
 > Las fases de abajo quedan como contexto histórico.
 

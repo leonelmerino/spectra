@@ -3,7 +3,7 @@
 Spectra is built with Spec-Driven Development, using Spec Kit's structure by hand (no CLI).
 
 - Constitution: `.specify/memory/constitution.md`. It governs everything; read it first.
-- Features: `specs/NNN-name/` (spec, plan, tasks, and research, data-model and contracts where needed). 001 defines the graph contract (`specs/001-traceability-matrix/contracts/graph.schema.json`, now 2.2.0) and the dashboard; 002 is withdrawn; 003–015 add views; 016 reads backlog projects (GitHub issues and ADRs). The README lists them all.
+- Features: `specs/NNN-name/` (spec, plan, tasks, and research, data-model and contracts where needed). 001 defines the graph contract (`specs/001-traceability-matrix/contracts/graph.schema.json`, now 2.3.0) and the dashboard; 002 is withdrawn; 003–015 add views; 016 reads backlog projects (GitHub issues and ADRs); 017 adds changes (`## Amendments` sections) and their impact. A feature that changes an earlier one declares it in its own `## Amendments` section. The README lists them all.
 - Templates: `.specify/templates/`.
 
 ## Rules for agents
