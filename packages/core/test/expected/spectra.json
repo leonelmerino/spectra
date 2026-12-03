@@ -2178,6 +2178,10 @@
           "packages/core/test/speckit/intent.test.ts"
         ],
         [
+          "US1",
+          "packages/core/test/view/intent.test.ts"
+        ],
+        [
           "US2",
           "apps/web/src/lib/ChangesView.svelte"
         ],
@@ -2187,18 +2191,10 @@
         ],
         [
           "US2",
-          "packages/core/test/view/changes.test.ts"
-        ],
-        [
-          "US2",
-          "packages/core/test/view/code-changes.test.ts"
+          "packages/core/test/view/intent-changes.test.ts"
         ]
       ],
       "missingFiles": [
-        [
-          "T006",
-          "packages/core/test/view/intent.test.ts"
-        ],
         [
           "T008",
           "packages/core/src/view/intent.ts"

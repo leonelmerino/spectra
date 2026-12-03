@@ -16,8 +16,8 @@ description: "Task list for 018 User Intent as Its Own Layer"
 
 ## Phase 2: Views (US1, US2)
 
-- [ ] T006 [P] [US1] Test intentView, intentBehind and the intent selection in packages/core/test/view/intent.test.ts
-- [ ] T007 [P] [US2] Test intent in changeImpact, codeChangeDelta and draftAmendments in packages/core/test/view/changes.test.ts and packages/core/test/view/code-changes.test.ts
+- [X] T006 [P] [US1] Test intentView, intentBehind and the intent selection in packages/core/test/view/intent.test.ts
+- [ ] T007 [P] [US2] Test intent in changeImpact, codeChangeDelta and draftAmendments in packages/core/test/view/intent-changes.test.ts
 - [ ] T008 [US1] intentView, intentBehind in packages/core/src/view/intent.ts and the intent selection in packages/core/src/view/selection.ts
 - [ ] T009 [US2] Intent in packages/core/src/view/changes.ts
 
