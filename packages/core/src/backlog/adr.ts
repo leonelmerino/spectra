@@ -2,7 +2,7 @@ import type { ComplianceStatus, TraceLink, TraceNode } from '../model/graph.ts';
 
 const ADR_FILE = /(^|\/)adrs?\/(\d{3,5})-[^/]+$/i;
 const TITLE = /^#\s+(?:ADR[-\s]*)?(\d{3,5})?\s*[.:—–-]?\s*(.+?)\.?\s*$/i;
-const FIELD = (name: string) => new RegExp(`^\\s*\\*\\*${name}\\s*[.:]?\\*\\*\\s*[.:]?\\s*(.+?)\\s*$`, 'i');
+const FIELD = (name: string) => new RegExp(`^\\s*\\*\\*${name}\\s*[.:]?\\*\\*\\s*[.:]?\\s*(.*?)\\s*$`, 'i');
 const STATUS = FIELD('Status');
 const RELATED = FIELD('Related(?: backlog)? items');
 const ID = /\b([A-Za-z]+(?:-[A-Za-z]+)*-\d{3})(?!\d)/g;
@@ -32,9 +32,14 @@ export function parseAdr(path: string, text: string): ParsedAdr | null {
   let related: ParsedAdr['related'] = null;
   lines.forEach((l, i) => {
     const s = STATUS.exec(l);
-    if (s && !status) status = s[1]!.replace(/\*\*/g, '').trim();
+    if (s && s[1] && !status) status = s[1].replace(/\*\*/g, '').trim();
     const r = RELATED.exec(l);
-    if (r && !related) related = { ids: [...r[1]!.matchAll(ID)].map((m) => m[1]!.toUpperCase()), line: i + 1, excerpt: l.trim() };
+    if (r && !related) {
+      // The value may follow on the next lines (a Markdown line break), up to a blank line.
+      let value = r[1]!;
+      for (let k = i + 1; !value && k < lines.length && lines[k]!.trim(); k += 1) value = [value, lines[k]!.trim()].filter(Boolean).join(' ');
+      related = { ids: [...value.matchAll(ID)].map((m) => m[1]!.toUpperCase()), line: i + 1, excerpt: value ? `${l.trim()} ${r[1] ? '' : value}`.trim() : l.trim() };
+    }
   });
   const word = /^(accepted|proposed|superseded|deprecated|rejected)\b/i.exec(status)?.[1];
   return {

@@ -21,6 +21,12 @@ describe('parseAdr', () => {
     expect(a.related).toEqual({ ids: ['MET-B-020', 'MET-B-021'], line: 5, excerpt: '**Related backlog items:** MET-B-020, MET-B-021' });
   });
 
+  it('reads related items written on the lines after the field, up to a blank line', () => {
+    const a = parseAdr('adr/0004-contract.md', '# ADR POSITIONING INTERFACE CONTRACT.\n\n**Status.** Accepted\n\n**Related backlog items.**  \nB-002\n\nBlocks: B-003\n')!;
+    expect(a.node.label).toBe('ADR 0004. POSITIONING INTERFACE CONTRACT');
+    expect(a.related).toEqual({ ids: ['B-002'], line: 5, excerpt: '**Related backlog items.** B-002' });
+  });
+
   it('takes the number from the file name when the heading has none', () => {
     const a = parseAdr('adr/0007-database.md', '# PostgreSQL as database\n\n**Status.** Accepted by the team\n')!;
     expect(a.node.label).toBe('ADR 0007. PostgreSQL as database');

@@ -76,7 +76,8 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     if ((parsed && parsed.nodes.length) || adrFiles.length) {
       format = 'backlog';
       backlog = parsed ?? { features: [], nodes: [], links: [], unparsed: [], files: new Map() };
-      adrs = (await mapLimit(adrFiles, READ_CONCURRENCY, async (f) => parseAdr(f.path, await source.read(f.path)))).filter((a): a is ParsedAdr => a !== null);
+      adrs = (await mapLimit(adrFiles, READ_CONCURRENCY, async (f) => parseAdr(f.path, await source.read(f.path)))).filter((a): a is ParsedAdr => a !== null)
+        .sort((a, b) => Number(a.node.attrs.numeral) - Number(b.node.attrs.numeral));
       features.push(...backlog.features);
       nodes.push(...backlog.nodes, ...adrs.map((a) => a.node));
       unparsed.push(...backlog.unparsed);
