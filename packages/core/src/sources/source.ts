@@ -16,6 +16,19 @@ export interface RepoSource {
   read(path: string): Promise<string>;
   /** The repository's issues, for backlog projects (feature 016); only sources on a host with issues have it. */
   issues?(): Promise<IssueData>;
+  /** The files changed between a base (commit, branch or tag) and this source's commit (feature 017) */
+  compare?(base: string): Promise<CodeChanges>;
+}
+
+/** Files changed between two commits (feature 017). */
+export interface CodeChanges {
+  base: string;
+  head: string;
+  /** Commits between base and head */
+  commits: number;
+  files: { path: string; status: 'added' | 'removed' | 'modified' | 'renamed' | string; previous?: string }[];
+  /** GitHub lists at most 300 files */
+  truncated: boolean;
 }
 
 export type SourceErrorReason =

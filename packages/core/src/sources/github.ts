@@ -1,5 +1,5 @@
 import { issuePath, issueText, itemsNeedingSubIssues, type Issue, type IssueData } from '../backlog/issues.ts';
-import { isIgnoredPath, SourceError, type FileEntry, type RepoSource } from './source.ts';
+import { isIgnoredPath, SourceError, type CodeChanges, type FileEntry, type RepoSource } from './source.ts';
 
 export interface GitHubRef {
   owner: string;
@@ -113,6 +113,17 @@ export class GitHubSource implements RepoSource {
       return { issues, subIssues, truncated };
     })();
     return this.#issues;
+  }
+
+  /** One request to GitHub's compare (017 FR-007). GitHub lists at most 300 files. */
+  async compare(base: string): Promise<CodeChanges> {
+    const url = `${API}/repos/${encodeURIComponent(this.#owner)}/${encodeURIComponent(this.#repo)}/compare/${encodePath(base)}...${this.commit}`;
+    const res = await request(this.#fetch, url);
+    if (res.status === 404) throw new SourceError('not-found', `No branch, tag or commit "${base}" in ${this.#owner}/${this.#repo}`);
+    if (!res.ok) throw new SourceError('network', `GitHub answered ${res.status} comparing ${base}`);
+    const body = (await res.json()) as { total_commits?: number; files?: { filename: string; status: string; previous_filename?: string }[] };
+    const files = (body.files ?? []).map((f) => ({ path: f.filename, status: f.status, ...(f.previous_filename ? { previous: f.previous_filename } : {}) }));
+    return { base, head: this.commit, commits: body.total_commits ?? 0, files, truncated: files.length >= 300 };
   }
 
   async read(path: string): Promise<string> {
