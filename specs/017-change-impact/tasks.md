@@ -26,7 +26,7 @@ description: "Task list for 017 Changes and Their Impact, in Both Directions"
 ## Phase 3: Web
 
 - [X] T012 [P] [US1] Component test in apps/web/src/lib/ChangesView.test.ts
-- [ ] T013 [P] E2E: declared changes, impact, selection, code changes and draft on Spectra in apps/web/e2e/changes.spec.ts
+- [X] T013 [P] E2E: declared changes, impact, selection, code changes and draft on Spectra in apps/web/e2e/changes.spec.ts
 - [ ] T014 [US1] Changes tab in apps/web/src/lib/ChangesView.svelte and apps/web/src/lib/Dashboard.svelte, compare passed from apps/web/src/App.svelte
 - [ ] T015 [US1] Amended elements marked in apps/web/src/lib/SpecPanel.svelte
 - [ ] T016 Measure SC-002 and SC-003 and document in README.md, docs/PLAN.md, docs/METAMODEL.md and CLAUDE.md
