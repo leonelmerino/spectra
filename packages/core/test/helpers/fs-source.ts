@@ -5,11 +5,16 @@ import { isIgnoredPath, type FileEntry, type RepoSource } from '../../src/source
 
 export const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
 export const FIXTURES = join(REPO_ROOT, 'fixtures', 'repos');
+/** Spec Kit fixtures, each with an inventory in test/expected/ */
 export const FIXTURE_NAMES = ['relego', 'paper-repo', 'product-api', 'spectra'] as const;
-export type FixtureName = (typeof FIXTURE_NAMES)[number];
+/** Spec Kit fixtures and the backlog fixture of feature 016 */
+export type FixtureName = (typeof FIXTURE_NAMES)[number] | 'patrol-backlog';
 
 export function fixtureRoot(name: FixtureName): string {
-  return name === 'spectra' ? REPO_ROOT : join(FIXTURES, name);
+  if (name === 'spectra') return REPO_ROOT;
+  // Committed synthetic fixtures (feature 016) live apart from the fetched ones.
+  if (name === 'patrol-backlog') return join(REPO_ROOT, 'fixtures', 'backlog', name);
+  return join(FIXTURES, name);
 }
 
 /** Node-only source over a directory on disk, used by tests. */

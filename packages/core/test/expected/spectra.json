@@ -1840,6 +1840,128 @@
         "SC-001",
         "SC-002"
       ]
+    },
+    {
+      "id": "016",
+      "dir": "specs/016-backlog-projects",
+      "title": "Backlog Projects from GitHub Issues",
+      "artifacts": {
+        "spec": "specs/016-backlog-projects/spec.md",
+        "tasks": "specs/016-backlog-projects/tasks.md"
+      },
+      "counts": {
+        "stories": 3,
+        "scenarios": 8,
+        "requirements": 10,
+        "criteria": 3,
+        "tasks": 12,
+        "taggedTasks": 10
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 33,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 53,
+          "scenarios": 3
+        },
+        {
+          "id": "US3",
+          "priority": "P3",
+          "line": 71,
+          "scenarios": 1
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "packages/core/src/analyze.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/model/graph.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/sources/github.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/sources/source.ts"
+        ],
+        [
+          "US1",
+          "packages/core/src/speckit/requirements.ts"
+        ],
+        [
+          "US3",
+          "apps/web/src/App.svelte"
+        ],
+        [
+          "US3",
+          "apps/web/src/lib/ConstitutionAxis.svelte"
+        ],
+        [
+          "shared",
+          "packages/core/test/helpers/fake-github.ts"
+        ],
+        [
+          "shared",
+          "packages/core/test/helpers/fs-source.ts"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T002",
+          "packages/core/test/backlog/issues.test.ts"
+        ],
+        [
+          "T003",
+          "packages/core/test/backlog/adr.test.ts"
+        ],
+        [
+          "T004",
+          "packages/core/test/sources/github-issues.test.ts"
+        ],
+        [
+          "T005",
+          "packages/core/test/backlog/analyze-backlog.test.ts"
+        ],
+        [
+          "T006",
+          "packages/core/src/backlog/issues.ts"
+        ],
+        [
+          "T007",
+          "packages/core/src/backlog/adr.ts"
+        ],
+        [
+          "T010",
+          "apps/web/e2e/backlog.spec.ts"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -2070,6 +2192,21 @@
     {
       "id": "R4",
       "featureId": "015",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "016",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "016",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "016",
       "met": true
     },
     {

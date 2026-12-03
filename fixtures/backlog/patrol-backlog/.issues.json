@@ -1,0 +1,213 @@
+{
+ "issues": [
+  {
+   "number": 50,
+   "title": "MET-B-014 implement gaps",
+   "state": "closed",
+   "labels": [],
+   "body": "Closes #40",
+   "pull_request": {
+    "url": "x"
+   },
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 46,
+   "title": "MET-B-DEV-001 Static analysis tool",
+   "state": "closed",
+   "labels": [
+    {
+     "name": "track:backend"
+    }
+   ],
+   "body": "Add a linter.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 45,
+   "title": "Enforce HTTPS for all traffic",
+   "state": "open",
+   "labels": [],
+   "body": "Not linked to any item.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 44,
+   "title": "MET-B-001 test",
+   "state": "closed",
+   "labels": [],
+   "body": "Check that the evidence rule holds in tests.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 43,
+   "title": "MET-B-002 AC1: Ingestion endpoint",
+   "state": "closed",
+   "labels": [],
+   "body": "Ingest observations through src/positioning/interface.py and reject invalid ones.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 42,
+   "title": "Hash chain for stored events",
+   "state": "closed",
+   "labels": [],
+   "body": "Chain each event in src/events/store.py to the previous head hash.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 41,
+   "title": "met-b-014-task-002 at-risk tracker frontend",
+   "state": "open",
+   "labels": [],
+   "body": "Show the counter on the dashboard.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 40,
+   "title": "MET-B-014-task-001 at risk counter backend",
+   "state": "closed",
+   "labels": [],
+   "body": "Count stations at risk in `src/coverage/gaps.py`.\n\n- [x] at_risk_count returns the number of gaps\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 25,
+   "title": "MET-B-025  Security measures",
+   "state": "open",
+   "labels": [
+    {
+     "name": "prio:could"
+    }
+   ],
+   "body": "**Priority** Must\n\n## User story\n\nAs the team, we want the security controls of the threat model, so that the system is protected.\n\n## Acceptance criteria\n\n\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 20,
+   "title": "MET-B-020  Append-only event store for presence and patrol records",
+   "state": "closed",
+   "labels": [
+    {
+     "name": "epic:B-EP8"
+    },
+    {
+     "name": "prio:must"
+    }
+   ],
+   "body": "> **Manning/patrol requirement (Case B)** · Epic B-EP8: Immutable records\n\n**Priority** Must\n\n## User story\n\nAs an Operations Administrator, I want presence and patrol records kept in an append-only event store, so that no record can be changed after the fact.\n\n## Acceptance criteria\n\n- [x] Events are appended and never updated or deleted.\n- [x] Each event is chained to the previous one by a hash.\n",
+   "sub_issues_summary": {
+    "total": 1,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 14,
+   "title": "MET-B-014  Coverage gap detection during the shift",
+   "state": "open",
+   "labels": [
+    {
+     "name": "epic:B-EP6"
+    },
+    {
+     "name": "prio:should"
+    },
+    {
+     "name": "status:ready"
+    }
+   ],
+   "body": "> **Manning/patrol requirement (Case B)** · Epic B-EP6: Coverage analytics and forecasting\n\n**Priority** Must\n\n## User story\n\nAs a Control Room Operator, I want to see coverage gaps during the shift, so that I can send a steward before a station breaches the patrol requirement.\n\n## Acceptance criteria\n\n- [x] A station whose last patrol is older than the tolerated gap is reported as a coverage gap.\n- [ ] The number of stations at risk is shown on the dashboard.\n- [ ] Gaps clear when the station is patrolled again.\n",
+   "sub_issues_summary": {
+    "total": 2,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 2,
+   "title": "MET-B-002  Positioning interface contract",
+   "state": "closed",
+   "labels": [
+    {
+     "name": "epic:B-EP1"
+    },
+    {
+     "name": "prio:must"
+    }
+   ],
+   "body": "> **Manning/patrol requirement (Case B)** · Epic B-EP1: Foundations and positioning\n\n**Priority** Must\n\n## User story\n\nAs a backend developer, I want a positioning interface contract, so that observations from any beacon vendor can be ingested.\n\n## Acceptance criteria\n\n- [x] A positioning observation carries the steward, the beacon and the time it was observed.\n- [x] Invalid observations are rejected at ingestion.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  },
+  {
+   "number": 1,
+   "title": "MET-B-001  Evidence rule decision: is presence asserted by the beacon",
+   "state": "closed",
+   "labels": [
+    {
+     "name": "case:B"
+    },
+    {
+     "name": "epic:B-EP1"
+    },
+    {
+     "name": "prio:must"
+    },
+    {
+     "name": "status:ready"
+    }
+   ],
+   "body": "> **Manning/patrol requirement (Case B)** · Epic B-EP1: Foundations and positioning\n\n**Priority** Must\n\n## User story\n\nAs an Operations Administrator, I want presence to be asserted by a beacon observation, so that the record is evidence and not a claim.\n\n## Acceptance criteria\n\n- [x] The evidence rule is recorded as an architecture decision record.\n- [ ] Every presence record names the observation it rests on.\n",
+   "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+   }
+  }
+ ],
+ "subIssues": {
+  "20": [
+   42
+  ]
+ }
+}

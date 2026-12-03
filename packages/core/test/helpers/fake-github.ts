@@ -15,6 +15,20 @@ export interface FakeOptions {
   calls?: string[];
 }
 
+interface IssuesFile {
+  issues: { number: number }[];
+  subIssues: Record<string, number[]>;
+}
+
+/** Issues of a fixture repository, from its `.issues.json` (feature 016); none when it has no such file. */
+function issuesOf(root: string): IssuesFile {
+  try {
+    return JSON.parse(readFileSync(join(root, '.issues.json'), 'utf8')) as IssuesFile;
+  } catch {
+    return { issues: [], subIssues: {} };
+  }
+}
+
 const DEFAULT_SHA = 'a'.repeat(40);
 
 /** A fetch that answers like api.github.com and raw.githubusercontent.com, from directories on disk. */
@@ -31,6 +45,16 @@ export function fakeGitHubFetch(repos: FakeRepo[], opts: FakeOptions = {}): type
           'x-ratelimit-remaining': '0',
           'x-ratelimit-reset': '1800000000',
         });
+      }
+      const im = url.pathname.match(/^\/repos\/([^/]+)\/([^/]+)\/issues(?:\/(\d+)\/sub_issues)?$/);
+      const ir = im && repos.find((x) => x.owner === im[1] && x.repo === im[2]);
+      if (im) {
+        if (!ir) return json({ message: 'Not Found' }, 404);
+        const data = issuesOf(ir.root);
+        if (im[3]) return json((data.subIssues[im[3]] ?? []).map((n) => data.issues.find((i) => i.number === n)).filter(Boolean));
+        const perPage = Number(url.searchParams.get('per_page') ?? 30);
+        const page = Number(url.searchParams.get('page') ?? 1);
+        return json(data.issues.slice((page - 1) * perPage, page * perPage));
       }
       const m = url.pathname.match(/^\/repos\/([^/]+)\/([^/]+)(?:\/(commits|git\/trees)\/(.+))?$/);
       const r = m && repos.find((x) => x.owner === m[1] && x.repo === m[2]);
