@@ -63,3 +63,21 @@ describe('ChangesView', () => {
     expect(screen.getByRole('region', { name: 'Code changes' })).toHaveTextContent('Comparing code changes needs a repository opened from GitHub.');
   });
 });
+
+describe('ChangesView with user intent (018 FR-006)', () => {
+  it('lists the intent behind a change, and behind the elements reached by changed code', async () => {
+    const { INTENT_REPO } = await import('../../../../packages/core/test/helpers/mem-source.ts');
+    const g = await analyze(new MemSource(INTENT_REPO));
+    const ixi = indexTrace(g, { feature: null, provenance: new Set(['explicit', 'derived'] as const) });
+    const compare = vi.fn(async () => ({ ...changes, files: [...changes.files, { path: 'specs/001-base/intent.md', status: 'modified' }] }));
+    render(ChangesView, { ix: ixi, selection: null, compare, onview: vi.fn(), onselect: vi.fn() });
+    const impact = screen.getByRole('region', { name: 'Estimated impact' });
+    expect(within(impact).getByRole('list', { name: 'User intent' })).toHaveTextContent('001/I1');
+    expect(within(impact).getByRole('list', { name: 'User intent' })).toHaveTextContent('Show the alpha total.');
+    await fireEvent.input(screen.getByLabelText('Base commit, branch or tag'), { target: { value: 'v1' } });
+    await fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    const code = await screen.findByRole('region', { name: 'Code changes' });
+    expect(await within(code).findByRole('list', { name: 'User intent behind the changed elements' })).toHaveTextContent('001/I1');
+    expect(within(code).getByText("The user's intent changed in this range: 001.")).toBeInTheDocument();
+  });
+});

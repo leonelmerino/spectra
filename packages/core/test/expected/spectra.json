@@ -2155,6 +2155,14 @@
         ],
         [
           "US1",
+          "apps/web/src/lib/IntentView.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/IntentView.test.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/analyze.ts"
         ],
         [
@@ -2196,22 +2204,13 @@
         [
           "US2",
           "packages/core/test/view/intent-changes.test.ts"
-        ]
-      ],
-      "missingFiles": [
-        [
-          "T010",
-          "apps/web/src/lib/IntentView.test.ts"
         ],
         [
-          "T011",
+          "shared",
           "apps/web/e2e/intent.spec.ts"
-        ],
-        [
-          "T012",
-          "apps/web/src/lib/IntentView.svelte"
         ]
       ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",

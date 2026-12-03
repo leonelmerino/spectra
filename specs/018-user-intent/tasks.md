@@ -23,7 +23,7 @@ description: "Task list for 018 User Intent as Its Own Layer"
 
 ## Phase 3: Web
 
-- [ ] T010 [P] [US1] Component test in apps/web/src/lib/IntentView.test.ts
+- [X] T010 [P] [US1] Component test in apps/web/src/lib/IntentView.test.ts
 - [ ] T011 [P] E2E: intent of 001, selection in the dashboard, intent in code changes in apps/web/e2e/intent.spec.ts
 - [ ] T012 [US1] Intent tab in apps/web/src/lib/IntentView.svelte and apps/web/src/lib/Dashboard.svelte
 - [ ] T013 [US2] Intent in apps/web/src/lib/ChangesView.svelte
