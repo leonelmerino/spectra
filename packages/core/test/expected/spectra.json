@@ -1657,6 +1657,85 @@
         "SC-001",
         "SC-002"
       ]
+    },
+    {
+      "id": "014",
+      "dir": "specs/014-collapsible-axes",
+      "title": "Collapsible Specification and Task Axes",
+      "artifacts": {
+        "spec": "specs/014-collapsible-axes/spec.md",
+        "tasks": "specs/014-collapsible-axes/tasks.md"
+      },
+      "counts": {
+        "stories": 2,
+        "scenarios": 8,
+        "requirements": 6,
+        "criteria": 2,
+        "tasks": 7,
+        "taggedTasks": 6
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 32,
+          "scenarios": 5
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 54,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006"
+      ],
+      "explicitLinks": [
+        [
+          "US1",
+          "apps/web/src/lib/SpecPanel.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/SpecPanel.test.ts"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/TaskStrip.svelte"
+        ],
+        [
+          "US1",
+          "apps/web/src/lib/TaskStrip.test.ts"
+        ],
+        [
+          "US2",
+          "apps/web/src/lib/Dashboard.svelte"
+        ]
+      ],
+      "missingFiles": [
+        [
+          "T001",
+          "apps/web/src/lib/axes.test.ts"
+        ],
+        [
+          "T003",
+          "apps/web/e2e/axes.spec.ts"
+        ],
+        [
+          "T004",
+          "apps/web/src/lib/axes.ts"
+        ]
+      ],
+      "criterionIds": [
+        "SC-001",
+        "SC-002"
+      ]
     }
   ],
   "checks": [
@@ -1857,6 +1936,21 @@
     {
       "id": "R4",
       "featureId": "013",
+      "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "014",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "014",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "014",
       "met": true
     },
     {
