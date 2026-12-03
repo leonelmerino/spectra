@@ -17,4 +17,4 @@ description: "Task list for 016 Backlog Projects from GitHub Issues"
 - [X] T009 [US1] Backlog mode in packages/core/src/analyze.ts, packages/core/src/speckit/requirements.ts and packages/core/src/model/graph.ts, schema 2.2.0
 - [X] T010 [P] [US3] E2E: open the fixture, epics, items, ADR axis, an issue in the viewer in apps/web/e2e/backlog.spec.ts
 - [X] T011 [US3] Web wording and the virtual issue files in apps/web/src/App.svelte and apps/web/src/lib/ConstitutionAxis.svelte
-- [ ] T012 Check SC-002 on case-b-manning-patrol and document in README.md, docs/PLAN.md and CLAUDE.md
+- [X] T012 Check SC-002 on case-b-manning-patrol and document in README.md, docs/PLAN.md and CLAUDE.md

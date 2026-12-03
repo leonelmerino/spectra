@@ -33,6 +33,7 @@ Once the code exists, the thread from each requirement to the lines that impleme
 - [Use cases](#use-cases)
 - [How links are found](#how-links-are-found)
 - [What your repository needs](#what-your-repository-needs)
+- [Backlog projects](#backlog-projects)
 - [Privacy and limits](#privacy-and-limits)
 - [Install and develop](#install-and-develop)
 - [How Spectra is built](#how-spectra-is-built)
@@ -46,7 +47,7 @@ Spectra is a research prototype for **traceability in Spec-Driven Development**.
 - Where is it?
 - What did it build that I never asked for?
 
-It works from what the repository already says. It reads the Spec Kit artifacts and the code, builds a **traceability graph**, and shows that graph as coordinated views. Every link in the graph says where it came from: written in a task, computed from the code, or guessed from matching names. Every link also carries its evidence, down to the line.
+It works from what the repository already says. It reads the Spec Kit artifacts (or, for [backlog projects](#backlog-projects), the GitHub issues and the architecture decision records) and the code, builds a **traceability graph**, and shows that graph as coordinated views. Every link in the graph says where it came from: written in a task, computed from the code, or guessed from matching names. Every link also carries its evidence, down to the line.
 
 Spectra only reads. It never changes the repository it analyzes.
 
@@ -299,6 +300,23 @@ Spectra follows Spec Kit's conventions and never fails on deviations: what it ca
 - write the file path in each task;
 - give each plan a Constitution Check table.
 
+## Backlog projects
+
+Some projects keep their specification in GitHub issues instead of `specs/` folders. Spectra reads them too ([feature 016](specs/016-backlog-projects/spec.md)) when the repository has no Spec Kit features and is opened from GitHub. Try `https://github.com/aau-cph-sw5/case-b-manning-patrol`.
+
+| In the project | In Spectra |
+|---|---|
+| Issue titled with an id and a `## User story` section (`MET-B-027  Control-room at-risk notification`) | a story, with its `prio:` label as priority |
+| Its `## Acceptance criteria` checkboxes | requirements `MET-B-027 AC1`, …, done when checked; they refine their item explicitly |
+| `epic:B-EP6` label, or "Epic B-EP6: Title" in the body | feature 006, titled from the body; items without an epic go to 000 "No epic" |
+| A sub-issue of an item, or an issue whose title starts with its id (`MET-B-013-task-001 …`) | a task `#304` of that item, done when closed; paths it names are explicit links |
+| An issue with an id that is no item's (`MET-B-DEV-011 …`) | a task of 000 with no story: development work outside the backlog |
+| `docs/**/adr/NNNN-name.md` with `**Status.**` and `**Related backlog items.**` | the **Decisions (ADRs)** axis, in place of the constitution: Accepted is drawn faint, Proposed and Superseded stand out |
+
+Each issue opens in the source viewer as `issues/<number>.md`, so its evidence reads like any file. The checks R1–R6 are worded for backlogs: epics, items, acceptance criteria, work issues and ADRs.
+
+Reading issues costs one GitHub request per 100 issues, plus one per item whose sub-issues are not all found by title. On case-b-manning-patrol (110 issues, 228 pull requests) the whole analysis takes **8 requests**. Spectra reads up to 1,000 issues and says so if there are more. Pull requests are not read yet, so most links to code are inferred by names. A local folder has no issues: Spectra then shows only the ADRs and says where the backlog lives.
+
 ## Privacy and limits
 
 - **Everything runs in your browser.**
@@ -365,6 +383,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [013 Task Progress](specs/013-task-progress/spec.md): each feature's tasks by phase, and where it stopped.
 - [014 Collapsible Axes](specs/014-collapsible-axes/spec.md): features and story groups collapse, so the dashboard's axes scale to large repositories.
 - [015 Constitution Exceptions](specs/015-constitution-exceptions/spec.md): pass checks recede so exceptions stand out; the old feature list is gone, its lines not understood now in Gaps.
+- [016 Backlog Projects](specs/016-backlog-projects/spec.md): projects whose specification is a backlog of GitHub issues with ADRs: epics, items, acceptance criteria, work issues and decisions.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

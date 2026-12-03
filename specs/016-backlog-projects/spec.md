@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft
+**Status**: Complete, phase 1 (2026-12-03). Checked on case-b-manning-patrol: 29 items, 10 epics, 15 ADRs, 126 acceptance criteria and 72 work issues in 8 API requests (SC-002).
 
 **Input**: User description: "Review this other repository. I want us to support projects that use this other format. Use this example: https://github.com/aau-cph-sw5/case-b-manning-patrol". Then: "For Spectra, yes, from issues."
 

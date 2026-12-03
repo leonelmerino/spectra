@@ -36,7 +36,7 @@
 
 <header>
   <h1>Spectra</h1>
-  <p>Traceability from a Spec Kit specification to the code built from it.</p>
+  <p>Traceability from a specification (Spec Kit, or a backlog of GitHub issues) to the code built from it.</p>
 </header>
 
 <main>
