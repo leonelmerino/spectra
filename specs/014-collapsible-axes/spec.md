@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft
+**Status**: Complete (2026-12-03)
 
 **Input**: User description: "The Specification and Tasks columns are very long and the edges overlap a lot. We could try collapsing nodes and/or adding columns so it scales better."
 
@@ -24,7 +24,10 @@ These decisions were taken by the assistant. They are recorded here for the owne
 - Q: Defaults? →
   - **All features:** features collapsed.
   - **One feature filtered:** that feature open with its groups open, so a single feature looks as it does today.
-- Q: What about a selection inside something collapsed? → It opens: selecting a task opens its feature and its group; selecting a story or requirement opens its feature. A collapsed row is highlighted when it holds something related to the selection.
+- Q: What about a selection inside something collapsed? → It opens:
+  - selecting a task opens its feature and its group;
+  - selecting a story opens its feature and its group of tasks, so its tasks show;
+  - selecting a requirement or criterion opens its feature. A collapsed row is highlighted when it holds something related to the selection.
 - Q: Controls? → "Expand all" and "Collapse all" above the axes, and a caret on each feature and group row.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -62,7 +65,7 @@ Whatever the developer selects, in any view, is visible on the axes.
 **Acceptance Scenarios**:
 
 1. **Given** a selected task, **When** its feature or group is collapsed, **Then** both open.
-2. **Given** a selected story, requirement or criterion, **When** its feature is collapsed, **Then** it opens.
+2. **Given** a selected story, requirement or criterion, **When** its feature is collapsed, **Then** it opens, and a story's group of tasks opens too.
 3. **Given** a selection, **When** collapsed rows hold related items, **Then** those rows are highlighted, and the others dimmed.
 
 ---
@@ -84,7 +87,7 @@ Whatever the developer selects, in any view, is visible on the axes.
   - story → group when the group is collapsed;
   - story → task when it is open.
 - **FR-004**: With all features, features MUST start collapsed. With one feature filtered, it MUST start open with its groups open.
-- **FR-005**: A selection inside a collapsed feature or group MUST open it. Collapsed rows holding related items MUST be highlighted.
+- **FR-005**: A selection inside a collapsed feature or group MUST open it; a selected story MUST also open its group of tasks. Collapsed rows holding related items MUST be highlighted.
 - **FR-006**: "Expand all" and "Collapse all" MUST open or close every feature and group.
 
 ## Success Criteria *(mandatory)*

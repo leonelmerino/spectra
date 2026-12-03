@@ -57,6 +57,7 @@ describe('revealSelection (014 FR-005)', () => {
   it('opens the feature and group of a selected task, and the feature of a selected element', () => {
     expect(revealSelection({ kind: 'task', id: '001/T002' }, tasks, none)).toEqual({ features: new Set(['001']), groups: new Set(['001/001/US1']) });
     expect(revealSelection({ kind: 'element', id: '002/FR-003' }, tasks, none)).toEqual({ features: new Set(['002']), groups: new Set() });
+    expect(revealSelection({ kind: 'element', id: '001/US1' }, tasks, none)).toEqual({ features: new Set(['001']), groups: new Set(['001/001/US1']) });
   });
 
   it('returns the same state when nothing needs opening', () => {

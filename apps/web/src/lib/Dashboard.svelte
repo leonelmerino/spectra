@@ -47,6 +47,8 @@
   import TaskStrip from './TaskStrip.svelte';
   import Treemap from './Treemap.svelte';
   import { linkCounts, plural } from './summary.ts';
+  import { allOpen, axisEdges, defaultOpen, revealSelection, type OpenState } from './axes.ts';
+  import { untrack } from 'svelte';
 
   interface Props {
     graph: TraceGraph;
@@ -106,24 +108,33 @@
   const relSpec = $derived(context ? related(ix, context) : rel);
   let traceEl = $state<HTMLElement>();
 
-  /** Parallel-coordinates edges: principle → feature (by declared status) and story → task. */
-  const edges = $derived.by(() => {
-    const mark = (on: boolean) => (relSpec ? (on ? ' hl' : ' dim') : '');
-    const out: Edge[] = cview.edges.map((e) => ({
-      from: e.principle,
-      to: e.feature,
-      cls: e.status + mark(Boolean(relSpec?.principles?.has(e.principle) && relSpec.features.has(e.feature))),
-    }));
-    for (const f of tasks) {
-      for (const g of f.groups) {
-        if (!g.storyId) continue;
-        for (const t of g.tasks) {
-          out.push({ from: g.storyId, to: t.id, cls: 'story' + mark(Boolean(relSpec?.tasks.has(t.id) && relSpec.elements.has(g.storyId))) });
-        }
-      }
-    }
-    return out;
+  /** Open features and story groups on the Specification and Tasks axes (feature 014). */
+  let openAxes = $state<OpenState>({ features: new Set<string>(), groups: new Set<string>() });
+  // Defaults follow the feature filter: one feature fully open, all features collapsed.
+  $effect(() => {
+    const filtered = feature !== null;
+    openAxes = defaultOpen(untrack(() => tasks), filtered);
   });
+  // A selection inside something collapsed opens it, so it is always visible.
+  $effect(() => {
+    const sels = [selection, context];
+    untrack(() => {
+      let next = openAxes;
+      for (const s of sels) next = revealSelection(s, tasks, next);
+      if (next !== openAxes) openAxes = next;
+    });
+  });
+  const flip = (set: ReadonlySet<string>, id: string) => {
+    const next = new Set(set);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return next;
+  };
+  const toggleFeatureAxis = (id: string) => (openAxes = { features: flip(openAxes.features, id), groups: openAxes.groups });
+  const toggleGroupAxis = (key: string) => (openAxes = { features: openAxes.features, groups: flip(openAxes.groups, key) });
+
+  /** Parallel-coordinates edges: principle → feature, then whatever the open state shows between Specification and Tasks (014). */
+  const edges = $derived<Edge[]>(axisEdges(cview, tasks, openAxes, relSpec));
   const deps = $derived(dependencyView(graph, focus));
   const counts = $derived(linkCounts(graph, feature));
   const matrixFeature = $derived(feature ?? graph.features[0]?.id ?? null);
@@ -203,11 +214,33 @@
         </section>
         <section class="axis spec" aria-label="Specification">
           <h3>Specification</h3>
-          <SpecPanel items={spec} related={relSpec} selected={context?.id ?? selectedId} expandAll={feature !== null} onselect={select} />
+          <SpecPanel
+            items={spec}
+            related={relSpec}
+            selected={context?.id ?? selectedId}
+            expandAll={feature !== null}
+            onselect={select}
+            open={openAxes.features}
+            ontoggle={toggleFeatureAxis}
+          />
         </section>
         <section class="axis tasks" aria-label="Tasks">
-          <h3>Tasks</h3>
-          <TaskStrip tree={tasks} related={rel} selected={selectedId} onselect={select} />
+          <h3>
+            Tasks
+            <span class="axis-tools">
+              <button type="button" class="link-btn" onclick={() => (openAxes = allOpen(tasks))}>Expand all</button>
+              <button type="button" class="link-btn" onclick={() => (openAxes = { features: new Set<string>(), groups: new Set<string>() })}>Collapse all</button>
+            </span>
+          </h3>
+          <TaskStrip
+            tree={tasks}
+            related={rel}
+            selected={selectedId}
+            onselect={select}
+            open={openAxes}
+            ontogglefeature={toggleFeatureAxis}
+            ontogglegroup={toggleGroupAxis}
+          />
         </section>
       </div>
 
@@ -490,6 +523,21 @@
   .axis {
     min-width: 0;
     position: relative;
+  }
+  .axis-tools {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+    font-weight: 400;
+  }
+  .link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.72rem;
+    color: var(--accent);
+    cursor: pointer;
   }
   .code {
     grid-area: code;

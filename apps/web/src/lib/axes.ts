@@ -74,8 +74,17 @@ export function revealSelection(sel: Selection | null, tasks: TaskFeature[], ope
   }
   if (sel.kind === 'element') {
     const featureId = sel.id.slice(0, sel.id.indexOf('/'));
-    if (!featureId || open.features.has(featureId)) return open;
-    return { features: new Set([...open.features, featureId]), groups: open.groups };
+    if (!featureId) return open;
+    // A story also opens its group of tasks, so its tasks show.
+    const isStoryGroup = tasks.some((f) => f.featureId === featureId && f.groups.some((g) => g.storyId === sel.id && g.tasks.length));
+    const key = groupKey(featureId, sel.id);
+    const needFeature = !open.features.has(featureId);
+    const needGroup = isStoryGroup && !open.groups.has(key);
+    if (!needFeature && !needGroup) return open;
+    return {
+      features: needFeature ? new Set([...open.features, featureId]) : open.features,
+      groups: needGroup ? new Set([...open.groups, key]) : open.groups,
+    };
   }
   return open;
 }
