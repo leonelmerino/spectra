@@ -193,6 +193,18 @@
             </ul>
           </div>
         </div>
+        {#if impact.intents.length}
+          <h5>User intent behind it ({impact.intents.length})</h5>
+          <ul class="intents" aria-label="User intent">
+            {#each impact.intents as i (i.id)}
+              <li>
+                <button type="button" class="link" onclick={() => onselect({ kind: 'intent', id: i.id })}><code>{i.id}</code></button>
+                <span class="tag">{i.step}</span>
+                <span class="text">{i.text}</span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
         {#if impact.regress.length}
           <h5>May regress: other elements reaching the same code ({impact.regress.length})</h5>
           <ul class="regress" aria-label="May regress">
@@ -239,6 +251,7 @@
                         <button type="button" class="link" onclick={() => onselect({ kind: 'element', id: e.id })}><code>{e.id}</code></button>
                         <span class="prov {e.provenance}">{e.provenance}</span>
                         {#if e.viaShared}<span class="tag">shared files</span>{/if}
+                        {#if e.intents.length}<span class="tag intent">intent {e.intents.join(', ')}</span>{/if}
                         <span class="muted">{e.files.join(', ')}</span>
                       </li>
                     {/each}
@@ -274,6 +287,21 @@
             <p class="muted">{plural(delta.otherFiles, 'other file')} (not code, not specification)</p>
           </div>
         </div>
+        {#if delta.intentChanged.length}
+          <p class="warn" role="status">The user's intent changed in this range: {delta.intentChanged.join(', ')}.</p>
+        {/if}
+        {#if delta.intents.length}
+          <h5>User intent behind the changed elements ({delta.intents.length}): check it still holds</h5>
+          <ul class="intents" aria-label="User intent behind the changed elements">
+            {#each delta.intents as i (i.id)}
+              <li>
+                <button type="button" class="link" onclick={() => onselect({ kind: 'intent', id: i.id })}><code>{i.id}</code></button>
+                <span class="tag">{i.step}</span>
+                <span class="text">{i.text}</span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
         {#if estimate && current?.kind === 'change'}
           <section class="estimate" aria-label={`Estimate of ${current.change.featureId} against the code`}>
             <h5>Estimate of {current.change.featureId} against the code: precision {pct(estimate.precision)} · recall {pct(estimate.recall)}</h5>
@@ -373,6 +401,9 @@
   .op.modifies {
     color: var(--warn, #b54708);
     border-color: currentColor;
+  }
+  .tag.intent {
+    color: var(--accent);
   }
   .tag.test {
     color: var(--accent);
