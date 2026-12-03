@@ -363,6 +363,7 @@
   nav button {
     width: 100%;
     text-align: left;
+    color: var(--fg);
     background: none;
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -429,7 +430,7 @@
     overflow-wrap: anywhere;
   }
   .text {
-    color: var(--text);
+    color: var(--fg);
   }
   .done .text {
     color: var(--muted);

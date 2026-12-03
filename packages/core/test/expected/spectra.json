@@ -1984,7 +1984,7 @@
         "scenarios": 12,
         "requirements": 11,
         "criteria": 3,
-        "tasks": 16,
+        "tasks": 17,
         "taggedTasks": 14
       },
       "stories": [
@@ -2100,6 +2100,10 @@
         [
           "shared",
           "apps/web/e2e/changes.spec.ts"
+        ],
+        [
+          "shared",
+          "apps/web/src/lib/ChangesView.svelte"
         ]
       ],
       "missingFiles": [],

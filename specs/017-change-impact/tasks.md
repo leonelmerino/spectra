@@ -30,3 +30,7 @@ description: "Task list for 017 Changes and Their Impact, in Both Directions"
 - [X] T014 [US1] Changes tab in apps/web/src/lib/ChangesView.svelte and apps/web/src/lib/Dashboard.svelte, compare passed from apps/web/src/App.svelte
 - [X] T015 [US1] Amended elements marked in apps/web/src/lib/SpecPanel.svelte
 - [X] T016 Measure SC-002 and SC-003 and document in README.md, docs/PLAN.md, docs/METAMODEL.md and CLAUDE.md
+
+## Fixes
+
+- [X] T017 Fix: the declared-change buttons in apps/web/src/lib/ChangesView.svelte drew white text on a white background (an undefined color variable); E2E checks the color in apps/web/e2e/changes.spec.ts
