@@ -25,3 +25,4 @@ description: "Task list for 006 Source Viewer With Syntax Highlighting"
 ## Phase 4: Polish
 
 - [X] T008 Measure SC-002 and SC-003 and document the viewer in README.md
+- [X] T009 Fix: the viewer read and colored its file again and again (its effect depended on the state it set); read once, in apps/web/src/lib/SourceDrawer.svelte, with a regression test in apps/web/src/lib/SourceDrawer.test.ts

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { highlight, type Highlighted } from './source/highlight.ts';
 
   interface Props {
@@ -21,7 +22,8 @@
     if (!t) return;
     let live = true;
     error = null;
-    if (shown?.path !== t.path) shown = null;
+    // untrack: reading `shown` here must not make the effect re-run when it is set below (it looped forever).
+    if (untrack(() => shown?.path) !== t.path) shown = null;
     readFile(t.path)
       .then((text) => highlight(t.path, text))
       .then((h) => {

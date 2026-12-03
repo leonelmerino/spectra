@@ -1024,7 +1024,7 @@
         "scenarios": 7,
         "requirements": 7,
         "criteria": 3,
-        "tasks": 8,
+        "tasks": 9,
         "taggedTasks": 6
       },
       "stories": [
@@ -1106,6 +1106,14 @@
         [
           "US2",
           "apps/web/src/lib/source/highlight.ts"
+        ],
+        [
+          "shared",
+          "apps/web/src/lib/SourceDrawer.svelte"
+        ],
+        [
+          "shared",
+          "apps/web/src/lib/SourceDrawer.test.ts"
         ]
       ],
       "missingFiles": [

@@ -18,6 +18,15 @@ describe('SourceDrawer', () => {
     expect(screen.getByText('go')).toBeInTheDocument();
   });
 
+  it('reads the file once, not again each time it is shown (it used to loop)', async () => {
+    const readFile = vi.fn(async () => GO);
+    render(SourceDrawer, { file: { path: 'internal/server/router.go', line: 5 }, readFile, onclose: vi.fn() });
+    const region = await screen.findByRole('dialog', { name: 'Source internal/server/router.go' });
+    await waitFor(() => expect(region.querySelectorAll('li')).toHaveLength(6));
+    await new Promise((r) => setTimeout(r, 100));
+    expect(readFile).toHaveBeenCalledTimes(1);
+  });
+
   it('shows unknown files as plain text', async () => {
     render(SourceDrawer, { file: { path: 'Makefile', line: 1 }, readFile: async () => 'all: <b>', onclose: vi.fn() });
     const region = await screen.findByRole('dialog', { name: 'Source Makefile' });
