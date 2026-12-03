@@ -2167,6 +2167,10 @@
         ],
         [
           "US1",
+          "packages/core/src/view/intent.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/view/selection.ts"
         ],
         [
@@ -2195,10 +2199,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T008",
-          "packages/core/src/view/intent.ts"
-        ],
         [
           "T010",
           "apps/web/src/lib/IntentView.test.ts"

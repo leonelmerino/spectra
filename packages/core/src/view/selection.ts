@@ -7,7 +7,9 @@ export type Selection =
   | { kind: 'file'; id: string }
   | { kind: 'folder'; id: string }
   | { kind: 'principle'; id: string }
-  | { kind: 'feature'; id: string };
+  | { kind: 'feature'; id: string }
+  /** A user intent entry (feature 018): what it motivated */
+  | { kind: 'intent'; id: string };
 
 export interface Related {
   elements: Set<string>;
@@ -54,6 +56,32 @@ export function related(ix: TraceIndex, sel: Selection): Related {
     }
   };
 
+  /** An element, the code its chains reach, and its tasks (a story's own, or those naming the same files). */
+  const addElement = (id: string) => {
+    r.elements.add(id);
+    addFeature(id);
+    const files = new Set<string>();
+    for (const c of ix.chainsFrom.get(id) ?? []) {
+      r.files.add(c.file);
+      files.add(c.file);
+    }
+    const node = ix.nodeById.get(id)!;
+    if (node.kind === 'story') {
+      for (const t of ix.tasksOfStory.get(id) ?? []) if (taskIds.has(t)) r.tasks.add(t);
+    } else {
+      for (const t of ix.tasks) {
+        if (t.featureId === node.featureId && (ix.filesOfTask.get(t.id) ?? []).some((f) => files.has(f))) r.tasks.add(t.id);
+      }
+    }
+  };
+  const addTask = (id: string) => {
+    r.tasks.add(id);
+    addFeature(id);
+    const story = ix.storyOfTask.get(id);
+    if (story) r.elements.add(story);
+    for (const f of ix.filesOfTask.get(id) ?? []) r.files.add(f);
+  };
+
   switch (sel.kind) {
     case 'principle': {
       r.principles = new Set([sel.id]);
@@ -67,28 +95,25 @@ export function related(ix: TraceIndex, sel: Selection): Related {
       if (featureIds.has(sel.id)) addFeatureContents(sel.id);
       break;
     }
-    case 'element': {
-      if (!elementIds.has(sel.id)) break;
-      r.elements.add(sel.id);
-      addFeature(sel.id);
-      for (const c of ix.chainsFrom.get(sel.id) ?? []) r.files.add(c.file);
-      const node = ix.nodeById.get(sel.id)!;
-      if (node.kind === 'story') {
-        for (const t of ix.tasksOfStory.get(sel.id) ?? []) if (taskIds.has(t)) r.tasks.add(t);
-      } else {
-        for (const t of ix.tasks) {
-          if (t.featureId === node.featureId && (ix.filesOfTask.get(t.id) ?? []).some((f) => r.files.has(f))) r.tasks.add(t.id);
-        }
+    case 'intent': {
+      for (const l of ix.graph.links) {
+        if (l.kind !== 'motivates' || l.from !== sel.id) continue;
+        if (l.to.startsWith('feature:')) {
+          const fid = l.to.slice('feature:'.length);
+          if (featureIds.has(fid)) addFeatureContents(fid);
+        } else if (elementIds.has(l.to)) addElement(l.to);
+        else if (taskIds.has(l.to)) addTask(l.to);
       }
+      const own = featureOf(sel.id);
+      if (own && featureIds.has(own)) r.features.add(own);
+      break;
+    }
+    case 'element': {
+      if (elementIds.has(sel.id)) addElement(sel.id);
       break;
     }
     case 'task': {
-      if (!taskIds.has(sel.id)) break;
-      r.tasks.add(sel.id);
-      addFeature(sel.id);
-      const story = ix.storyOfTask.get(sel.id);
-      if (story) r.elements.add(story);
-      for (const f of ix.filesOfTask.get(sel.id) ?? []) r.files.add(f);
+      if (taskIds.has(sel.id)) addTask(sel.id);
       break;
     }
     case 'file':

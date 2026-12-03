@@ -28,3 +28,4 @@ export { CODE_ONLY_LIMIT, unpackVocabulary } from './links/vocabulary.ts';
 export { displayTerm, vocabularyView, type VocabularyEntry, type VocabularyView } from './view/vocabulary.ts';
 export { taskProgress, type ProgressPhase, type ProgressTask, type TaskProgress } from './view/progress.ts';
 export { amendmentsOf, changeImpact, codeChangeDelta, compareEstimate, declaredChanges, draftAmendments, impactOfChange, type ChangeImpact, type CodeChangeDelta, type DeclaredChange, type ImpactFile, type StartRole } from './view/changes.ts';
+export * from './view/intent.ts';
