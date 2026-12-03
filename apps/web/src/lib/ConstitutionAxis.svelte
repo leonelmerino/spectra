@@ -41,8 +41,8 @@
     {/each}
   </ul>
   <p class="legend">
-    <span class="sw pass"></span> pass <span class="sw note"></span> with note <span class="sw deferred"></span> deferred or simplified
-    <span class="sw deviation"></span> deviation
+    <span class="sw pass"></span> pass (faint) <span class="sw note"></span> with note <span class="sw deferred"></span> deferred or simplified
+    <span class="sw deviation"></span> deviation · exceptions stand out
   </p>
   {#if withoutCheck}
     <p class="muted">{withoutCheck} feature{withoutCheck === 1 ? '' : 's'} without a Constitution Check</p>

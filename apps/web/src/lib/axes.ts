@@ -25,7 +25,8 @@ export function axisEdges(cview: ConstitutionView, tasks: TaskFeature[], open: O
   const out: AxisEdge[] = cview.edges.map((e) => ({
     from: e.principle,
     to: e.feature,
-    cls: e.status + mark(Boolean(rel?.principles?.has(e.principle) && rel.features.has(e.feature))),
+    // A plain pass says "checked, not violated"; every other status is an exception worth seeing (015 FR-001).
+    cls: e.status + (e.status === 'pass' ? '' : ' exception') + mark(Boolean(rel?.principles?.has(e.principle) && rel.features.has(e.feature))),
   }));
   for (const f of tasks) {
     const count = f.groups.reduce((n, g) => n + g.tasks.length, 0);

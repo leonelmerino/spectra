@@ -120,6 +120,14 @@
   .edge.strong {
     opacity: 0.65;
   }
+  /* Constitution: pass edges recede, exceptions stand out (015) */
+  .edge.pass {
+    opacity: 0.08;
+  }
+  .edge.exception {
+    opacity: 0.85;
+    stroke-width: 2;
+  }
   .edge.hl {
     opacity: 0.95;
     stroke-width: 2;
