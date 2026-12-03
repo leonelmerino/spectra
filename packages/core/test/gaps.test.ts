@@ -61,4 +61,17 @@ describe('gapSummary', () => {
     const unfiltered = gapSummary(indexTrace(g, { feature: null, provenance: ALL }));
     expect(s.files).toEqual(unfiltered.files);
   });
+
+  it('lists the lines not understood in the filtered features, and all of them with all features (015)', async () => {
+    const { twoFeatures, ALL: all } = await import('./view/fixture-graph.ts');
+    const g = twoFeatures();
+    g.unparsed.push(
+      { path: 'specs/001-x/spec.md', line: 12, text: '### User Story 1 - X', reason: 'duplicate id US1' },
+      { path: 'specs/002-y/tasks.md', line: 4, text: '- [ ] no id', reason: 'checkbox without a task id' },
+      { path: '.specify/memory/constitution.md', line: 9, text: '?', reason: 'principle without a numeral' },
+      { path: 'specs/001-xy/spec.md', line: 1, text: '?', reason: 'other folder' },
+    );
+    expect(gapSummary(indexTrace(g, { feature: '001', provenance: all })).unparsed.map((u) => u.path)).toEqual(['specs/001-x/spec.md']);
+    expect(gapSummary(indexTrace(g, { feature: null, provenance: all })).unparsed).toHaveLength(4);
+  });
 });
