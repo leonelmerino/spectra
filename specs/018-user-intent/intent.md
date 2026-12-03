@@ -1,0 +1,9 @@
+# Intent: User Intent as Its Own Layer
+
+What the user asked for in feature 018, by step.
+
+## Specify
+
+- **I1** (2026-12-03): The Spec Kit-style files were generated from the user's prompts, which are not kept apart. Isolate the user's instructions, summarized to their essentials, step by step as Spec Kit asks for them (constitution, specify, clarify, plan, tasks), apart from the generated specification and the generated code. → US1, FR-001, FR-002, FR-004, FR-007
+- **I2** (2026-12-03): Relate what the user defines, what the SDD workflow generates and the generated code, so that deltas and bidirectional change can be followed across them. → US2, FR-005, FR-006
+- **I3** (2026-12-03): Write a document that formalizes deltas and change management as an extension of Spec-Driven Development: the changes, their relation to SDD's concepts, and how Spectra materializes them in its workflow.
