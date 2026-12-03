@@ -448,6 +448,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [016 Backlog Projects](specs/016-backlog-projects/spec.md): projects whose specification is a backlog of GitHub issues with ADRs: epics, items, acceptance criteria, work issues and decisions.
 - [017 Changes and Their Impact](specs/017-change-impact/spec.md): declared amendments to earlier features, their estimated impact, and code changes between two commits traced back to the specification.
 - [018 User Intent](specs/018-user-intent/spec.md): the user's contributions at each step, kept apart from the generated specification and code, and part of every change.
+- [019 Change Timeline](specs/019-change-timeline/spec.md) (draft): changes across layers over time, where they stopped propagating, and what kind of change each was.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

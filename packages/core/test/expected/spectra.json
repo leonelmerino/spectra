@@ -2220,6 +2220,60 @@
         "SC-002",
         "SC-003"
       ]
+    },
+    {
+      "id": "019",
+      "dir": "specs/019-change-timeline",
+      "title": "Changes Across Layers Over Time",
+      "artifacts": {
+        "spec": "specs/019-change-timeline/spec.md",
+        "tasks": null
+      },
+      "counts": {
+        "stories": 3,
+        "scenarios": 9,
+        "requirements": 8,
+        "criteria": 3,
+        "tasks": 0,
+        "taggedTasks": 0
+      },
+      "stories": [
+        {
+          "id": "US1",
+          "priority": "P1",
+          "line": 46,
+          "scenarios": 4
+        },
+        {
+          "id": "US2",
+          "priority": "P2",
+          "line": 66,
+          "scenarios": 2
+        },
+        {
+          "id": "US3",
+          "priority": "P3",
+          "line": 81,
+          "scenarios": 3
+        }
+      ],
+      "requirementIds": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008"
+      ],
+      "explicitLinks": [],
+      "missingFiles": [],
+      "criterionIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
     }
   ],
   "checks": [
@@ -2496,6 +2550,21 @@
       "id": "R4",
       "featureId": "018",
       "met": true
+    },
+    {
+      "id": "R2",
+      "featureId": "019",
+      "met": true
+    },
+    {
+      "id": "R3",
+      "featureId": "019",
+      "met": true
+    },
+    {
+      "id": "R4",
+      "featureId": "019",
+      "met": false
     },
     {
       "id": "R5",

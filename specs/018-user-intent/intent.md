@@ -11,3 +11,5 @@ What the user asked for in feature 018, by step.
 ## Review
 
 - **I4** (2026-12-03): Ground the formalization in the 2008 model of features as sets of first-class change objects (Ebraert, Merino and D'Hondt, ChEOPS) and its reference models for capturing changes, and in what feature-oriented programming and related fields have contributed since.
+- **I5** (2026-12-03): Generation is not deterministic, so the relation between layers is not a bijection: define when two generated codes, or two specifications generated from code, are equivalent, and how to validate the correctness of an intent, a specification and code at each step.
+- **I6** (2026-12-03): Testing an intent should be reflective: the system shows the user contradictions, imprecision and missing information in their own definition, and the user decides.

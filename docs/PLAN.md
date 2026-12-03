@@ -12,6 +12,7 @@
 > - **016 Backlog Projects:** terminada (fase 1). Proyectos cuya especificación es un backlog de issues de GitHub con ADRs, como aau-cph-sw5/case-b-manning-patrol. Fase 2 pendiente: los pull requests que cierran un ítem como enlaces derivados al código (requiere token o un tope de llamadas).
 > - **017 Changes and Their Impact:** terminada. Cambios declarados con una sección `## Amendments` (MODIFIES, REMOVES, WITHDRAWS), su impacto estimado (Bohner y Arnold) y, en la otra dirección, los cambios de código entre dos commits llevados de vuelta a la especificación como un borrador de enmiendas. En la 016: precisión 1.00, cobertura 0.62.
 > - **018 User Intent:** terminada. Las instrucciones del usuario quedan aparte, en `intent.md` por feature y `.specify/memory/intent.md`, por paso de SDD, con los elementos que motivaron; sin ese archivo se lee la línea `**Input**` de Spec Kit. Pestaña Intent (intención → especificación → código) y la intención en Changes. En Spectra, 44% de los elementos viene de la intención. El modelo formal está en `docs/CHANGE-MODEL.md`.
+> - **019 Change Timeline:** especificada. Carriles por capa (intención, constitución, spec, plan, tareas, código, tests) a lo largo de las features, con huecos de propagación y la clase de cada cambio (conservador, elaborativo, intencional).
 >
 > La arquitectura real difiere de la de abajo:
 > - no hay CLI;
