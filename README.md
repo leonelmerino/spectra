@@ -80,7 +80,7 @@ The main tab shows coordinated views. A selection in one updates all of them.
 
 - **Constitution axis.**
   - Each principle in the constitution is a box. Lines go from each principle to each feature whose `plan.md` cites it in its *Constitution Check*.
-  - Line styles follow the status the plan declares: pass, pass with a note, deferred or simplified, or deviation.
+  - Line styles follow the status the plan declares: pass, pass with a note, deferred or simplified, or deviation. Spec Kit's Constitution Check lists every principle, nearly always as *pass*, so pass lines are faint and the exceptions stand out.
   - The bar under a principle is how many features cite it.
   - Below the axis, Spectra lists features with no Constitution Check and **stale references**: plans that cite a principle the constitution no longer has.
 - **Specification.**
@@ -107,6 +107,7 @@ The main tab shows coordinated views. A selection in one updates all of them.
   - Requirements with no code.
   - Code no specification reaches.
   - Files that tasks name but that do not exist.
+  - Lines Spectra did not understand, each opening at its line in the source viewer.
   - Missing artifacts.
 
 ![Evidence for FR-010 of product-api, opened at the code line](docs/screenshots/evidence-product-api.png)
@@ -254,7 +255,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **Which features touch the same code?** | **Overlap** tab. | relego: 004 × 005 share 11 files. `Relego.Cli/Program.cs` is touched by 6 features. |
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
-| **Is the specification well-formed?** | The checks (R1–R6) and *Not understood* under each feature. | relego 004's `spec.md` still contains the template's placeholder stories, reported as duplicate ids at their lines. |
+| **Is the specification well-formed?** | The checks (R1–R6) at the top and in Scorecards, and *Lines not understood* in Gaps. | relego 004's `spec.md` still contains the template's placeholder stories, reported as duplicate ids at their lines. |
 
 ## Use cases
 
@@ -363,6 +364,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [012 Specification Vocabulary](specs/012-vocabulary/spec.md): terms only in the spec, in both, and only in code.
 - [013 Task Progress](specs/013-task-progress/spec.md): each feature's tasks by phase, and where it stopped.
 - [014 Collapsible Axes](specs/014-collapsible-axes/spec.md): features and story groups collapse, so the dashboard's axes scale to large repositories.
+- [015 Constitution Exceptions](specs/015-constitution-exceptions/spec.md): pass checks recede so exceptions stand out; the old feature list is gone, its lines not understood now in Gaps.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

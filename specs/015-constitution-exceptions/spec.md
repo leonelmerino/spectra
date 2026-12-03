@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft
+**Status**: Complete (2026-12-03)
 
 **Input**: User description: "Is it normal that every principle is linked to every specification?" Then: "Yes, make the pass edges faint and highlight only the exceptions. Also, is the list of features at the bottom something left over that we should remove?"
 

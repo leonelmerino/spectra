@@ -13,4 +13,4 @@ description: "Task list for 015 Constitution Exceptions and One Place per Fact"
 - [X] T005 [US1] Exception edges in apps/web/src/lib/axes.ts, apps/web/src/lib/Connectors.svelte and apps/web/src/lib/ConstitutionAxis.svelte
 - [X] T006 [US2] Lines not understood in packages/core/src/gaps.ts and apps/web/src/lib/GapSummary.svelte
 - [X] T007 [US2] Remove the feature list in apps/web/src/App.svelte, apps/web/src/lib/FeaturePicker.svelte, apps/web/src/lib/UnparsedList.svelte and apps/web/src/lib/summary.ts
-- [ ] T008 Document the change in README.md
+- [X] T008 Document the change in README.md
