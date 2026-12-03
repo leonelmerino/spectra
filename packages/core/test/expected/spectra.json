@@ -1937,6 +1937,10 @@
         ],
         [
           "US3",
+          "apps/web/e2e/backlog.spec.ts"
+        ],
+        [
+          "US3",
           "apps/web/src/App.svelte"
         ],
         [
@@ -1952,12 +1956,7 @@
           "packages/core/test/helpers/fs-source.ts"
         ]
       ],
-      "missingFiles": [
-        [
-          "T010",
-          "apps/web/e2e/backlog.spec.ts"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002",
