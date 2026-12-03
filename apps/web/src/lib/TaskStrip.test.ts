@@ -52,4 +52,34 @@ describe('TaskStrip (task list)', () => {
     await fireEvent.click(screen.getByRole('button', { name: /^004\/T006/ }));
     expect(onselect).toHaveBeenCalledWith({ kind: 'task', id: '004/T006' });
   });
+
+  it('collapses a feature to one row with its counts, and reports the toggle (014)', async () => {
+    const ontogglefeature = vi.fn();
+    const empty: TaskFeature = { featureId: '005', title: 'Empty', groups: [] };
+    render(TaskStrip, { tree: [...tree, empty], related: rel(['004/T005']), selected: null, onselect: vi.fn(), open: { features: new Set<string>(), groups: new Set<string>() }, ontogglefeature, ontogglegroup: vi.fn() });
+    const row = screen.getByRole('button', { name: '004 REST API · 2 tasks · 1 done' });
+    expect(row).toHaveAttribute('aria-expanded', 'false');
+    expect(row).toHaveAttribute('data-node-id', 'tasks:004');
+    expect(row).toHaveClass('hl');
+    expect(screen.queryByRole('button', { name: /^004\/T005/ })).toBeNull();
+    expect(screen.getByRole('button', { name: '005 Empty · no tasks' })).toBeInTheDocument();
+    await fireEvent.click(row);
+    expect(ontogglefeature).toHaveBeenCalledWith('004');
+  });
+
+  it('shows an open feature as story groups that open into tasks (014)', async () => {
+    const ontogglegroup = vi.fn();
+    const ontogglefeature = vi.fn();
+    render(TaskStrip, { tree, related: null, selected: null, onselect: vi.fn(), open: { features: new Set(['004']), groups: new Set<string>() }, ontogglefeature, ontogglegroup });
+    const head = screen.getByRole('button', { name: '004 REST API · 2 tasks · 1 done' });
+    expect(head).toHaveAttribute('aria-expanded', 'true');
+    const group = screen.getByRole('button', { name: 'US1 Bulk import · 2 tasks · 1 done' });
+    expect(group).toHaveAttribute('aria-expanded', 'false');
+    expect(group).toHaveAttribute('data-node-id', 'group:004/US1');
+    expect(screen.queryByRole('button', { name: /^004\/T005/ })).toBeNull();
+    await fireEvent.click(group);
+    expect(ontogglegroup).toHaveBeenCalledWith('004/004/US1');
+    await fireEvent.click(head);
+    expect(ontogglefeature).toHaveBeenCalledWith('004');
+  });
 });

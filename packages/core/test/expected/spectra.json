@@ -1678,13 +1678,13 @@
         {
           "id": "US1",
           "priority": "P1",
-          "line": 32,
+          "line": 35,
           "scenarios": 5
         },
         {
           "id": "US2",
           "priority": "P2",
-          "line": 54,
+          "line": 57,
           "scenarios": 3
         }
       ],
@@ -1723,15 +1723,14 @@
         ],
         [
           "US2",
+          "apps/web/e2e/axes.spec.ts"
+        ],
+        [
+          "US2",
           "apps/web/src/lib/Dashboard.svelte"
         ]
       ],
-      "missingFiles": [
-        [
-          "T003",
-          "apps/web/e2e/axes.spec.ts"
-        ]
-      ],
+      "missingFiles": [],
       "criterionIds": [
         "SC-001",
         "SC-002"

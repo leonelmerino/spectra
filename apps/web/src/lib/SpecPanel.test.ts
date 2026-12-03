@@ -57,4 +57,14 @@ describe('SpecPanel readability (US5 revision)', () => {
     render(SpecPanel, { items, related: null, selected: null, expandAll: true, onselect: vi.fn() });
     expect(screen.getByRole('button', { name: '004/FR-001 Accept a bulk import' })).toBeInTheDocument();
   });
+
+  it('follows the open features it is given, and reports toggles (014)', async () => {
+    const ontoggle = vi.fn();
+    render(SpecPanel, { items, related: null, selected: null, onselect: vi.fn(), open: new Set<string>(), ontoggle });
+    const feat = screen.getByRole('button', { name: '004 REST API' });
+    expect(feat).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: '004/US1 Bulk import' })).toBeNull();
+    await fireEvent.click(feat);
+    expect(ontoggle).toHaveBeenCalledWith('004');
+  });
 });
