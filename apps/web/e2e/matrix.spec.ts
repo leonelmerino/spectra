@@ -9,7 +9,7 @@ test.describe('US2: specification × code matrix', () => {
     await page.goto('./');
     await page.getByLabel('GitHub repository URL').fill('https://github.com/krusty93/relego');
     await page.getByRole('button', { name: 'Open' }).click();
-    await page.getByRole('navigation', { name: 'Features' }).getByRole('button').filter({ hasText: 'REST API & Storage Layer' }).click();
+    await page.getByLabel('Feature', { exact: true }).selectOption('004');
     await page.getByRole('tab', { name: 'Matrix' }).click();
 
     const m = matrix(page);
@@ -33,7 +33,7 @@ test.describe('US2: specification × code matrix', () => {
     await page.goto('./');
     await page.getByLabel('GitHub repository URL').fill('https://github.com/mfsimonbrz/spec-kit-example');
     await page.getByRole('button', { name: 'Open' }).click();
-    await page.getByRole('navigation', { name: 'Features' }).getByRole('button').filter({ hasText: 'JWT' }).click();
+    await page.getByLabel('Feature', { exact: true }).selectOption('002');
     await page.getByRole('tab', { name: 'Matrix' }).click();
 
     const m = matrix(page);
