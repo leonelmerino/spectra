@@ -13,10 +13,12 @@ import { CONSTITUTION_PATH, parseConstitution } from './speckit/constitution.ts'
 import { discoverFeatures } from './speckit/discover.ts';
 import { evaluateBacklogChecks, evaluateChecks } from './speckit/requirements.ts';
 import { parseAmendments, type Amendment } from './speckit/amendments.ts';
+import { parseIntent, parseSpecIntent, type IntentEntry } from './speckit/intent.ts';
 import { parseSpec } from './speckit/spec-parser.ts';
 import { parseTasks } from './speckit/tasks-parser.ts';
 
 export const MAX_FILES = 1000;
+const PROJECT_INTENT_PATH = '.specify/memory/intent.md';
 const READ_CONCURRENCY = 16;
 
 const byPath = (a: FileEntry, b: FileEntry) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
@@ -87,10 +89,31 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   }
 
   const amendments: (Amendment & { featureId: string })[] = [];
+  const paths = new Set(files.map((f) => f.path));
+  const intentPath = (dir: string) => `${dir}/intent.md`;
   const texts = await mapLimit(features, READ_CONCURRENCY, async (f) => ({
     spec: f.artifacts.spec ? await source.read(f.artifacts.spec) : null,
     tasks: f.artifacts.tasks ? await source.read(f.artifacts.tasks) : null,
+    intent: !backlog && paths.has(intentPath(f.dir)) ? await source.read(intentPath(f.dir)) : null,
   }));
+
+  // User intent (feature 018): the project's, then each feature's intent.md, or what its spec.md records.
+  const intents: IntentEntry[] = [];
+  if (!backlog && paths.has(PROJECT_INTENT_PATH)) {
+    const p = parseIntent(PROJECT_INTENT_PATH, await source.read(PROJECT_INTENT_PATH), null);
+    intents.push(...p.entries);
+    unparsed.push(...p.unparsed);
+  }
+  features.forEach((f, i) => {
+    const { spec, intent } = texts[i]!;
+    if (intent !== null) {
+      const p = parseIntent(intentPath(f.dir), intent, f.id);
+      intents.push(...p.entries);
+      unparsed.push(...p.unparsed);
+    } else if (spec !== null && !backlog) {
+      intents.push(...parseSpecIntent(f.artifacts.spec!, spec, f.id).map((e) => ({ ...e, fromSpec: true })));
+    }
+  });
 
   features.forEach((f, i) => {
     const { spec, tasks } = texts[i]!;
@@ -112,7 +135,6 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   });
 
   // Constitution and each plan's Constitution Check (US7).
-  const paths = new Set(files.map((f) => f.path));
   const principles = backlog ? { nodes: [], unparsed: [] } : paths.has(CONSTITUTION_PATH) ? parseConstitution(CONSTITUTION_PATH, await source.read(CONSTITUTION_PATH)) : { nodes: [], unparsed: [] };
   nodes.push(...principles.nodes);
   unparsed.push(...principles.unparsed);
@@ -156,6 +178,26 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     });
   }
 
+  // Intent nodes and their motivates links (feature 018).
+  const motivates: TraceLink[] = [];
+  const byLower = new Map([...nodeIds].map((id) => [id.toLowerCase(), id]));
+  const principleByNumeral = new Map(principles.nodes.map((p) => [`P-${p.label.split('.')[0]!.toUpperCase()}`, p.id]));
+  const intentNodes: TraceNode[] = intents.map((e) => ({
+    id: e.id, kind: 'intent', ...(e.id.startsWith('project/') ? {} : { featureId: e.id.split('/')[0]! }), label: e.id, text: e.text, loc: e.loc,
+    attrs: { step: e.step, ...(e.date ? { date: e.date } : {}), ...((e as { fromSpec?: boolean }).fromSpec ? { source: 'spec' } : {}) },
+  }));
+  for (const e of intents) {
+    for (const t of e.targets) {
+      const to = /^\d+$/.test(t) ? (featureIdSet.has(t) ? `feature:${t}` : undefined) : t.startsWith('P-') ? principleByNumeral.get(t) : byLower.get(t.toLowerCase());
+      if (!to) {
+        unparsed.push({ ...e.loc, text: e.excerpt, reason: `intent target ${t} is not in the specification` });
+        continue;
+      }
+      motivates.push({ id: `motivates:${e.id}->${to}`, kind: 'motivates', from: e.id, to, provenance: 'explicit', evidence: [{ ...e.loc, excerpt: e.excerpt }] });
+    }
+  }
+  nodes.push(...intentNodes);
+
   const codeFiles = files.filter((f) => isCodeFile(f.path, f.size));
   for (const f of codeFiles) {
     const slash = f.path.lastIndexOf('/');
@@ -194,7 +236,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     },
     features,
     nodes,
-    links: [...explicit.links, ...(backlog?.links ?? []), ...inferred.links, ...dependencies, ...complies, ...amends],
+    links: [...explicit.links, ...(backlog?.links ?? []), ...inferred.links, ...dependencies, ...complies, ...amends, ...motivates],
     gaps: [
       // Epics have no spec.md or tasks.md to miss.
       ...computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files).filter((x) => !backlog || x.kind !== 'missing-artifact'),

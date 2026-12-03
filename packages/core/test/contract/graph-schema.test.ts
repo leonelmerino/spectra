@@ -62,8 +62,8 @@ describe('graph contract', () => {
     expect(validate(g)).toBe(false);
   });
 
-  it('is version 2.3.0 and accepts an optional vocabulary of terms with their spec items and files (012)', () => {
-    expect(SCHEMA_VERSION).toBe('2.3.0');
+  it('is version 2.4.0 and accepts an optional vocabulary of terms with their spec items and files (012)', () => {
+    expect(SCHEMA_VERSION).toBe('2.4.0');
     const g = sampleGraph();
     expect(validate(g), JSON.stringify(validate.errors)).toBe(true);
     g.vocabulary = { files: ['file:src/search.ts'], terms: [{ term: 'search', items: ['001/US1'], files: [0] }] };

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/leonelmerino/spectra/specs/001-traceability-matrix/contracts/graph.schema.json",
   "title": "Spectra TraceGraph",
-  "description": "Traceability graph produced by @spectra/core. Version 2.3.0 (2.1.0 added the optional vocabulary, feature 012; 2.2.0 the optional source format and the issues-truncated warning, feature 016; 2.3.0 the amends links and the feature status, feature 017). See data-model.md of feature 001.",
+  "description": "Traceability graph produced by @spectra/core. Version 2.4.0 (2.1.0 added the optional vocabulary, feature 012; 2.2.0 the optional source format and the issues-truncated warning, feature 016; 2.3.0 the amends links and the feature status, feature 017; 2.4.0 the intent nodes and motivates links, feature 018). See data-model.md of feature 001.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -18,7 +18,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "const": "2.3.0"
+      "const": "2.4.0"
     },
     "source": {
       "type": "object",
@@ -315,7 +315,8 @@
             "criterion",
             "task",
             "file",
-            "principle"
+            "principle",
+            "intent"
           ]
         },
         "featureId": {
@@ -395,7 +396,8 @@
             "traces",
             "imports",
             "complies",
-            "amends"
+            "amends",
+            "motivates"
           ]
         },
         "from": {

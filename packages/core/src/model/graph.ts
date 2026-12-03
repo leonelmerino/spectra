@@ -1,10 +1,10 @@
 // TraceGraph types. Mirror of specs/001-traceability-matrix/contracts/graph.schema.json.
 
-export const SCHEMA_VERSION = '2.3.0';
+export const SCHEMA_VERSION = '2.4.0';
 
 export type Provenance = 'explicit' | 'derived' | 'inferred';
-export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle';
-export type LinkKind = 'implements' | 'touches' | 'refines' | 'traces' | 'imports' | 'complies' | 'amends';
+export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle' | 'intent';
+export type LinkKind = 'implements' | 'touches' | 'refines' | 'traces' | 'imports' | 'complies' | 'amends' | 'motivates';
 /** What an amends link does to its target (feature 017) */
 export type ChangeOp = 'modifies' | 'removes' | 'withdraws';
 export type GapKind =
