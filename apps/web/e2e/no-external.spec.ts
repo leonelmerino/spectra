@@ -13,6 +13,7 @@ test.describe('Constitution 1.1.0: the analysis runs in the browser', () => {
     await page.getByLabel('GitHub repository URL').fill('https://github.com/krusty93/relego');
     await page.getByRole('button', { name: 'Open' }).click();
     for (const tab of ['Matrix', 'Overlap', 'Evolution', 'Dashboard']) await page.getByRole('tab', { name: tab }).click();
+    await page.getByRole('region', { name: 'Specification' }).getByRole('button', { name: '004 REST API & Storage Layer', exact: true }).click();
     await page.getByRole('region', { name: 'Specification' }).getByRole('button', { name: /^004\/US1 / }).click();
     await expect(page.getByRole('region', { name: 'Selection' })).toContainText('004/US1');
 

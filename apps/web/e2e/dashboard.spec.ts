@@ -18,6 +18,8 @@ test.describe('US5: traceability dashboard', () => {
     await expect(spec(page).getByRole('button', { name: /^004 REST API/ })).toBeVisible();
     await expect(code(page).getByRole('button', { name: /^src\/ — \d+ lines, explicit$/ })).toBeVisible();
 
+    // With all features, features start collapsed (014): open 004 first.
+    await spec(page).getByRole('button', { name: '004 REST API & Storage Layer', exact: true }).click();
     await spec(page).getByRole('button', { name: /^004\/US1 / }).click();
     await expect(tasks(page).getByRole('button', { name: /^004\/T00\d .*/ }).first()).toBeVisible();
     await expect(tasks(page).locator('button.hl').first()).toBeVisible();
