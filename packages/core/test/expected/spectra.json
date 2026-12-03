@@ -1911,6 +1911,22 @@
           "packages/core/src/speckit/requirements.ts"
         ],
         [
+          "US1",
+          "packages/core/test/backlog/analyze-backlog.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/backlog/issues.test.ts"
+        ],
+        [
+          "US1",
+          "packages/core/test/sources/github-issues.test.ts"
+        ],
+        [
+          "US2",
+          "packages/core/test/backlog/adr.test.ts"
+        ],
+        [
           "US3",
           "apps/web/src/App.svelte"
         ],
@@ -1928,22 +1944,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T002",
-          "packages/core/test/backlog/issues.test.ts"
-        ],
-        [
-          "T003",
-          "packages/core/test/backlog/adr.test.ts"
-        ],
-        [
-          "T004",
-          "packages/core/test/sources/github-issues.test.ts"
-        ],
-        [
-          "T005",
-          "packages/core/test/backlog/analyze-backlog.test.ts"
-        ],
         [
           "T006",
           "packages/core/src/backlog/issues.ts"

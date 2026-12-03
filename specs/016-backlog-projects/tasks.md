@@ -7,7 +7,7 @@ description: "Task list for 016 Backlog Projects from GitHub Issues"
 **Tests**: Required (Constitution IV), written first and seen failing.
 
 - [X] T001 Synthetic fixture in the example's format in fixtures/backlog/patrol-backlog/, served by packages/core/test/helpers/fake-github.ts and packages/core/test/helpers/fs-source.ts
-- [ ] T002 [P] [US1] Test the issues parser in packages/core/test/backlog/issues.test.ts
+- [X] T002 [P] [US1] Test the issues parser in packages/core/test/backlog/issues.test.ts
 - [ ] T003 [P] [US2] Test the ADR parser in packages/core/test/backlog/adr.test.ts
 - [ ] T004 [P] [US1] Test issues() of the GitHub source in packages/core/test/sources/github-issues.test.ts
 - [ ] T005 [P] [US1] Test analyze on the fixture in packages/core/test/backlog/analyze-backlog.test.ts
