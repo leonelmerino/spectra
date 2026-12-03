@@ -137,7 +137,7 @@
     color: var(--muted);
   }
   .lead strong {
-    color: var(--text);
+    color: var(--fg);
   }
   .cols {
     display: grid;
@@ -173,6 +173,7 @@
   nav button {
     width: 100%;
     text-align: left;
+    color: var(--fg);
     background: none;
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -198,7 +199,7 @@
     border: 1px solid var(--border);
   }
   .text {
-    color: var(--text);
+    color: var(--fg);
   }
   .quote {
     margin: 0 0 0.5rem;

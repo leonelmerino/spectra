@@ -16,6 +16,26 @@
 - **Web.** An Intent tab (`IntentView.svelte`) in three columns, *User intent → Specification → Code*: entries by step on the left; the selected entry's elements, with the files they reach; per feature, the share from intent and the elaborated list. "View in dashboard" selects the entry there. ChangesView shows intent in the impact and in the code changes.
 - **Dogfooding.** `intent.md` for the project and 001–018, written from the conversation that built Spectra; CLAUDE.md requires recording intent before generating.
 
+## Measurements
+
+On Spectra's own repository (SC-001, SC-003): 58 intent entries for the project and features 001–018, 126 motivates links, and no intent line not understood. Elements (stories, requirements, criteria) motivated by intent, per feature:
+
+| Feature | From intent | Feature | From intent |
+|---|---|---|---|
+| 001 | 30 / 44 (68%) | 010 | 2 / 10 (20%) |
+| 002 | 7 / 22 (32%) | 011 | 2 / 8 (25%) |
+| 003 | 4 / 10 (40%) | 012 | 2 / 10 (20%) |
+| 004 | 5 / 10 (50%) | 013 | 2 / 8 (25%) |
+| 005 | 5 / 11 (45%) | 014 | 5 / 10 (50%) |
+| 006 | 5 / 12 (42%) | 015 | 6 / 8 (75%) |
+| 007 | 4 / 12 (33%) | 016 | 6 / 17 (35%) |
+| 008 | 2 / 13 (15%) | 017 | 11 / 17 (65%) |
+| 009 | 2 / 9 (22%) | 018 | 8 / 12 (67%) |
+
+In all, 108 of 243 (44%). The share is highest where the user reviewed what was built (001, 015) or posed the problem (017, 018), and lowest where the user picked a feature from a list of the agent's proposals (008–013).
+
+On relego (SC-002): the 11 features with an Input line show it as intent. Two details came up: Spec Kit also writes `User request:`, and relego 004 repeats its Input line with the template's `$ARGUMENTS` further down; only the first real line is read.
+
 ## Technical Context
 
 TypeScript strict; no new dependency. Spectra's own inventory (`expected/spectra.json`) gains intent counts.

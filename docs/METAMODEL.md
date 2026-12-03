@@ -1,11 +1,12 @@
 # Metamodelo (borrador)
 
-> **Implementado al 2026-12-03 (contrato 2.3.0):**
+> **Implementado al 2026-12-03 (contrato 2.4.0):**
 > - nodos `principle`, `story`, `scenario`, `requirement`, `criterion`, `task` y `file`;
 > - enlaces `implements` y `touches` (explícitos), `complies` (explícito, desde la Constitution Check de cada plan), `imports` (derivado, desde el código) y `refines` y `traces` (inferidos por nombres);
 > - el vocabulario de términos de la especificación y del código (feature 012), guardado aparte de los enlaces;
 > - proyectos de backlog (feature 016, `source.format: backlog`): épica → feature, ítem → `story`, criterio de aceptación → `requirement` (con `refines` explícito), issue de trabajo → `task`, ADR → `principle` con `complies` desde las épicas de sus ítems;
-> - cambios (feature 017): enlace `amends` explícito desde una feature a lo que enmienda, con `change` (modifies, removes, withdraws) y `reason`; `status` opcional en cada feature (Withdrawn = retiro).
+> - cambios (feature 017): enlace `amends` explícito desde una feature a lo que enmienda, con `change` (modifies, removes, withdraws) y `reason`; `status` opcional en cada feature (Withdrawn = retiro);
+> - intención del usuario (feature 018): nodo `intent` (paso, fecha, texto) y enlace `motivates` explícito hacia lo que motivó; el modelo de cambios en `docs/CHANGE-MODEL.md`.
 >
 > El resto de esta tabla es la visión: entidades, endpoints, commits, tests y la capa Sistema.
 

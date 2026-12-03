@@ -15,7 +15,9 @@ test.describe('018: user intent as its own layer', () => {
     await page.getByRole('tab', { name: 'Intent' }).click();
     const nav = page.getByRole('navigation', { name: 'User intent' });
     await expect(nav.getByRole('heading', { name: /^001 Traceability/ })).toContainText('elements from intent');
-    await nav.getByRole('button', { name: /^001\/I2 clarify: Open a repository by the URL/ }).click();
+    const entry = nav.getByRole('button', { name: /^001\/I2 clarify: Open a repository by the URL/ });
+    await expect(entry.locator('.text')).toHaveCSS('color', 'rgb(29, 29, 31)');
+    await entry.click();
     await expect(page.getByRole('list', { name: 'Specification' })).toContainText('001/FR-001');
     await expect(page.getByRole('list', { name: 'Code' })).toContainText('packages/core/src/sources/github.ts');
     await page.getByRole('button', { name: 'View 001/I2 in the dashboard' }).click();

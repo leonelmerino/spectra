@@ -33,6 +33,7 @@ Once the code exists, the thread from each requirement to the lines that impleme
 - [Use cases](#use-cases)
 - [How links are found](#how-links-are-found)
 - [What your repository needs](#what-your-repository-needs)
+- [User intent](#user-intent)
 - [Changes and their impact](#changes-and-their-impact)
 - [Backlog projects](#backlog-projects)
 - [Privacy and limits](#privacy-and-limits)
@@ -258,6 +259,7 @@ The examples are real results on the repositories listed in [Quick start](#quick
 | **Which feature laid the foundation, and which ones reworked it?** | **Evolution** tab. | relego: 004 introduces 29 files, and 14 of them change later. The strongest arc is 004 → 005 (10 files). 009 modifies 15 files of earlier features and introduces only 6. |
 | **Which earlier decisions did a later feature change, and what does that reach?** | **Changes** tab; pick a change. | Spectra: 015 and 016 both modify 001/FR-005, whose own text still describes the feature list 015 removed. |
 | **I fixed something directly in the code: which part of the specification should change?** | **Changes** tab → *Code changes*, with the commit the work started from. | Spectra, 5db3543 → 2b68700: the backlog code is attributed to 016, and a draft Amendments section is ready to copy. |
+| **What did the user actually ask for, and what did the agent add?** | **Intent** tab. | Spectra 001: 30 of its 44 stories, requirements and criteria come from the user's words; 001/I2 (open by URL or folder) motivates US1 and FR-001–FR-003. |
 | **How is the code layered?** | *Dependencies*, while navigating the treemap. | Zoom into `backend/src/` in paper-repo: `api/` sits above `services/` and `models/`. |
 | **Is the specification well-formed?** | The checks (R1–R6) at the top and in Scorecards, and *Lines not understood* in Gaps. | relego 004's `spec.md` still contains the template's placeholder stories, reported as duplicate ids at their lines. |
 
@@ -303,7 +305,28 @@ Spectra follows Spec Kit's conventions and never fails on deviations: what it ca
 - write the file path in each task;
 - give each plan a Constitution Check table.
 
-## Changes and their impact
+## User intent
+
+Spec Kit keeps apart what the user contributes at each step (the argument of each command, the answers to its questions) from what the agent generates from it. When an agent is driven by conversation, that source is lost. Spectra reads it as its own layer ([feature 018](specs/018-user-intent/spec.md)) from an `intent.md` next to each `spec.md`, and from `.specify/memory/intent.md` for the project:
+
+```markdown
+## Clarify
+
+- **I2** (2026-12-02): Open a repository by URL or by choosing a local folder, with nothing to install. → US1, FR-001, FR-002, FR-003
+```
+
+Entries go under the step they belong to (Constitution, Specify, Clarify, Plan, Tasks, Implement, Review, Amend); `→` names the elements each one motivated. Without `intent.md`, Spectra shows the `**Input**` line and the clarification answers that Spec Kit already writes.
+
+The **Intent** tab reads *User intent → Specification → Code*:
+- each feature's entries by step;
+- what the selected entry motivated, and the code that reaches;
+- what the agent elaborated on its own.
+
+**View in dashboard** highlights all of it on the axes.
+
+![The Intent tab on Spectra's own feature 001](docs/screenshots/intent-spectra.png)
+ In Spectra itself, 44% of the stories, requirements and criteria come from an intent entry. The share is highest where the user reviewed what was built (001: 68%) and lowest where they picked a feature from the agent's proposals (008: 15%).
+
 
 A specified system keeps changing: a later feature fixes a bug or widens what an earlier one said ([feature 017](specs/017-change-impact/spec.md)). Spectra makes such a change explicit and shows its impact, in both directions.
 
@@ -333,7 +356,11 @@ Targets are the ids Spectra shows (`NNN/FR-###`, `NNN/US#`, `NNN/SC-###`, `NNN/T
 - removed or renamed files that tasks still name → candidates for REMOVES;
 - spec files changed in the same range → whether the specification moved with the code.
 
-Spectra writes this as a draft Amendments section to copy into a new feature; it never writes to the repository. Files that 4 or more features reach (such as a dashboard every view adds to) are summarized in one note instead of one line per feature. With a declared change selected, its estimate is compared with what actually changed: anticipated and changed, anticipated but unchanged, changed but not anticipated, with precision and recall. On Spectra's own feature 016 the estimate had precision 1.00 and recall 0.62; the files nobody anticipated were the dashboard and two summaries no task named.
+Each reached element names the user intent behind it, and the draft asks to check that it still holds. Spectra writes this as a draft Amendments section to copy into a new feature; it never writes to the repository. Files that 4 or more features reach (such as a dashboard every view adds to) are summarized in one note instead of one line per feature. With a declared change selected, its estimate is compared with what actually changed: anticipated and changed, anticipated but unchanged, changed but not anticipated, with precision and recall. On Spectra's own feature 016 the estimate had precision 1.00 and recall 0.62; the files nobody anticipated were the dashboard and two summaries no task named.
+
+![Code changes since 016 began, traced back to the specification and to the user's intent](docs/screenshots/changes-spectra.png)
+
+The model behind both directions, and how it extends Spec-Driven Development, is written up in [docs/CHANGE-MODEL.md](docs/CHANGE-MODEL.md).
 
 ## Backlog projects
 
@@ -420,10 +447,11 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [015 Constitution Exceptions](specs/015-constitution-exceptions/spec.md): pass checks recede so exceptions stand out; the old feature list is gone, its lines not understood now in Gaps.
 - [016 Backlog Projects](specs/016-backlog-projects/spec.md): projects whose specification is a backlog of GitHub issues with ADRs: epics, items, acceptance criteria, work issues and decisions.
 - [017 Changes and Their Impact](specs/017-change-impact/spec.md): declared amendments to earlier features, their estimated impact, and code changes between two commits traced back to the specification.
+- [018 User Intent](specs/018-user-intent/spec.md): the user's contributions at each step, kept apart from the generated specification and code, and part of every change.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 
-More background in [docs/VISION.md](docs/VISION.md) (why), [docs/PLAN.md](docs/PLAN.md) (roadmap) and [docs/METAMODEL.md](docs/METAMODEL.md) (the graph's vocabulary). These three are in Spanish.
+More background in [docs/VISION.md](docs/VISION.md) (why), [docs/PLAN.md](docs/PLAN.md) (roadmap) and [docs/METAMODEL.md](docs/METAMODEL.md) (the graph's vocabulary); these three are in Spanish. [docs/CHANGE-MODEL.md](docs/CHANGE-MODEL.md) formalizes changes as deltas on intent, specification and code.
 
 ## License
 
