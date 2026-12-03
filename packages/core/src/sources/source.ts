@@ -1,3 +1,4 @@
+import type { IssueData } from '../backlog/issues.ts';
 import type { SourceKind } from '../model/graph.ts';
 
 export interface FileEntry {
@@ -13,6 +14,8 @@ export interface RepoSource {
   readonly commit?: string;
   list(): Promise<FileEntry[]>;
   read(path: string): Promise<string>;
+  /** The repository's issues, for backlog projects (feature 016); only sources on a host with issues have it. */
+  issues?(): Promise<IssueData>;
 }
 
 export type SourceErrorReason =

@@ -13,7 +13,7 @@ description: "Task list for 016 Backlog Projects from GitHub Issues"
 - [X] T005 [P] [US1] Test analyze on the fixture in packages/core/test/backlog/analyze-backlog.test.ts
 - [X] T006 [US1] Issues parser in packages/core/src/backlog/issues.ts
 - [X] T007 [US2] ADR parser in packages/core/src/backlog/adr.ts
-- [ ] T008 [US1] issues() in packages/core/src/sources/source.ts and packages/core/src/sources/github.ts
+- [X] T008 [US1] issues() in packages/core/src/sources/source.ts and packages/core/src/sources/github.ts
 - [ ] T009 [US1] Backlog mode in packages/core/src/analyze.ts, packages/core/src/speckit/requirements.ts and packages/core/src/model/graph.ts, schema 2.2.0
 - [ ] T010 [P] [US3] E2E: open the fixture, epics, items, ADR axis, an issue in the viewer in apps/web/e2e/backlog.spec.ts
 - [ ] T011 [US3] Web wording and the virtual issue files in apps/web/src/App.svelte and apps/web/src/lib/ConstitutionAxis.svelte

@@ -1,3 +1,4 @@
+import { issuePath, issueText, itemsNeedingSubIssues, type Issue, type IssueData } from '../backlog/issues.ts';
 import { isIgnoredPath, SourceError, type FileEntry, type RepoSource } from './source.ts';
 
 export interface GitHubRef {
@@ -28,6 +29,10 @@ export function parseGitHubUrl(input: string): GitHubRef {
 
 const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com';
+/** At most 10 pages of 100 issues and 20 sub-issue requests (feature 016, FR-008). */
+export const MAX_ISSUE_PAGES = 10;
+export const MAX_SUB_ISSUE_CALLS = 20;
+const ISSUE_FILE = /^issues\/(\d+)\.md$/;
 const encodePath = (p: string) => p.split('/').map(encodeURIComponent).join('/');
 
 /** Public GitHub repository read through the REST API (2 calls) and raw.githubusercontent.com (research.md R1). */
@@ -39,6 +44,7 @@ export class GitHubSource implements RepoSource {
   readonly #repo: string;
   readonly #fetch: typeof fetch;
   #files: Promise<FileEntry[]> | null = null;
+  #issues: Promise<IssueData> | null = null;
 
   private constructor(owner: string, repo: string, label: string, commit: string, fetchImpl: typeof fetch) {
     this.#owner = owner;
@@ -77,7 +83,44 @@ export class GitHubSource implements RepoSource {
     return this.#files;
   }
 
+  /** Issues read with GET only; pull requests stay in the list and are skipped by the parser. */
+  issues(): Promise<IssueData> {
+    this.#issues ??= (async () => {
+      const base = `${API}/repos/${encodeURIComponent(this.#owner)}/${encodeURIComponent(this.#repo)}/issues`;
+      const issues: Issue[] = [];
+      let truncated = false;
+      for (let page = 1; ; page += 1) {
+        if (page > MAX_ISSUE_PAGES) {
+          truncated = true;
+          break;
+        }
+        const res = await request(this.#fetch, `${base}?state=all&per_page=100&page=${page}`);
+        if (!res.ok) throw new SourceError('network', `GitHub answered ${res.status} listing issues`);
+        const batch = (await res.json()) as Issue[];
+        issues.push(...batch);
+        if (batch.length < 100) break;
+      }
+      const subIssues: Record<string, number[]> = {};
+      const parents = itemsNeedingSubIssues(issues);
+      if (parents.length > MAX_SUB_ISSUE_CALLS) truncated = true;
+      for (const n of parents.slice(0, MAX_SUB_ISSUE_CALLS)) {
+        const res = await request(this.#fetch, `${base}/${n}/sub_issues?per_page=100`);
+        if (!res.ok) continue;
+        const subs = (await res.json()) as Issue[];
+        subIssues[String(n)] = subs.map((x) => x.number);
+        for (const x of subs) if (!issues.some((i) => i.number === x.number)) issues.push(x);
+      }
+      return { issues, subIssues, truncated };
+    })();
+    return this.#issues;
+  }
+
   async read(path: string): Promise<string> {
+    const issue = ISSUE_FILE.exec(path);
+    if (issue && !(await this.list()).some((f) => f.path === path)) {
+      const found = (await this.issues()).issues.find((i) => i.number === Number(issue[1]));
+      if (found && issuePath(found.number) === path) return issueText(found);
+    }
     const url = `${RAW}/${encodeURIComponent(this.#owner)}/${encodeURIComponent(this.#repo)}/${this.commit}/${encodePath(path)}`;
     let res: Response;
     try {
