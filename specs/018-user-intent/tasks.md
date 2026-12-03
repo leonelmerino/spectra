@@ -9,7 +9,7 @@ description: "Task list for 018 User Intent as Its Own Layer"
 ## Phase 1: Intent in the graph (US1)
 
 - [X] T001 [P] [US1] Test parseIntent and parseSpecIntent in packages/core/test/speckit/intent.test.ts
-- [ ] T002 [P] [US1] Test intent nodes, motivates links, principles and unknown targets in packages/core/test/speckit/intent-analyze.test.ts
+- [X] T002 [P] [US1] Test intent nodes, motivates links, principles and unknown targets in packages/core/test/speckit/intent-analyze.test.ts
 - [ ] T003 [US1] Intent parser in packages/core/src/speckit/intent.ts
 - [ ] T004 [US1] Intent nodes and motivates links in packages/core/src/analyze.ts and packages/core/src/model/graph.ts, schema 2.4.0
 - [ ] T005 [US1] Write Spectra's intent in .specify/memory/intent.md and specs/NNN-*/intent.md for 001–018
