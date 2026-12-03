@@ -90,6 +90,9 @@ The main tab shows coordinated views. A selection in one updates all of them.
 - **Tasks.**
   - The task list of each feature, grouped by story. Lines connect each story to its tasks. Done tasks are checked.
   - Tasks without a story tag (setup, foundation, polish) are grouped as *shared*.
+- **Collapsible axes.** With all features shown, each feature is one row in Specification and in Tasks, joined by one edge, so large repositories stay readable. Open a feature to see its stories and, in Tasks, one group per story; open a group to see its tasks. Selecting anything opens what holds it. *Expand all* and *Collapse all* sit above the Tasks column. With one feature filtered, it opens complete.
+
+  ![The axes of relego: features collapsed, 004 open with its US1 tasks](docs/screenshots/axes-relego.png)
 - **Code treemap.**
   - Every code file, nested by folder. Area is lines of code.
   - Color is the strongest link that reaches the file: **explicit** (blue), **inferred only** (orange) or **no link** (gray).
@@ -359,6 +362,7 @@ Spectra is built with Spec-Driven Development, following Spec Kit's templates by
 - [011 Specification Flow](specs/011-spec-flow/spec.md): principles → features → stories → code folders, as a Sankey diagram.
 - [012 Specification Vocabulary](specs/012-vocabulary/spec.md): terms only in the spec, in both, and only in code.
 - [013 Task Progress](specs/013-task-progress/spec.md): each feature's tasks by phase, and where it stopped.
+- [014 Collapsible Axes](specs/014-collapsible-axes/spec.md): features and story groups collapse, so the dashboard's axes scale to large repositories.
 
 Every commit starts with the task it realizes (`T042 [US5] …`). Spectra's own repository is one of its test fixtures, so you can open it in Spectra and trace Spectra.
 

@@ -43,3 +43,9 @@ apps/web/src/lib/TaskStrip.svelte (+ test)
 apps/web/src/lib/Dashboard.svelte
 apps/web/e2e/axes.spec.ts
 ```
+
+## Measurements (T007, 2026-12-03)
+
+- **SC-001:** relego with all features: 11 edges between Specification and Tasks (one per feature with tasks), against 315 story → task edges before (E2E). With 004 open, its 5 stories add one edge each to their groups; opening US1 shows its 6 tasks.
+- **SC-002:** a task opened from the Progress tab shows selected on the axes with its card (E2E).
+- **Change of rule during implementation:** selecting a story also opens its group of tasks (FR-005), so its tasks show, as the dashboard did before.

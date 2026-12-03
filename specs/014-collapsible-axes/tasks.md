@@ -12,4 +12,4 @@ description: "Task list for 014 Collapsible Specification and Task Axes"
 - [X] T004 [US1] Implement axis edges and selection reveal in apps/web/src/lib/axes.ts
 - [X] T005 [US1] Collapsible features and groups in apps/web/src/lib/TaskStrip.svelte and apps/web/src/lib/SpecPanel.svelte
 - [X] T006 [US2] Open state, defaults, reveal and Expand/Collapse all in apps/web/src/lib/Dashboard.svelte
-- [ ] T007 Measure SC-001 and document the collapsible axes in README.md
+- [X] T007 Measure SC-001 and document the collapsible axes in README.md
