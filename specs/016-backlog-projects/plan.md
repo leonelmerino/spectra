@@ -9,12 +9,12 @@
   - `issues.ts`: item ids, epics, user stories, acceptance criteria and work issues, from plain issue objects. It returns features, nodes and the text of each virtual file `issues/<n>.md`, so that locations point at real lines.
   - `adr.ts`: ADR files under any folder named `adr`, with number, title, status and related item ids; and the `complies` links from each ADR to the features of its items, with Accepted → pass, Proposed → deferred, Superseded → deviation.
 - **Analyze.** When `discoverFeatures` finds no feature, `analyze` reads the ADRs and, if the source has `issues()`, the backlog. Explicit links, inference, dependencies, gaps and vocabulary run unchanged on the resulting nodes. `evaluateChecks` takes a `mode` to word R1–R6 for backlogs.
-- **Virtual files.** `analyze` wraps the source so that `read('issues/<n>.md')` returns the synthesized issue text; the web passes that wrapped reader to the source viewer.
+- **Virtual files.** `GitHubSource.read('issues/<n>.md')` returns the synthesized issue text when the repository has no such file, so the source viewer reads issues like any file.
 - **Web.** Wording only: when the graph's `source.format` is `backlog`, the constitution axis is titled "Decisions (ADRs)" and features read as epics. The graph gains an optional `source.format` (`speckit` | `backlog`), schema 2.2.0.
 
 ## Technical Context
 
-TypeScript strict; no new dependency. Schema 2.1.0 → 2.2.0 (optional `source.format`, optional `issues` count in `source`). Feature ids stay digits: the epic's number, or 0.
+TypeScript strict; no new dependency. Schema 2.1.0 → 2.2.0 (optional `source.format`, warning `issues-truncated`). Feature ids stay digits: the epic's number, or 0.
 
 ## Constitution Check
 
@@ -31,7 +31,7 @@ TypeScript strict; no new dependency. Schema 2.1.0 → 2.2.0 (optional `source.f
 ## Structure
 
 ```text
-fixtures/backlog/patrol-backlog/   committed: src/, tests/, docs/adr/, .issues.json (issues and sub-issues)
+fixtures/backlog/patrol-backlog/   committed: src/, tests/, docs/docs/adr/, .issues.json (issues and sub-issues)
 packages/core/src/backlog/issues.ts, adr.ts (+ tests)
 packages/core/src/sources/source.ts, github.ts (+ test); test/helpers/fake-github.ts, fs-source.ts
 packages/core/src/analyze.ts, speckit/requirements.ts, model/graph.ts, contracts/graph.schema.json

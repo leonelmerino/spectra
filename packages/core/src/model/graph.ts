@@ -1,6 +1,6 @@
 // TraceGraph types. Mirror of specs/001-traceability-matrix/contracts/graph.schema.json.
 
-export const SCHEMA_VERSION = '2.1.0';
+export const SCHEMA_VERSION = '2.2.0';
 
 export type Provenance = 'explicit' | 'derived' | 'inferred';
 export type NodeKind = 'story' | 'scenario' | 'requirement' | 'criterion' | 'task' | 'file' | 'principle';
@@ -16,6 +16,8 @@ export type GapKind =
 export type ComplianceStatus = 'pass' | 'pass-with-note' | 'deferred' | 'simplified' | 'deviation' | 'fail' | 'other';
 export type CheckId = 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'R6';
 export type SourceKind = 'github' | 'local' | 'fs';
+/** Spec Kit folders, or a backlog of GitHub issues with ADRs (feature 016) */
+export type SpecFormat = 'speckit' | 'backlog';
 
 export interface Loc {
   path: string;
@@ -80,13 +82,13 @@ export interface Check {
 }
 
 export interface Warning {
-  code: 'too-large';
+  code: 'too-large' | 'issues-truncated';
   message: string;
 }
 
 export interface TraceGraph {
   schemaVersion: typeof SCHEMA_VERSION;
-  source: { kind: SourceKind; label: string; commit?: string; fileCount?: number };
+  source: { kind: SourceKind; label: string; commit?: string; fileCount?: number; format?: SpecFormat };
   features: Feature[];
   nodes: TraceNode[];
   links: TraceLink[];

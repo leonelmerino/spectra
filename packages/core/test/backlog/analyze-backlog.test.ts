@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import Ajv2020 from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { analyze } from '../../src/analyze.ts';
 import { GitHubSource } from '../../src/sources/github.ts';
@@ -17,12 +20,18 @@ describe('analyze a backlog project (SC-001)', () => {
     expect(g.gaps.some((x) => x.kind === 'missing-artifact')).toBe(false);
   });
 
+  it('produces a graph that satisfies the contract', async () => {
+    const schema = JSON.parse(readFileSync(fileURLToPath(new URL('../../../../specs/001-traceability-matrix/contracts/graph.schema.json', import.meta.url)), 'utf8'));
+    const validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema);
+    expect(validate(await open()), JSON.stringify(validate.errors)).toBe(true);
+  });
+
   it('links work issues to the code they name and items to code by shared names', async () => {
     const g = await open();
-    expect(g.links).toContainEqual(expect.objectContaining({ kind: 'touches', from: '006/#40', to: 'file:src/coverage/gaps.py', provenance: 'explicit' }));
+    expect(g.links).toContainEqual(expect.objectContaining({ kind: 'touches', from: '006/#40', to: 'file:src/monitoring/gaps.py', provenance: 'explicit' }));
     expect(g.links).toContainEqual(expect.objectContaining({ kind: 'implements', from: '006/#40', to: '006/MET-B-014', provenance: 'explicit' }));
     const inferred = g.links.filter((l) => l.provenance === 'inferred' && l.kind === 'traces');
-    expect(inferred.some((l) => l.to === 'file:src/coverage/gaps.py')).toBe(true);
+    expect(inferred.some((l) => l.to === 'file:src/monitoring/gaps.py')).toBe(true);
     // Acceptance criteria refine their item explicitly, never by inference
     expect(g.links.filter((l) => l.kind === 'refines' && l.provenance === 'inferred')).toEqual([]);
   });

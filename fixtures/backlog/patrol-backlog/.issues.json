@@ -96,7 +96,7 @@
    "title": "MET-B-014-task-001 at risk counter backend",
    "state": "closed",
    "labels": [],
-   "body": "Count stations at risk in `src/coverage/gaps.py`.\n\n- [x] at_risk_count returns the number of gaps\n",
+   "body": "Count stations at risk in `src/monitoring/gaps.py`.\n\n- [x] at_risk_count returns the number of gaps\n",
    "sub_issues_summary": {
     "total": 0,
     "completed": 0,

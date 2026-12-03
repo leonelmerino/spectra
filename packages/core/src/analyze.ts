@@ -1,15 +1,17 @@
+import { adrLinks, isAdrPath, parseAdr, type ParsedAdr } from './backlog/adr.ts';
+import { parseBacklog, type ParsedBacklog } from './backlog/issues.ts';
 import { isCodeFile } from './code/classify.ts';
 import { dependencyLinks } from './deps/index.ts';
 import { computeGaps } from './gaps.ts';
 import { explicitLinks } from './links/explicit.ts';
 import { inferLinks } from './links/infer.ts';
 import { packVocabulary, vocabularyOf } from './links/vocabulary.ts';
-import { SCHEMA_VERSION, type Gap, type TraceGraph, type TraceLink, type TraceNode, type Unparsed, type Warning } from './model/graph.ts';
-import { isIgnoredPath, type FileEntry, type RepoSource } from './sources/source.ts';
+import { SCHEMA_VERSION, type Gap, type TraceGraph, type TraceLink, type TraceNode, type SpecFormat, type Unparsed, type Warning } from './model/graph.ts';
+import { isIgnoredPath, SourceError, type FileEntry, type RepoSource } from './sources/source.ts';
 import { parseConstitutionCheck } from './speckit/constitution-check.ts';
 import { CONSTITUTION_PATH, parseConstitution } from './speckit/constitution.ts';
 import { discoverFeatures } from './speckit/discover.ts';
-import { evaluateChecks } from './speckit/requirements.ts';
+import { evaluateBacklogChecks, evaluateChecks } from './speckit/requirements.ts';
 import { parseSpec } from './speckit/spec-parser.ts';
 import { parseTasks } from './speckit/tasks-parser.ts';
 
@@ -37,6 +39,17 @@ export function countLines(text: string): number {
   return text.split(/\r?\n/).length - (text.endsWith('\n') ? 1 : 0);
 }
 
+/** Issues of a source that has them; a host answering with anything but a rate limit means no issues (feature 016). */
+async function readIssues(source: RepoSource) {
+  if (!source.issues) return null;
+  try {
+    return await source.issues();
+  } catch (e) {
+    if (e instanceof SourceError && e.reason === 'rate-limited') throw e;
+    return null;
+  }
+}
+
 /** Reads a repository and builds its TraceGraph (data-model.md). */
 export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const files = (await source.list()).filter((f) => !isIgnoredPath(f.path)).sort(byPath);
@@ -51,6 +64,25 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const { features, unparsed: discoverUnparsed } = discoverFeatures(files);
   const unparsed: Unparsed[] = [...discoverUnparsed];
   const nodes: TraceNode[] = [];
+
+  // Backlog projects (feature 016): no Spec Kit features, and backlog issues or ADRs.
+  let format: SpecFormat = 'speckit';
+  let backlog: ParsedBacklog | null = null;
+  let adrs: ParsedAdr[] = [];
+  if (!features.length) {
+    const adrFiles = files.filter((f) => isAdrPath(f.path));
+    const data = await readIssues(source);
+    const parsed = data ? parseBacklog(data.issues, data.subIssues) : null;
+    if ((parsed && parsed.nodes.length) || adrFiles.length) {
+      format = 'backlog';
+      backlog = parsed ?? { features: [], nodes: [], links: [], unparsed: [], files: new Map() };
+      adrs = (await mapLimit(adrFiles, READ_CONCURRENCY, async (f) => parseAdr(f.path, await source.read(f.path)))).filter((a): a is ParsedAdr => a !== null);
+      features.push(...backlog.features);
+      nodes.push(...backlog.nodes, ...adrs.map((a) => a.node));
+      unparsed.push(...backlog.unparsed);
+      if (data?.truncated) warnings.push({ code: 'issues-truncated', message: 'The repository has more issues than Spectra reads; some backlog items or work issues may be missing.' });
+    }
+  }
 
   const texts = await mapLimit(features, READ_CONCURRENCY, async (f) => ({
     spec: f.artifacts.spec ? await source.read(f.artifacts.spec) : null,
@@ -74,14 +106,16 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
 
   // Constitution and each plan's Constitution Check (US7).
   const paths = new Set(files.map((f) => f.path));
-  const principles = paths.has(CONSTITUTION_PATH) ? parseConstitution(CONSTITUTION_PATH, await source.read(CONSTITUTION_PATH)) : { nodes: [], unparsed: [] };
+  const principles = backlog ? { nodes: [], unparsed: [] } : paths.has(CONSTITUTION_PATH) ? parseConstitution(CONSTITUTION_PATH, await source.read(CONSTITUTION_PATH)) : { nodes: [], unparsed: [] };
   nodes.push(...principles.nodes);
   unparsed.push(...principles.unparsed);
   const complies: TraceLink[] = [];
   const constitutionGaps: Gap[] = [];
   const plans = await mapLimit(features, READ_CONCURRENCY, async (f) => (paths.has(`${f.dir}/plan.md`) ? source.read(`${f.dir}/plan.md`) : null));
   let checked = 0;
+  if (backlog) complies.push(...adrLinks(adrs, nodes.filter((n) => n.kind === 'story')));
   features.forEach((f, i) => {
+    if (backlog) return;
     const plan = plans[i];
     const result = plan === null ? null : parseConstitutionCheck(`${f.dir}/plan.md`, plan!, f.id, principles.nodes);
     if (!result) {
@@ -95,7 +129,7 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
     }
   });
   const cited = new Set(complies.map((l) => l.to));
-  for (const p of principles.nodes) {
+  for (const p of [...principles.nodes, ...adrs.map((a) => a.node)]) {
     if (!cited.has(p.id)) constitutionGaps.push({ kind: 'unused-principle', nodeId: p.id, ...(p.loc ? { loc: p.loc } : {}), message: `${p.label} is cited by no feature` });
   }
 
@@ -113,6 +147,11 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
   const explicit = explicitLinks(nodes, files);
   const contents = await mapLimit(codeFiles, READ_CONCURRENCY, async (f) => ({ path: f.path, content: await source.read(f.path) }));
   const inferred = inferLinks(nodes, contents);
+  if (backlog) {
+    // Acceptance criteria refine their item explicitly; drop inferred guesses for them.
+    const refined = new Set(backlog.links.filter((l) => l.kind === 'refines').map((l) => l.from));
+    inferred.links = inferred.links.filter((l) => !(l.kind === 'refines' && refined.has(l.from)));
+  }
   const goMods = await mapLimit(files.filter((f) => f.path === 'go.mod' || f.path.endsWith('/go.mod')), READ_CONCURRENCY, async (f) => ({
     path: f.path,
     content: await source.read(f.path),
@@ -128,13 +167,20 @@ export async function analyze(source: RepoSource): Promise<TraceGraph> {
       label: source.label,
       ...(source.commit ? { commit: source.commit } : {}),
       fileCount: files.length,
+      format,
     },
     features,
     nodes,
-    links: [...explicit.links, ...inferred.links, ...dependencies, ...complies],
-    gaps: [...computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files), ...constitutionGaps],
+    links: [...explicit.links, ...(backlog?.links ?? []), ...inferred.links, ...dependencies, ...complies],
+    gaps: [
+      // Epics have no spec.md or tasks.md to miss.
+      ...computeGaps(features, nodes, [...explicit.links, ...inferred.links], explicit.missing, files).filter((x) => !backlog || x.kind !== 'missing-artifact'),
+      ...constitutionGaps,
+    ],
     unparsed,
-    checks: evaluateChecks(features, nodes, codeFiles.length, { principles: principles.nodes.length, checks: checked }),
+    checks: backlog
+      ? evaluateBacklogChecks(features, nodes, codeFiles.length, complies, Boolean(source.issues))
+      : evaluateChecks(features, nodes, codeFiles.length, { principles: principles.nodes.length, checks: checked }),
     warnings,
     vocabulary: packVocabulary(vocabularyOf(nodes, contents)),
   };

@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from src.coverage.gaps import detect_coverage_gaps
+from src.monitoring.gaps import detect_coverage_gaps
 
 
 def test_detect_coverage_gaps_reports_stale_station():

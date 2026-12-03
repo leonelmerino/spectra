@@ -61,7 +61,7 @@ describe('parseBacklog on the patrol-backlog fixture', () => {
       ['006/#41', 'MET-B-014', false],
       ['008/#42', 'MET-B-020', true],
     ]);
-    expect(node('006/#40')!.attrs.paths).toEqual(['src/coverage/gaps.py']);
+    expect(node('006/#40')!.attrs.paths).toEqual(['src/monitoring/gaps.py']);
   });
 
   it('skips pull requests and reports issues with an id that belong to no item', () => {
@@ -73,7 +73,7 @@ describe('parseBacklog on the patrol-backlog fixture', () => {
 
   it('serves each issue as a Markdown file starting with its title', () => {
     expect(issuePath(14)).toBe('issues/14.md');
-    expect(issueText(data.issues.find((i) => i.number === 40)!)).toBe('# MET-B-014-task-001 at risk counter backend\n\nCount stations at risk in `src/coverage/gaps.py`.\n\n- [x] at_risk_count returns the number of gaps\n');
+    expect(issueText(data.issues.find((i) => i.number === 40)!)).toBe('# MET-B-014-task-001 at risk counter backend\n\nCount stations at risk in `src/monitoring/gaps.py`.\n\n- [x] at_risk_count returns the number of gaps\n');
   });
 });
 

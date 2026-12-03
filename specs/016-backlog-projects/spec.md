@@ -39,7 +39,7 @@ A developer opens a GitHub repository whose specification is a backlog of issues
 **Independent Test**: Open the `patrol-backlog` fixture through the fake GitHub.
 - The features are its epics, the stories its backlog items and the requirements their acceptance criteria.
 - Work issues are tasks, done when closed.
-- A work issue that names `src/coverage/gaps.py` links to that file.
+- A work issue that names `src/monitoring/gaps.py` links to that file.
 
 **Acceptance Scenarios**:
 

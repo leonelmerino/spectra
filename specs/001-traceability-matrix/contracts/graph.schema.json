@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/leonelmerino/spectra/specs/001-traceability-matrix/contracts/graph.schema.json",
   "title": "Spectra TraceGraph",
-  "description": "Traceability graph produced by @spectra/core. Version 2.1.0 (adds the optional vocabulary, feature 012). See data-model.md of feature 001.",
+  "description": "Traceability graph produced by @spectra/core. Version 2.2.0 (2.1.0 added the optional vocabulary, feature 012; 2.2.0 adds the optional source format and the issues-truncated warning, feature 016). See data-model.md of feature 001.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -18,7 +18,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "const": "2.1.0"
+      "const": "2.2.0"
     },
     "source": {
       "type": "object",
@@ -45,6 +45,13 @@
         "fileCount": {
           "type": "integer",
           "minimum": 0
+        },
+        "format": {
+          "description": "How the project keeps its specification: Spec Kit folders, or a backlog of GitHub issues with ADRs (feature 016). Optional since 2.2.0.",
+          "enum": [
+            "speckit",
+            "backlog"
+          ]
         }
       }
     },
@@ -186,7 +193,8 @@
         "properties": {
           "code": {
             "enum": [
-              "too-large"
+              "too-large",
+              "issues-truncated"
             ]
           },
           "message": {

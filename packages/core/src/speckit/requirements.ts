@@ -1,4 +1,4 @@
-import type { Check, Feature, TraceNode } from '../model/graph.ts';
+import type { Check, Feature, TraceLink, TraceNode } from '../model/graph.ts';
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -71,6 +71,49 @@ export function evaluateChecks(
     detail: !constitution.principles
       ? 'No principles in .specify/memory/constitution.md: no constitution axis'
       : `${plural(constitution.principles, 'principle')}, ${constitution.checks} of ${features.length} features with a Constitution Check`,
+  });
+  return checks;
+}
+
+/** R1–R6 worded for a backlog project (feature 016, FR-009): epics, items, acceptance criteria, work issues, ADRs. */
+export function evaluateBacklogChecks(features: Feature[], nodes: TraceNode[], codeFiles: number, complies: TraceLink[], fromIssues: boolean): Check[] {
+  const stories = nodes.filter((n) => n.kind === 'story');
+  const checks: Check[] = [
+    {
+      id: 'R1',
+      met: stories.length > 0,
+      detail: stories.length
+        ? `${plural(features.length, 'epic')} from ${plural(stories.length, 'backlog item')} in GitHub issues`
+        : fromIssues
+          ? 'No backlog items in GitHub issues: Spectra expects issues titled with an id (MET-B-001) and a "User story" section.'
+          : 'No backlog items: this project keeps its backlog in GitHub issues. Open it from GitHub.',
+    },
+  ];
+  for (const f of features) {
+    const of = (kind: TraceNode['kind']) => nodes.filter((n) => n.featureId === f.id && n.kind === kind);
+    const items = of('story').length;
+    const acs = of('requirement').length;
+    const work = of('task');
+    checks.push({ id: 'R2', featureId: f.id, met: items > 0, detail: plural(items, 'backlog item') });
+    checks.push({ id: 'R3', featureId: f.id, met: acs > 0, detail: plural(acs, 'acceptance criterion', 'acceptance criteria') });
+    checks.push({
+      id: 'R4',
+      featureId: f.id,
+      met: work.length > 0,
+      detail: `${plural(work.length, 'work issue')}, ${work.filter((t) => t.attrs.done).length} closed`,
+    });
+  }
+  checks.push({
+    id: 'R5',
+    met: codeFiles > 0,
+    detail: codeFiles ? plural(codeFiles, 'code file') : 'No code files: only the specification can be shown',
+  });
+  const adrs = nodes.filter((n) => n.kind === 'principle').length;
+  const related = new Set(complies.map((l) => l.from)).size;
+  checks.push({
+    id: 'R6',
+    met: adrs > 0 && related > 0,
+    detail: adrs ? `${plural(adrs, 'ADR')}, related to ${related} of ${plural(features.length, 'epic')}` : 'No ADRs in a folder named adr: no decisions axis',
   });
   return checks;
 }

@@ -26,6 +26,6 @@ describe('GitHubSource.issues', () => {
   it('serves each issue as a virtual Markdown file', async () => {
     const src = await GitHubSource.open('https://github.com/aau/patrol', fakeGitHubFetch([repo]));
     expect(await src.read('issues/14.md')).toMatch(/^# MET-B-014 {2}Coverage gap detection during the shift\n\n/);
-    expect(await src.read('src/coverage/gaps.py')).toMatch(/detect_coverage_gaps/);
+    expect(await src.read('src/monitoring/gaps.py')).toMatch(/detect_coverage_gaps/);
   });
 });
