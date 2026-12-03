@@ -1896,6 +1896,10 @@
         ],
         [
           "US1",
+          "packages/core/src/backlog/issues.ts"
+        ],
+        [
+          "US1",
           "packages/core/src/model/graph.ts"
         ],
         [
@@ -1924,6 +1928,10 @@
         ],
         [
           "US2",
+          "packages/core/src/backlog/adr.ts"
+        ],
+        [
+          "US2",
           "packages/core/test/backlog/adr.test.ts"
         ],
         [
@@ -1944,14 +1952,6 @@
         ]
       ],
       "missingFiles": [
-        [
-          "T006",
-          "packages/core/src/backlog/issues.ts"
-        ],
-        [
-          "T007",
-          "packages/core/src/backlog/adr.ts"
-        ],
         [
           "T010",
           "apps/web/e2e/backlog.spec.ts"
